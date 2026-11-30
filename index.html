@@ -372,6 +372,82 @@ body{min-height:100vh;padding-bottom:calc(70px + env(safe-area-inset-bottom,0px)
 #shareModal{position:fixed;inset:0;background:rgba(0,0,0,0.85);z-index:500;display:none;align-items:flex-end;justify-content:center}
 #shareModal.show{display:flex}
 .cmu-note{margin-top:9px;font-size:13.5px;line-height:1.4;color:var(--text);background:var(--surface2);border:1px solid var(--border);border-left:3px solid var(--gold);border-radius:8px;padding:9px 11px}
+.cmu-comments{margin-top:9px;display:flex;flex-direction:column;gap:6px}
+.cmu-comments:empty{margin-top:0}
+.cmu-cmt{font-size:13px;line-height:1.4;color:var(--text2)}
+.cmu-cmt-who{font-weight:700;color:var(--text)}
+.cmu-addc{display:flex;align-items:center;gap:6px;margin-top:8px}
+.cmu-addc input{flex:1;background:var(--surface2);border:1px solid var(--border);border-radius:18px;padding:7px 12px;color:var(--text);font-family:var(--font-ui);font-size:13px;outline:none;min-width:0}
+.cmu-addc button{flex-shrink:0;width:32px;height:32px;border-radius:50%;border:none;background:var(--gold-dim);color:var(--gold-soft);font-size:13px;cursor:pointer}
+#duelModal{position:fixed;inset:0;background:rgba(0,0,0,0.85);z-index:500;display:none;align-items:flex-end;justify-content:center}
+#duelModal.show{display:flex}
+.cmu-nav-dot{position:absolute;top:8px;right:calc(50% - 22px);width:7px;height:7px;border-radius:50%;background:var(--red)}
+.cmu-defy{margin-left:auto;display:inline-flex;align-items:center;gap:4px;font-family:var(--font-ui);font-size:11px;font-weight:700;color:var(--text2);background:var(--surface2);border:1px solid var(--border2);border-radius:20px;padding:6px 11px;cursor:pointer;min-height:34px}
+.cmu-defy:active{transform:scale(.95)}
+.cmu-duels{margin:0}
+.cmu-duel{margin:0 1rem 10px;border-radius:14px;padding:13px 14px;border:1px solid var(--border);background:var(--surface)}
+.cmu-duel.recv{border-color:rgba(240,82,82,.35);background:linear-gradient(135deg,rgba(240,82,82,.08),var(--surface) 55%)}
+.cmu-duel.active{border-color:rgba(79,155,255,.3)}
+.cmu-duel.done{opacity:.9}
+.cmu-duel-h{font-size:13.5px;color:var(--text);line-height:1.35}
+.cmu-duel-h b{font-weight:700}
+.cmu-duel-sub{font-size:11px;color:var(--text3);margin-top:4px}
+.cmu-duel-btns{display:flex;gap:8px;margin-top:11px}
+.cmu-duel-ok{flex:1;padding:9px;border-radius:9px;border:none;background:var(--gold);color:#fff;font-family:var(--font-ui);font-size:13px;font-weight:700;cursor:pointer}
+.cmu-duel-no{flex:1;padding:9px;border-radius:9px;border:1px solid var(--border2);background:none;color:var(--text2);font-family:var(--font-ui);font-size:13px;font-weight:600;cursor:pointer}
+.cmu-duel-vs{display:flex;align-items:stretch;gap:8px;margin-top:11px}
+.cmu-duel-vs .side{flex:1;background:var(--surface2);border:1px solid var(--border);border-radius:10px;padding:10px;text-align:center}
+.cmu-duel-vs .side.win{border-color:rgba(79,155,255,.5);background:var(--gold-dim)}
+.cmu-duel-vs .nm{font-size:11px;color:var(--text3);text-transform:uppercase;letter-spacing:.5px;font-weight:700;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.cmu-duel-vs .kgv{font-family:var(--font-ui);font-weight:800;font-size:20px;color:var(--kg);margin-top:3px;font-variant-numeric:tabular-nums}
+.cmu-duel-vs .mid{display:flex;align-items:center;font-family:var(--font-title);font-weight:800;font-size:13px;color:var(--text3)}
+.ath-modal{position:fixed;inset:0;background:var(--bg);z-index:600;display:none;flex-direction:column}
+.ath-modal.show{display:flex}
+.ath-modal-top{padding:calc(0.9rem + env(safe-area-inset-top,0px)) 1rem 0.75rem;border-bottom:1px solid var(--border);background:var(--surface)}
+.ath-modal-body{flex:1;overflow-y:auto;padding-bottom:2rem}
+.ath-head{text-align:center;padding:1.5rem 1rem 1rem}
+.ath-head .cmu-av{margin:0 auto 10px}
+.ath-name{font-family:var(--font-title);font-weight:900;font-size:26px;text-transform:uppercase;color:var(--text);line-height:1.05}
+.ath-meta{font-size:12px;color:var(--text3);margin-top:5px}
+.ath-defy-big{display:block;margin:0 1rem 1.25rem;width:calc(100% - 2rem);padding:12px;border-radius:12px;border:1px solid rgba(240,82,82,.4);background:var(--red-dim);color:#fff;font-family:var(--font-ui);font-size:14px;font-weight:700;cursor:pointer}
+.ath-sec{font-family:var(--font-title);font-weight:700;font-size:12px;letter-spacing:1.5px;text-transform:uppercase;color:var(--text2);padding:6px 1rem 8px}
+.ath-recs{display:grid;grid-template-columns:1fr 1fr;gap:8px;padding:0 1rem}
+.ath-rec{background:var(--surface);border:1px solid var(--border);border-radius:10px;padding:11px 13px}
+.ath-rec-l{font-size:11px;color:var(--text3);text-transform:uppercase;letter-spacing:.5px;font-weight:700}
+.ath-rec-v{font-family:var(--font-ui);font-weight:800;font-size:19px;color:var(--kg);margin-top:3px;font-variant-numeric:tabular-nums}
+.ath-total{display:flex;justify-content:space-between;align-items:center;margin:8px 1rem 0;background:var(--surface);border:1px solid rgba(79,155,255,.25);border-radius:10px;padding:11px 14px}
+.ath-perfs{padding:0 1rem}
+.ath-perf{display:flex;align-items:center;gap:10px;background:var(--surface);border:1px solid var(--border);border-radius:10px;padding:10px 13px;margin-bottom:7px}
+.ath-perf-l{font-size:13px;font-weight:600;color:var(--text)}
+.ath-perf-note{font-size:11px;color:var(--text3);margin-top:2px}
+.ath-perf-kg{font-family:var(--font-ui);font-weight:800;font-size:16px;color:var(--kg);font-variant-numeric:tabular-nums;flex-shrink:0}
+.ath-defy{flex-shrink:0;width:32px;height:32px;border-radius:50%;border:1px solid var(--border2);background:var(--surface2);font-size:13px;cursor:pointer}
+.cmu-event{margin:12px 1rem;border-radius:16px;padding:16px;background:linear-gradient(150deg,rgba(240,82,82,.14),rgba(79,155,255,.08) 70%);border:1px solid rgba(240,82,82,.3)}
+.ev-badge{display:inline-block;font-family:var(--font-ui);font-size:10px;font-weight:700;letter-spacing:1.5px;text-transform:uppercase;color:var(--red);background:var(--red-dim);border:1px solid rgba(240,82,82,.3);border-radius:6px;padding:3px 8px;margin-bottom:9px}
+.ev-title{font-family:var(--font-title);font-weight:900;font-size:26px;text-transform:uppercase;letter-spacing:.3px;line-height:1;color:var(--text)}
+.ev-sub{font-size:12px;color:var(--text2);margin-top:4px}
+.ev-count{margin:13px 0;text-align:center}
+.ev-num{font-family:var(--font-title);font-weight:900;font-size:38px;line-height:1;color:var(--gold-soft);letter-spacing:1px}
+.ev-lbl{font-size:11px;color:var(--text3);text-transform:uppercase;letter-spacing:1px;margin-top:4px}
+.ev-parts{display:flex;align-items:center;gap:10px;margin:10px 0}
+.ev-avs{display:flex}
+.ev-avs .cmu-av{margin-left:-7px;border:2px solid var(--bg)}
+.ev-avs .cmu-av:first-child{margin-left:0}
+.ev-pc{font-size:12px;color:var(--text2)}
+.ev-pc b{color:var(--text)}
+.ev-rsvp{display:flex;gap:8px;margin-top:6px}
+.ev-btn{flex:1;padding:11px;border-radius:11px;border:1px solid var(--border2);background:var(--surface);color:var(--text2);font-family:var(--font-ui);font-size:13px;font-weight:700;cursor:pointer;transition:all .12s}
+.ev-btn.on{background:var(--gold-dim);border-color:rgba(79,155,255,.5);color:var(--gold-soft)}
+.ev-btn:active{transform:scale(.97)}
+.ev-note{font-size:11px;color:var(--text3);margin-top:10px;line-height:1.4}
+.ev-wall{margin-top:13px;border-top:1px solid var(--border);padding-top:11px}
+.ev-wall-t{font-family:var(--font-title);font-weight:700;font-size:12px;letter-spacing:1.5px;text-transform:uppercase;color:var(--text2);margin-bottom:8px}
+.ev-wrow{display:flex;align-items:center;gap:8px;padding:5px 0}
+.ev-wrk{width:20px;text-align:center;font-weight:700;font-size:12px;color:var(--text3);flex-shrink:0}
+.ev-wnm{font-size:13px;font-weight:600;color:var(--text);flex:1;min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.ev-wmv{font-size:11px;color:var(--text3);flex-shrink:0}
+.ev-wkg{font-family:var(--font-ui);font-weight:800;font-size:15px;color:var(--kg);flex-shrink:0;font-variant-numeric:tabular-nums}
+.ev-wall-empty{margin-top:13px;border-top:1px solid var(--border);padding-top:11px;font-size:12px;color:var(--text3);line-height:1.4}
 </style>
 </head>
 <body>
@@ -617,7 +693,9 @@ body{min-height:100vh;padding-bottom:calc(70px + env(safe-area-inset-bottom,0px)
       <div class="cmu-eyebrow">School of Champions</div>
       <div class="cmu-h1">Communauté</div>
     </div>
+    <div id="cmuEvent"></div>
     <div id="cmuPresence" class="cmu-presence" style="display:none"></div>
+    <div id="cmuDuels"></div>
     <div class="cmu-slab"><div class="t">Ta régularité</div></div>
     <div id="cmuStreak"></div>
     <div class="cmu-slab"><div class="t">Fil du groupe</div></div>
@@ -685,8 +763,8 @@ body{min-height:100vh;padding-bottom:calc(70px + env(safe-area-inset-bottom,0px)
     <button class="nav-item active" onclick="switchPanel('Prog',this)">
       <span class="nav-icon">📋</span><span class="nav-label">Prog</span>
     </button>
-    <button class="nav-item" onclick="switchPanel('Communaute',this)">
-      <span class="nav-icon">👥</span><span class="nav-label">Groupe</span>
+    <button class="nav-item" onclick="switchPanel('Communaute',this)" style="position:relative">
+      <span class="nav-icon">👥</span><span class="nav-label">Groupe</span><span id="cmuNavDot" class="cmu-nav-dot" style="display:none"></span>
     </button>
     <button class="nav-item" onclick="switchPanel('Lb',this)">
       <span class="nav-icon">🏆</span><span class="nav-label">Classement</span>
@@ -721,12 +799,32 @@ body{min-height:100vh;padding-bottom:calc(70px + env(safe-area-inset-bottom,0px)
   <div class="score-sheet">
     <div class="score-sheet-title" id="shareModalTitle">Partager</div>
     <div class="score-sheet-sub" id="shareModalSub"></div>
+    <div class="score-input-wrap" style="margin-bottom:1rem"><input class="score-input" id="shareWeight" type="number" inputmode="decimal" placeholder="0"><span class="score-unit">kg</span></div>
     <textarea id="shareNote" maxlength="160" placeholder="Ajoute un mot (optionnel) : grosse séance, enfin le 100 kg !" style="width:100%;min-height:62px;background:var(--surface2);border:1px solid var(--border2);border-radius:12px;padding:12px;color:var(--text);font-family:var(--font-ui);font-size:14px;resize:none;outline:none;margin-bottom:1rem;box-sizing:border-box"></textarea>
     <div class="score-btns">
       <button class="score-cancel" onclick="closeShareModal()">Annuler</button>
       <button class="score-submit" onclick="submitShare()">📣 Partager</button>
     </div>
   </div>
+</div>
+
+<!-- DUEL MODAL -->
+<div id="duelModal" onclick="if(event.target===this)closeDuelModal()">
+  <div class="score-sheet">
+    <div class="score-sheet-title" id="duelModalTitle">Défier</div>
+    <div class="score-sheet-sub" id="duelModalSub"></div>
+    <div style="font-size:13px;color:var(--text2);line-height:1.5;margin-bottom:1rem">Vous vous affrontez sur ce mouvement. Le plus gros max loggé d'ici la fin du mois l'emporte. Ton adversaire doit accepter le défi.</div>
+    <div class="score-btns">
+      <button class="score-cancel" onclick="closeDuelModal()">Annuler</button>
+      <button class="score-submit" onclick="submitDuel()">⚔️ Lancer le défi</button>
+    </div>
+  </div>
+</div>
+
+<!-- PROFIL PUBLIC MODAL -->
+<div id="athProfileModal" class="ath-modal">
+  <div class="ath-modal-top"><button class="full-lb-back" onclick="closeAthProfile()">← Retour</button></div>
+  <div id="athProfileBody" class="ath-modal-body"></div>
 </div>
 
 <canvas id="confettiCanvas"></canvas>
@@ -4125,7 +4223,8 @@ function renderDays(){
         const videoBtn=ex.noVideo?'':(_videoUrl
           ?`<span class="ex-lb-badge" onclick="openVideo('${_videoUrl}','${ex.n}')" style="cursor:pointer;color:var(--gold);background:rgba(0,51,102,0.08);border-color:rgba(0,51,102,0.25)">▶ Vidéo</span>`
           :(sIdx===0?`<span class="ex-video-ph" style="color:var(--red);border-color:rgba(232,90,90,0.3);background:var(--red-dim)">⚠ Vidéo manquante</span>`:`<span class="ex-video-ph">▶ Bientôt</span>`));
-        const actionsHtml = (videoBtn||lbBtn)?`<div class="ex-actions">${videoBtn}${lbBtn}</div>`:'';
+        const shareBtn=(sIdx===0||ex.rm)?`<span class="ex-share-btn" onclick="event.stopPropagation();openShareModal('${encodeURIComponent(ex.n)}','${sIdx===0?effectiveRm:ex.rm||''}','${k}')">📣 Partager</span>`:'';
+        const actionsHtml = (videoBtn||lbBtn||shareBtn)?`<div class="ex-actions">${videoBtn}${lbBtn}${shareBtn}</div>`:'';
         // Réalisé + ressenti : ouverture automatique uniquement quand l'exo est coché
         const realiseRow = ex.rm?`<div class="noter-row">
                   <span class="noter-lbl">Réalisé</span>
@@ -4134,7 +4233,6 @@ function renderDays(){
                     <span style="font-size:11px;color:var(--text3)">kg</span>
                   </div>
                   ${actualWeights[k]?'<span style="font-size:11px;color:var(--green);font-weight:700">✓</span>':''}
-                  ${actualWeights[k]?`<span class="ex-share-btn" onclick="event.stopPropagation();openShareModal('${encodeURIComponent(ex.n)}','${sIdx===0?effectiveRm:ex.rm||''}','${k}')">📣 Partager</span>`:''}
                   ${prevWeekLine(dIdx,sIdx,eIdx,ex.n)}
                 </div>`:'';
         const ressentiRow = `<div class="rpe-row noter-row">
@@ -4681,10 +4779,18 @@ async function renderCommunaute(){
       const label=p.exercise_name||CMU_MOVLBL[p.movement]||p.movement||'';
       const best=(p.movement!=null)?rmBest[p.athlete_id+'|'+p.movement]:null;
       const isRecord=(w>0 && best!=null && w>best);
-      feedItems.push({id:'post:'+p.id,a:p.athletes,ts:p.created_at,label:label,weight:w,note:p.note,isRecord:isRecord,delta:isRecord?Math.round((w-best)*10)/10:null});
+      feedItems.push({id:'post:'+p.id,aid:p.athlete_id,movement:p.movement,a:p.athletes,ts:p.created_at,label:label,weight:w,note:p.note,isRecord:isRecord,delta:isRecord?Math.round((w-best)*10)/10:null});
     });
     feedItems.sort(function(a,b){return new Date(b.ts)-new Date(a.ts);});
     const feed=feedItems.slice(0,30);
+    try{
+      const pids=feed.map(function(f){return f.id.slice(5);}).filter(Boolean);
+      if(pids.length){
+        const cms=await db(`feed_comments?post_id=in.(${pids.join(',')})&select=id,post_id,athlete_id,text,created_at,athletes(pseudo)&order=created_at.asc`)||[];
+        const byPost={};cms.forEach(function(c){(byPost[c.post_id]=byPost[c.post_id]||[]).push(c);});
+        feed.forEach(function(f){f.comments=byPost[f.id.slice(5)]||[];});
+      }
+    }catch(e){console.warn('comments load failed',e);}
 
     const latest={};
     chkRows.forEach(function(r){if(!r.athlete_id||latest[r.athlete_id])return;let blob={};try{blob=JSON.parse(r.value)||{};}catch(e){}latest[r.athlete_id]={a:r.athletes||{pseudo:'Athlète'},blob:blob,ts:r.updated_at,id:r.athlete_id};});
@@ -4713,6 +4819,8 @@ async function renderCommunaute(){
       }
     }
 
+    cmuLoadEvent31();
+    cmuLoadDuels(CB);
     if(feedEl){
       if(!feed.length){feedEl.innerHTML='';if(emptyEl)emptyEl.style.display='block';}
       else{if(emptyEl)emptyEl.style.display='none';feedEl.innerHTML=feed.map(cmuCard).join('');}
@@ -4724,17 +4832,39 @@ async function renderCommunaute(){
 }
 
 function cmuCard(it){
-  const head=`<div class="cmu-chead">${cmuAv(it.a,40)}<div class="cmu-who"><div class="cmu-name">${cmuEsc(it.a.pseudo||'Athlète')} ${cmuFlag(it.a)}</div><div class="cmu-meta">${cmuMeta(it.a)}${cmuMeta(it.a)?' · ':''}${cmuAgo(it.ts)}</div></div>${cmuLvl(it.a)}</div>`;
+  const _clk=it.aid?`onclick="openAthleteProfile(\'${it.aid}\',\'${encodeURIComponent(it.a.pseudo||'')}\')" style="cursor:pointer;display:flex;align-items:center;gap:10px;flex:1;min-width:0"`:'style="display:flex;align-items:center;gap:10px;flex:1;min-width:0"';
+  const head=`<div class="cmu-chead"><div ${_clk}>${cmuAv(it.a,40)}<div class="cmu-who"><div class="cmu-name">${cmuEsc(it.a.pseudo||'Athlète')} ${cmuFlag(it.a)}</div><div class="cmu-meta">${cmuMeta(it.a)}${cmuMeta(it.a)?' · ':''}${cmuAgo(it.ts)}</div></div></div>${cmuLvl(it.a)}</div>`;
   const rec=it.isRecord&&it.delta!=null&&it.delta>0;
   const recLine=rec?`<div class="cmu-body">a battu son record 🏆</div>`:'';
   const noteLine=it.note?`<div class="cmu-note">${cmuEsc(it.note)}</div>`:'';
   const tag=rec?`<span class="tag">+${it.delta} kg</span>`:'';
   const perfRow=(it.weight>0||it.label)?`<div class="cmu-prrow"><div><div class="mv">${cmuEsc(it.label||'Perf')}</div>${it.weight>0?`<div class="kg">${it.weight} kg</div>`:''}</div>${tag}</div>`:'';
   const cls=rec?'cmu-card pr':'cmu-card';
-  return `<div class="${cls}">${head}${recLine}${noteLine}${perfRow}${cmuReactBar('post',it.id)}</div>`;
+  const uuid=(it.id||'').replace('post:','');
+  const defyBtn=(athlete&&it.aid&&it.aid!==athlete.id&&it.movement)?`<button class="cmu-defy" onclick="openDuelModal('${it.aid}','${encodeURIComponent(it.a.pseudo||'')}','${it.movement}','${encodeURIComponent(it.label||'')}')">⚔️ Défier</button>`:'';
+  return `<div class="${cls}">${head}${recLine}${noteLine}${perfRow}${cmuReactBar('post',it.id,defyBtn)}${cmuCommentsHtml(it,uuid)}</div>`;
 }
 
-function cmuReactBar(type,targetId){
+function cmuCommentsHtml(it,uuid){
+  const list=(it.comments||[]).map(function(c){
+    const who=(c.athletes&&c.athletes.pseudo)?c.athletes.pseudo:'Athlète';
+    return `<div class="cmu-cmt"><span class="cmu-cmt-who">${cmuEsc(who)}</span> ${cmuEsc(c.text)}</div>`;
+  }).join('');
+  return `<div class="cmu-comments" id="cmlist_${uuid}">${list}</div><div class="cmu-addc"><input id="cin_${uuid}" placeholder="Commenter…" maxlength="200" onkeydown="if(event.key==='Enter'){cmuComment('${uuid}');}"><button onclick="cmuComment('${uuid}')" aria-label="Envoyer">➤</button></div>`;
+}
+
+async function cmuComment(uuid){
+  if(!athlete){toast('Crée ton profil pour commenter');return;}
+  const inp=document.getElementById('cin_'+uuid); if(!inp)return;
+  const text=(inp.value||'').trim().slice(0,200); if(!text)return;
+  inp.value='';
+  const list=document.getElementById('cmlist_'+uuid);
+  if(list){const d=document.createElement('div');d.className='cmu-cmt';d.innerHTML='<span class="cmu-cmt-who">'+cmuEsc(athlete.pseudo||'Moi')+'</span> '+cmuEsc(text);list.appendChild(d);}
+  try{ await db('feed_comments','POST',{post_id:uuid,athlete_id:athlete.id,text:text}); }
+  catch(e){ toast('Erreur commentaire'); }
+}
+
+function cmuReactBar(type,targetId,extra){
   const r=cmuReactIndex[targetId]||{};
   const btns=['🔥','💪','👏'].map(function(e){
     const node=r[e]||{c:0,mine:false};
@@ -4743,7 +4873,7 @@ function cmuReactBar(type,targetId){
     const tid=cmuEsc(targetId).replace(/'/g,"&#39;");
     return `<button class="cmu-rbtn${on}" onclick="cmuReact('${type}','${tid}','${e}',this)">${e} ${cnt}</button>`;
   }).join('');
-  return `<div class="cmu-react">${btns}</div>`;
+  return `<div class="cmu-react">${btns}${extra||''}</div>`;
 }
 
 function cmuPaintReact(btn,node){
@@ -4798,21 +4928,256 @@ function autoPostPerf(key,rmKey,weight,isPR){
 let shareCtx=null;
 function openShareModal(encName,rm,key){
   const name=decodeURIComponent(encName||'');
-  const w=actualWeights[key];
-  if(!w){toast('Entre d\'abord ton poids réalisé');return;}
-  shareCtx={name:name,rm:rm||null,key:key,weight:parseFloat(w)};
+  shareCtx={name:name,rm:rm||null,key:key};
   document.getElementById('shareModalTitle').textContent=name;
-  document.getElementById('shareModalSub').textContent=`${w} kg · visible par le groupe`;
+  document.getElementById('shareModalSub').textContent='Ta perf du jour, visible par le groupe';
+  const wi=document.getElementById('shareWeight'); if(wi) wi.value=actualWeights[key]||'';
   const ta=document.getElementById('shareNote'); if(ta) ta.value='';
   document.getElementById('shareModal').classList.add('show');
 }
 function closeShareModal(){const m=document.getElementById('shareModal');if(m)m.classList.remove('show');shareCtx=null;}
 async function submitShare(){
   if(!shareCtx||!athlete){closeShareModal();return;}
+  const weight=parseFloat(document.getElementById('shareWeight').value);
+  if(!weight||isNaN(weight)){toast('Entre le poids réalisé');return;}
   const note=(document.getElementById('shareNote').value||'').trim().slice(0,160);
   const c=shareCtx; closeShareModal();
-  await upsertFeedPost({kind:'perf',movement:c.rm||null,exercise_name:c.name,weight:c.weight,note:note||null,cycle:currentBlock,week_num:currentWeek+1}, 'ex:'+c.key);
+  actualWeights[c.key]=weight; try{localStorage.setItem('soc_actual',JSON.stringify(actualWeights)); if(athlete) syncSessionLog('actual', actualWeights);}catch(e){}
+  await upsertFeedPost({kind:'perf',movement:c.rm||null,exercise_name:c.name,weight:weight,note:note||null,cycle:currentBlock,week_num:currentWeek+1}, 'ex:'+c.key);
   toast('📣 Partagé au groupe !');
+  try{if(typeof renderDays==='function') renderDays();}catch(e){}
+}
+
+
+// ─── DUELS ────────────────────────────────────────────────
+let cmuDuelCtx=null;
+function cmuCycleEnd(cb){const b=BLOCKS[cb];if(!b||!b.starts||!b.starts.length)return new Date(Date.now()+14*86400000);const last=b.starts[b.starts.length-1];return new Date(last.getTime()+7*86400000);}
+function cmuDaysLeft(end){const ms=new Date(end).getTime()-Date.now();return Math.max(0,Math.ceil(ms/86400000));}
+function cmuDuelBadge(n){const dot=document.getElementById('cmuNavDot');if(dot)dot.style.display=n>0?'block':'none';}
+
+async function cmuLoadDuels(CB){
+  const wrap=document.getElementById('cmuDuels');
+  if(!wrap||!athlete){if(wrap)wrap.innerHTML='';return;}
+  try{
+    const mine=await db(`duels?or=(challenger_id.eq.${athlete.id},challenged_id.eq.${athlete.id})&select=*,challenger:athletes!duels_challenger_id_fkey(pseudo),challenged:athletes!duels_challenged_id_fkey(pseudo)&order=created_at.desc&limit=40`)||[];
+    if(!mine.length){wrap.innerHTML='';cmuDuelBadge(0);return;}
+    const scores=await db('cycle_scores?select=athlete_id,movement,weight,created_at&order=created_at.desc&limit=1500')||[];
+    const best=function(aid,mov,since){let m=0;const s0=new Date(since).getTime();scores.forEach(function(s){if(s.athlete_id===aid&&s.movement===mov&&new Date(s.created_at).getTime()>=s0){const w=parseFloat(s.weight)||0;if(w>m)m=w;}});return m;};
+    const now=Date.now();
+    for(const d of mine){
+      if(d.status==='active' && d.period_end && new Date(d.period_end).getTime()<now){
+        const cb=best(d.challenger_id,d.movement,d.created_at), cd=best(d.challenged_id,d.movement,d.created_at);
+        const win=cb>cd?d.challenger_id:(cd>cb?d.challenged_id:null);
+        try{await db(`duels?id=eq.${d.id}`,'PATCH',{status:'done',winner_id:win,challenger_best:cb,challenged_best:cd,updated_at:new Date().toISOString()});}catch(e){}
+        d.status='done';d.winner_id=win;d.challenger_best=cb;d.challenged_best=cd;
+      }
+    }
+    cmuRenderDuels(mine,best);
+    cmuDuelBadge(mine.filter(function(d){return d.status==='pending'&&d.challenged_id===athlete.id;}).length);
+  }catch(e){console.warn('duels load failed',e);wrap.innerHTML='';}
+}
+
+function cmuRenderDuels(duels,best){
+  const wrap=document.getElementById('cmuDuels'); const me=athlete.id;
+  const mvl=function(d){return d.exercise_name||CMU_MOVLBL[d.movement]||d.movement;};
+  const nm=function(d,who){const a=who==='c1'?d.challenger:d.challenged;return (a&&a.pseudo)?a.pseudo:'Athlète';};
+  const dt=function(x){return new Date(x).toLocaleDateString('fr-FR',{day:'numeric',month:'short'});};
+  const received=duels.filter(function(d){return d.status==='pending'&&d.challenged_id===me;});
+  const sent=duels.filter(function(d){return d.status==='pending'&&d.challenger_id===me;});
+  const active=duels.filter(function(d){return d.status==='active';});
+  const done=duels.filter(function(d){return d.status==='done';}).slice(0,3);
+  let html='';
+  received.forEach(function(d){
+    html+=`<div class="cmu-duel recv"><div class="cmu-duel-h">⚔️ <b>${cmuEsc(nm(d,'c1'))}</b> te défie · ${cmuEsc(mvl(d))}</div><div class="cmu-duel-sub">Jusqu'au ${dt(d.period_end)} · le plus gros max gagne</div><div class="cmu-duel-btns"><button class="cmu-duel-ok" onclick="duelRespond('${d.id}','active')">Accepter</button><button class="cmu-duel-no" onclick="duelRespond('${d.id}','declined')">Refuser</button></div></div>`;
+  });
+  active.forEach(function(d){
+    const iAmCh=d.challenger_id===me;
+    const oppName=iAmCh?nm(d,'c2'):nm(d,'c1');
+    const myBest=best(me,d.movement,d.created_at), oppBest=best(iAmCh?d.challenged_id:d.challenger_id,d.movement,d.created_at);
+    const lead=myBest>oppBest?'me':(oppBest>myBest?'opp':'tie');
+    const dl=cmuDaysLeft(d.period_end);
+    html+=`<div class="cmu-duel active"><div class="cmu-duel-h">⚔️ Duel en cours · ${cmuEsc(mvl(d))}</div><div class="cmu-duel-vs"><div class="side ${lead==='me'?'win':''}"><div class="nm">Toi</div><div class="kgv">${myBest?myBest+' kg':'—'}</div></div><div class="mid">VS</div><div class="side ${lead==='opp'?'win':''}"><div class="nm">${cmuEsc(oppName)}</div><div class="kgv">${oppBest?oppBest+' kg':'—'}</div></div></div><div class="cmu-duel-sub">${dl} jour${dl>1?'s':''} restant${dl>1?'s':''}</div></div>`;
+  });
+  sent.forEach(function(d){
+    html+=`<div class="cmu-duel sent"><div class="cmu-duel-h">⚔️ Défi envoyé à <b>${cmuEsc(nm(d,'c2'))}</b> · ${cmuEsc(mvl(d))}</div><div class="cmu-duel-sub">En attente de sa réponse</div></div>`;
+  });
+  done.forEach(function(d){
+    const iWon=d.winner_id===me, tie=!d.winner_id;
+    const opp=d.challenger_id===me?nm(d,'c2'):nm(d,'c1');
+    const myB=d.challenger_id===me?d.challenger_best:d.challenged_best, oppB=d.challenger_id===me?d.challenged_best:d.challenger_best;
+    html+=`<div class="cmu-duel done"><div class="cmu-duel-h">${tie?'Égalité':(iWon?'🏆 Gagné':'Perdu')} contre <b>${cmuEsc(opp)}</b> · ${cmuEsc(mvl(d))}</div><div class="cmu-duel-sub">${myB?myB+' kg':'—'} contre ${oppB?oppB+' kg':'—'}</div></div>`;
+  });
+  wrap.innerHTML = html ? `<div class="cmu-slab"><div class="t">Duels</div></div>${html}` : '';
+}
+
+async function duelRespond(id,status){
+  try{ await db(`duels?id=eq.${id}`,'PATCH',{status:status,updated_at:new Date().toISOString()}); toast(status==='active'?'Duel accepté ⚔️':'Duel refusé'); renderCommunaute(); }
+  catch(e){ toast('Erreur'); }
+}
+
+function openDuelModal(aid,encName,movement,encLabel){
+  if(!athlete){toast('Crée ton profil');return;}
+  if(aid===athlete.id){toast('Tu ne peux pas te défier toi-même');return;}
+  const name=decodeURIComponent(encName||''); const label=decodeURIComponent(encLabel||'')||CMU_MOVLBL[movement]||movement;
+  cmuDuelCtx={aid:aid,name:name,movement:movement,label:label};
+  document.getElementById('duelModalTitle').textContent='Défier '+name;
+  document.getElementById('duelModalSub').textContent=`${label} · le plus gros max d'ici la fin du mois gagne`;
+  document.getElementById('duelModal').classList.add('show');
+}
+function closeDuelModal(){const m=document.getElementById('duelModal');if(m)m.classList.remove('show');cmuDuelCtx=null;}
+async function submitDuel(){
+  if(!cmuDuelCtx||!athlete){closeDuelModal();return;}
+  const c=cmuDuelCtx; const CB=cmuCycle(); closeDuelModal();
+  try{
+    const dup=await db(`duels?challenger_id=eq.${athlete.id}&challenged_id=eq.${c.aid}&movement=eq.${encodeURIComponent(c.movement)}&status=in.(pending,active)&select=id`);
+    if(dup&&dup.length){toast('Défi déjà en cours sur cet exo');return;}
+    await db('duels','POST',{challenger_id:athlete.id,challenged_id:c.aid,movement:c.movement,exercise_name:c.label,cycle:CB,period_end:cmuCycleEnd(CB).toISOString(),status:'pending'});
+    toast('⚔️ Défi envoyé à '+c.name+' !');
+  }catch(e){toast('Erreur duel');}
+}
+
+
+// ─── PROFIL PUBLIC ────────────────────────────────────────
+const CMU_PROFILE_RMS=[{key:'arr',label:'Arraché'},{key:'ej',label:'Épaulé-jeté'},{key:'squat',label:'Back squat'},{key:'fs',label:'Front squat'}];
+function closeAthProfile(){const m=document.getElementById('athProfileModal');if(m)m.classList.remove('show');}
+async function openAthleteProfile(aid,encName){
+  if(!aid)return;
+  const name=decodeURIComponent(encName||'');
+  const m=document.getElementById('athProfileModal');
+  const body=document.getElementById('athProfileBody');
+  if(body)body.innerHTML='<div style="padding:3rem;text-align:center;color:var(--text3);font-size:13px">Chargement…</div>';
+  if(m)m.classList.add('show');
+  try{
+    const res=await Promise.all([
+      db(`athletes?id=eq.${aid}&select=pseudo,gender,bodyweight,country,club,level`),
+      db(`rm_records?athlete_id=eq.${aid}&select=movement,weight`),
+      db(`feed_posts?athlete_id=eq.${aid}&select=id,movement,exercise_name,weight,note,created_at&order=created_at.desc&limit=8`)
+    ]);
+    const a=(res[0]&&res[0][0])||{pseudo:name};
+    const rmap={}; (res[1]||[]).forEach(function(r){const w=parseFloat(r.weight)||0;if(!rmap[r.movement]||w>rmap[r.movement])rmap[r.movement]=w;});
+    renderAthProfile(aid,a,rmap,res[2]||[]);
+  }catch(e){ if(body)body.innerHTML='<div style="padding:3rem;text-align:center;color:var(--text3);font-size:13px">Profil indisponible</div>'; }
+}
+function renderAthProfile(aid,a,rmap,posts){
+  const body=document.getElementById('athProfileBody'); if(!body)return;
+  const lvl=cmuLvl(a); const flag=cmuFlag(a);
+  const metaBits=[]; if(a.gender) metaBits.push(a.gender==='F'?'Femme':'Homme'); if(a.bodyweight) metaBits.push(a.bodyweight+' kg'); if(a.club) metaBits.push(cmuEsc(a.club));
+  const recs=CMU_PROFILE_RMS.map(function(r){
+    const v=rmap[r.key];
+    return `<div class="ath-rec"><div class="ath-rec-l">${r.label}</div><div class="ath-rec-v">${v?v+' kg':'—'}</div></div>`;
+  }).join('');
+  const total=rmap['total']; const sinc=(total&&a.bodyweight&&a.gender)?calcSinclair(total,a.bodyweight,a.gender):0;
+  const totalRow=total?`<div class="ath-total"><div><div class="ath-rec-l">Total officiel</div><div class="ath-rec-v" style="color:var(--gold-soft)">${total} kg</div></div>${sinc?`<div style="text-align:right"><div class="ath-rec-l">Sinclair</div><div class="ath-rec-v" style="color:var(--gold-soft)">${sinc}</div></div>`:''}</div>`:'';
+  const postList=posts.length?posts.map(function(p){
+    const lab=p.exercise_name||CMU_MOVLBL[p.movement]||p.movement||'Perf';
+    const defy=(athlete&&aid!==athlete.id&&p.movement)?`<button class="ath-defy" onclick="closeAthProfile();openDuelModal('${aid}','${encodeURIComponent(a.pseudo||'')}','${p.movement}','${encodeURIComponent(lab)}')">⚔️</button>`:'';
+    return `<div class="ath-perf"><div style="flex:1;min-width:0"><div class="ath-perf-l">${cmuEsc(lab)}</div>${p.note?`<div class="ath-perf-note">${cmuEsc(p.note)}</div>`:''}</div><div class="ath-perf-kg">${p.weight?p.weight+' kg':''}</div>${defy}</div>`;
+  }).join(''):'<div style="color:var(--text3);font-size:12px;padding:4px 0">Pas encore de perf partagée.</div>';
+  const defMov=rmap['squat']?'squat':(rmap['arr']?'arr':(rmap['ej']?'ej':'squat'));
+  const defLab=CMU_MOVLBL[defMov]||defMov;
+  const defyBig=(athlete&&aid!==athlete.id)?`<button class="ath-defy-big" onclick="closeAthProfile();openDuelModal('${aid}','${encodeURIComponent(a.pseudo||'')}','${defMov}','${encodeURIComponent(defLab)}')">⚔️ Défier en duel</button>`:'';
+  body.innerHTML=`
+    <div class="ath-head">
+      ${cmuAv(a,64)}
+      <div class="ath-name">${cmuEsc(a.pseudo||'Athlète')} ${flag}</div>
+      <div class="ath-meta">${metaBits.join(' · ')}</div>
+      ${lvl?`<div style="margin-top:8px">${lvl}</div>`:''}
+    </div>
+    ${defyBig}
+    <div class="ath-sec">Records</div>
+    <div class="ath-recs">${recs}</div>
+    ${totalRow}
+    <div class="ath-sec">Perfs récentes</div>
+    <div class="ath-perfs">${postList}</div>
+  `;
+}
+
+
+// ─── ÉVÈNEMENT : MAX DU 31/12 ─────────────────────────────
+// Pour changer / retirer l'évènement l'an prochain : édite cette constante.
+const EVENT_31={
+  key:'max_31_12_2026',
+  title:'Max du 31 décembre',
+  place:'Powercamp',
+  dayStart:new Date(2026,11,31,0,0,0),
+  dayEnd:new Date(2027,0,1,0,0,0),
+  until:new Date(2027,0,2,0,0,0)
+};
+let cmuMyRsvp=null;
+
+async function cmuLoadEvent31(){
+  const wrap=document.getElementById('cmuEvent'); if(!wrap)return;
+  const now=Date.now();
+  if(now>EVENT_31.until.getTime()){wrap.innerHTML='';return;}
+  try{
+    const parts=await db(`event_rsvp?event=eq.${EVENT_31.key}&select=athlete_id,status,athletes(pseudo,gender,country)`)||[];
+    let wall=[];
+    if(now>=EVENT_31.dayStart.getTime()){
+      wall=await db(`feed_posts?created_at=gte.${EVENT_31.dayStart.toISOString()}&created_at=lt.${EVENT_31.dayEnd.toISOString()}&select=id,movement,exercise_name,weight,${'athletes(pseudo,gender,country,level)'}&order=weight.desc&limit=30`)||[];
+    }
+    renderEvent31(parts,wall);
+  }catch(e){console.warn('event load failed',e);wrap.innerHTML='';}
+}
+
+function renderEvent31(parts,wall){
+  const wrap=document.getElementById('cmuEvent'); if(!wrap)return;
+  const now=Date.now();
+  cmuMyRsvp=null;
+  if(athlete){const mine=parts.find(function(p){return p.athlete_id===athlete.id;});if(mine)cmuMyRsvp=mine.status;}
+  // compte à rebours
+  const dStart=EVENT_31.dayStart.getTime();
+  let countHtml;
+  if(now<dStart){
+    const days=Math.ceil((dStart-now)/86400000);
+    countHtml=`<div class="ev-count"><div class="ev-num">J-${days}</div><div class="ev-lbl">jusqu'au grand max</div></div>`;
+  }else if(now<EVENT_31.dayEnd.getTime()){
+    countHtml=`<div class="ev-count"><div class="ev-num" style="color:var(--red);font-size:28px">HEAVY SQUAT DAY</div><div class="ev-lbl">le max de fin d'année, c'est maintenant</div></div>`;
+  }else{
+    countHtml=`<div class="ev-count"><div class="ev-num" style="font-size:20px">Terminé 🏆</div><div class="ev-lbl">bravo à tous</div></div>`;
+  }
+  // participants
+  const pc=parts.length;
+  const avs=parts.slice(0,7).map(function(p){return cmuAv(p.athletes||{pseudo:'?'},28);}).join('');
+  const partsHtml=pc?`<div class="ev-parts"><div class="ev-avs">${avs}</div><div class="ev-pc"><b>${pc}</b> athlète${pc>1?'s':''} dans le coup</div></div>`:'<div class="ev-parts"><div class="ev-pc">Sois le premier à t\'inscrire</div></div>';
+  // rsvp
+  const rsvpHtml=(now<EVENT_31.dayEnd.getTime())?`<div class="ev-rsvp"><button class="ev-btn${cmuMyRsvp==='powercamp'?' on':''}" onclick="rsvpSet('powercamp')">💪 À Powercamp</button><button class="ev-btn${cmuMyRsvp==='distance'?' on':''}" onclick="rsvpSet('distance')">📍 À distance</button></div>`:'';
+  // mur des maxs (le jour J)
+  let wallHtml='';
+  if(wall&&wall.length){
+    const rows=wall.map(function(p,i){
+      const lab=p.exercise_name||CMU_MOVLBL[p.movement]||p.movement||'';
+      const medal=i===0?'🥇':(i===1?'🥈':(i===2?'🥉':''));
+      return `<div class="ev-wrow"><span class="ev-wrk">${medal||(i+1)}</span>${cmuAv(p.athletes||{pseudo:'?'},26)}<span class="ev-wnm">${cmuEsc((p.athletes&&p.athletes.pseudo)||'Athlète')}</span><span class="ev-wmv">${cmuEsc(lab)}</span><span class="ev-wkg">${p.weight} kg</span></div>`;
+    }).join('');
+    wallHtml=`<div class="ev-wall"><div class="ev-wall-t">Les maxs du jour</div>${rows}</div>`;
+  }else if(now>=EVENT_31.dayStart.getTime()&&now<EVENT_31.dayEnd.getTime()){
+    wallHtml=`<div class="ev-wall-empty">Les maxs s'afficheront ici au fur et à mesure. Partage les tiens depuis ta séance 📣</div>`;
+  }
+  const note=(now<EVENT_31.dayStart.getTime())?`<div class="ev-note">Rendez-vous à ${EVENT_31.place}. Préviens-nous sur Instagram si tu viens.</div>`:'';
+  wrap.innerHTML=`<div class="cmu-event">
+    <div class="ev-badge">🏆 Évènement</div>
+    <div class="ev-title">MAX DU 31 DÉCEMBRE</div>
+    <div class="ev-sub">Le grand max de fin d'année à ${EVENT_31.place}</div>
+    ${countHtml}
+    ${partsHtml}
+    ${rsvpHtml}
+    ${note}
+    ${wallHtml}
+  </div>`;
+}
+
+async function rsvpSet(status){
+  if(!athlete){toast('Crée ton profil pour t\'inscrire');return;}
+  try{
+    const ex=await db(`event_rsvp?athlete_id=eq.${athlete.id}&event=eq.${EVENT_31.key}&select=id,status`);
+    if(ex&&ex.length){
+      if(ex[0].status===status){ await db(`event_rsvp?id=eq.${ex[0].id}`,'DELETE'); toast('Désinscrit'); }
+      else { await db(`event_rsvp?id=eq.${ex[0].id}`,'PATCH',{status:status,updated_at:new Date().toISOString()}); toast('C\'est noté ⚡'); }
+    }else{
+      await db('event_rsvp','POST',{athlete_id:athlete.id,event:EVENT_31.key,status:status}); toast('C\'est noté ⚡');
+    }
+    cmuLoadEvent31();
+  }catch(e){toast('Erreur');}
 }
 
 // PANEL SWITCH

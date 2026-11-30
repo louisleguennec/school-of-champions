@@ -367,6 +367,11 @@ body{min-height:100vh;padding-bottom:calc(70px + env(safe-area-inset-bottom,0px)
 .cmu-rbtn.on{background:var(--gold-dim);border-color:rgba(79,155,255,.45);color:var(--gold-soft)}
 .cmu-rbtn:active{transform:scale(.94)}
 
+.ex-share-btn{display:inline-flex;align-items:center;gap:3px;font-family:var(--font-ui);font-size:11px;font-weight:700;letter-spacing:.3px;color:var(--gold-soft);background:var(--gold-dim);border:1px solid rgba(79,155,255,.3);border-radius:7px;padding:4px 9px;cursor:pointer;margin-left:2px;white-space:nowrap}
+.ex-share-btn:active{transform:scale(.95)}
+#shareModal{position:fixed;inset:0;background:rgba(0,0,0,0.85);z-index:500;display:none;align-items:flex-end;justify-content:center}
+#shareModal.show{display:flex}
+.cmu-note{margin-top:9px;font-size:13.5px;line-height:1.4;color:var(--text);background:var(--surface2);border:1px solid var(--border);border-left:3px solid var(--gold);border-radius:8px;padding:9px 11px}
 </style>
 </head>
 <body>
@@ -551,6 +556,18 @@ body{min-height:100vh;padding-bottom:calc(70px + env(safe-area-inset-bottom,0px)
         <button onclick="saveMyProfile()" style="background:var(--gold);border:none;border-radius:10px;padding:10px;color:var(--white);font-family:var(--font-body);font-size:15px;font-weight:700;letter-spacing:1px;text-transform:uppercase;cursor:pointer;margin-top:4px">💾 Enregistrer</button>
       </div>
     </div>
+    <div style="margin:0 1rem 1.25rem">
+      <div style="font-size:11px;font-weight:700;letter-spacing:2px;text-transform:uppercase;color:var(--text2);margin-bottom:10px">Partage dans le fil</div>
+      <label style="display:flex;align-items:center;justify-content:space-between;background:var(--surface);border:1px solid var(--border);border-radius:10px;padding:11px 14px;margin-bottom:8px;cursor:pointer">
+        <span style="font-size:13px;color:var(--text)">Partager mes perfs automatiquement</span>
+        <input type="checkbox" id="togPerfs" onchange="setSharePref('share_perfs',this.checked)" style="width:20px;height:20px;accent-color:var(--gold);cursor:pointer;flex-shrink:0">
+      </label>
+      <label style="display:flex;align-items:center;justify-content:space-between;background:var(--surface);border:1px solid var(--border);border-radius:10px;padding:11px 14px;cursor:pointer">
+        <span style="font-size:13px;color:var(--text)">Partager mes records automatiquement</span>
+        <input type="checkbox" id="togRecords" onchange="setSharePref('share_records',this.checked)" style="width:20px;height:20px;accent-color:var(--gold);cursor:pointer;flex-shrink:0">
+      </label>
+      <div style="font-size:11px;color:var(--text3);margin-top:8px;line-height:1.4">Tu peux toujours partager une perf précise avec le bouton 📣 dans ta séance.</div>
+    </div>
     <div style="margin:0 1rem">
       <div style="font-size:11px;font-weight:700;letter-spacing:2px;text-transform:uppercase;color:var(--text2);margin-bottom:10px">Mes records all-time</div>
       <div id="myRecords" style="display:flex;flex-direction:column;gap:8px"></div>
@@ -695,6 +712,19 @@ body{min-height:100vh;padding-bottom:calc(70px + env(safe-area-inset-bottom,0px)
     <div class="score-btns">
       <button class="score-cancel" onclick="closeScoreModal()">Annuler</button>
       <button class="score-submit" onclick="submitScore()">🏆 Soumettre</button>
+    </div>
+  </div>
+</div>
+
+<!-- SHARE MODAL -->
+<div id="shareModal" onclick="if(event.target===this)closeShareModal()">
+  <div class="score-sheet">
+    <div class="score-sheet-title" id="shareModalTitle">Partager</div>
+    <div class="score-sheet-sub" id="shareModalSub"></div>
+    <textarea id="shareNote" maxlength="160" placeholder="Ajoute un mot (optionnel) : grosse séance, enfin le 100 kg !" style="width:100%;min-height:62px;background:var(--surface2);border:1px solid var(--border2);border-radius:12px;padding:12px;color:var(--text);font-family:var(--font-ui);font-size:14px;resize:none;outline:none;margin-bottom:1rem;box-sizing:border-box"></textarea>
+    <div class="score-btns">
+      <button class="score-cancel" onclick="closeShareModal()">Annuler</button>
+      <button class="score-submit" onclick="submitShare()">📣 Partager</button>
     </div>
   </div>
 </div>
@@ -3857,12 +3887,12 @@ function saveActual(key,dIdx,val,rmKey,isLb){
   localStorage.setItem('soc_actual',JSON.stringify(actualWeights));
   if(athlete) syncSessionLog('actual', actualWeights);
   // ❌ Ne pas modifier les RMs automatiquement — seulement via "Mes RM"
-  if(isLb==='1'&&athlete) submitActualToLb(rmKey,w);
+  if(isLb==='1'&&athlete) submitActualToLb(rmKey,w,key);
   renderDays();
   updateTonnage();
 }
 
-async function submitActualToLb(rmKey,weight){
+async function submitActualToLb(rmKey,weight,key){
   if(!rmKey||!athlete) return;
   const isPR = celebratePR(rmKey, weight);
   try{
@@ -3881,6 +3911,7 @@ async function submitActualToLb(rmKey,weight){
       await db('rm_records?id=eq.'+existing[0].id,'PATCH',{weight:weight});
     }
     if(!isPR) toast('🏆 Score soumis au leaderboard !');
+    if(key) autoPostPerf(key,rmKey,weight,isPR);
     loadLeaderboards();
   } catch(e){console.warn('LB submit failed',e);}
 }
@@ -4103,6 +4134,7 @@ function renderDays(){
                     <span style="font-size:11px;color:var(--text3)">kg</span>
                   </div>
                   ${actualWeights[k]?'<span style="font-size:11px;color:var(--green);font-weight:700">✓</span>':''}
+                  ${actualWeights[k]?`<span class="ex-share-btn" onclick="event.stopPropagation();openShareModal('${encodeURIComponent(ex.n)}','${sIdx===0?effectiveRm:ex.rm||''}','${k}')">📣 Partager</span>`:''}
                   ${prevWeekLine(dIdx,sIdx,eIdx,ex.n)}
                 </div>`:'';
         const ressentiRow = `<div class="rpe-row noter-row">
@@ -4426,6 +4458,8 @@ function renderProfile(){
   const eb=document.getElementById('editBw'); if(eb) eb.value=athlete.bodyweight||'';
   const ecl=document.getElementById('editClub'); if(ecl) ecl.value=athlete.club||'';
   const el=document.getElementById('editLevel'); if(el) el.value=athlete.level||'';
+  const tp=document.getElementById('togPerfs'); if(tp) tp.checked=athlete.share_perfs!==false;
+  const tr=document.getElementById('togRecords'); if(tr) tr.checked=athlete.share_records!==false;
   const rec=document.getElementById('myRecords');
   rec.innerHTML=LB_ALLTIME.map(m=>{
     const val=rmsAllTime[m.key];
@@ -4592,7 +4626,6 @@ function cmuNormLevel(lv){return(lv||'').toLowerCase().replace(/[^a-z]/g,'');}
 function cmuLvl(a){const n=a?cmuNormLevel(a.level):'';return(n&&CMU_LEVEL[n])?`<span class="cmu-lvl">${CMU_LEVEL[n]}</span>`:'';}
 function cmuFlag(a){const c=a&&a.country;if(!c||/[a-z]/i.test(c))return'';return`<span class="cmu-flag">${c}</span>`;}
 
-// Cycle actif = bloc non archivé le plus récent (avance tout seul quand un nouveau bloc est ajouté)
 function cmuCycle(){let best=null,bd=-1;Object.keys(BLOCKS).forEach(function(id){const b=BLOCKS[id];if(b.readonly)return;const t=(b.starts&&b.starts[0])?b.starts[0].getTime():-1;if(t>bd){bd=t;best=id;}});return best||currentBlock;}
 function cmuCycleWeek(cb){const b=BLOCKS[cb];if(!b||!b.starts)return 0;const now=Date.now();let wi=0;b.starts.forEach(function(d,i){if(now>=d.getTime())wi=i;});return Math.min(wi,b.starts.length-1);}
 
@@ -4629,38 +4662,33 @@ async function renderCommunaute(){
     const athSel='athletes(pseudo,gender,country,club,level)';
     const results=await Promise.all([
       db(`session_logs?cycle=eq.${CB}&key=like.chk_*&select=athlete_id,value,updated_at,${athSel}&order=updated_at.desc`),
-      db(`cycle_scores?select=id,athlete_id,movement,exercise_name,weight,week_num,created_at,${athSel}&order=created_at.desc&limit=60`),
+      db(`feed_posts?select=id,athlete_id,kind,movement,exercise_name,weight,note,created_at,${athSel}&order=created_at.desc&limit=60`),
       db('rm_records?select=athlete_id,movement,weight'),
       db('reactions?select=target_type,target_id,emoji,athlete_id')
     ]);
-    const chkRows=results[0]||[], scoreRows=results[1]||[], allRm=results[2]||[], reacts=results[3]||[];
+    const chkRows=results[0]||[], postRows=results[1]||[], allRm=results[2]||[], reacts=results[3]||[];
 
-    // Réactions
     const rx={};reacts.forEach(function(x){const k=x.target_id;if(!rx[k])rx[k]={};if(!rx[k][x.emoji])rx[k][x.emoji]={c:0,mine:false};rx[k][x.emoji].c++;if(athlete&&x.athlete_id===athlete.id)rx[k][x.emoji].mine=true;});
     cmuReactIndex=rx;
 
-    // Meilleur record déclaré par (athlète,mouvement) pour détecter un record battu
     const rmBest={};allRm.forEach(function(r){const k=r.athlete_id+'|'+r.movement;const w=parseFloat(r.weight)||0;if(rmBest[k]==null||w>rmBest[k])rmBest[k]=w;});
 
     const RECENT=new Date(Date.now()-14*86400000);
-
-    // Fil de perfs
     const feedItems=[];
-    scoreRows.forEach(function(r){
-      if(!r.athletes)return;const w=parseFloat(r.weight)||0;if(w<=0)return;if(new Date(r.created_at)<RECENT)return;
-      const label=r.exercise_name||CMU_MOVLBL[r.movement]||r.movement;
-      const best=rmBest[r.athlete_id+'|'+r.movement];
-      const isRecord=(best!=null && w>best);
-      feedItems.push({id:'score:'+r.id,a:r.athletes,ts:r.created_at,label:label,weight:w,isRecord:isRecord,delta:isRecord?Math.round((w-best)*10)/10:null});
+    postRows.forEach(function(p){
+      if(!p.athletes)return;if(new Date(p.created_at)<RECENT)return;
+      const w=parseFloat(p.weight)||0;
+      const label=p.exercise_name||CMU_MOVLBL[p.movement]||p.movement||'';
+      const best=(p.movement!=null)?rmBest[p.athlete_id+'|'+p.movement]:null;
+      const isRecord=(w>0 && best!=null && w>best);
+      feedItems.push({id:'post:'+p.id,a:p.athletes,ts:p.created_at,label:label,weight:w,note:p.note,isRecord:isRecord,delta:isRecord?Math.round((w-best)*10)/10:null});
     });
     feedItems.sort(function(a,b){return new Date(b.ts)-new Date(a.ts);});
     const feed=feedItems.slice(0,30);
 
-    // Dernier blob par athlète (présence + régularité)
     const latest={};
     chkRows.forEach(function(r){if(!r.athlete_id||latest[r.athlete_id])return;let blob={};try{blob=JSON.parse(r.value)||{};}catch(e){}latest[r.athlete_id]={a:r.athletes||{pseudo:'Athlète'},blob:blob,ts:r.updated_at,id:r.athlete_id};});
 
-    // Présence (semaine en cours)
     const pres=Object.keys(latest).map(function(id){return latest[id];}).filter(function(o){return cmuValDays(o.blob,CB).some(function(d){return d.wi===CW;});});
     if(presEl){
       if(pres.length){
@@ -4672,7 +4700,6 @@ async function renderCommunaute(){
       }else{presEl.style.display='none';}
     }
 
-    // Régularité (toi) + rang
     if(streakEl){
       const myBlob=(athlete&&latest[athlete.id])?latest[athlete.id].blob:(typeof checked!=='undefined'?checked:{});
       const myStreak=athlete?cmuStreak(myBlob,CB,CW):0;
@@ -4699,11 +4726,12 @@ async function renderCommunaute(){
 function cmuCard(it){
   const head=`<div class="cmu-chead">${cmuAv(it.a,40)}<div class="cmu-who"><div class="cmu-name">${cmuEsc(it.a.pseudo||'Athlète')} ${cmuFlag(it.a)}</div><div class="cmu-meta">${cmuMeta(it.a)}${cmuMeta(it.a)?' · ':''}${cmuAgo(it.ts)}</div></div>${cmuLvl(it.a)}</div>`;
   const rec=it.isRecord&&it.delta!=null&&it.delta>0;
-  const body=rec?`<div class="cmu-body">a battu son record 🏆</div>`:'';
+  const recLine=rec?`<div class="cmu-body">a battu son record 🏆</div>`:'';
+  const noteLine=it.note?`<div class="cmu-note">${cmuEsc(it.note)}</div>`:'';
   const tag=rec?`<span class="tag">+${it.delta} kg</span>`:'';
-  const extra=`<div class="cmu-prrow"><div><div class="mv">${cmuEsc(it.label)}</div><div class="kg">${it.weight} kg</div></div>${tag}</div>`;
+  const perfRow=(it.weight>0||it.label)?`<div class="cmu-prrow"><div><div class="mv">${cmuEsc(it.label||'Perf')}</div>${it.weight>0?`<div class="kg">${it.weight} kg</div>`:''}</div>${tag}</div>`:'';
   const cls=rec?'cmu-card pr':'cmu-card';
-  return `<div class="${cls}">${head}${body}${extra}${cmuReactBar('score',it.id)}</div>`;
+  return `<div class="${cls}">${head}${recLine}${noteLine}${perfRow}${cmuReactBar('post',it.id)}</div>`;
 }
 
 function cmuReactBar(type,targetId){
@@ -4740,6 +4768,51 @@ async function cmuReact(type,targetId,emoji,btn){
     if(wasMine){node.c++;node.mine=true;}else{node.c=Math.max(0,node.c-1);node.mine=false;}
     cmuPaintReact(btn,node);toast('Erreur réaction');
   }
+}
+
+// ─── PARTAGE AU FIL ───────────────────────────────────────
+async function upsertFeedPost(fields, srcKey){
+  if(!athlete) return;
+  fields.athlete_id=athlete.id; fields.src_key=srcKey;
+  try{
+    const ex=await db(`feed_posts?athlete_id=eq.${athlete.id}&src_key=eq.${encodeURIComponent(srcKey)}&select=id`);
+    if(ex && ex.length){
+      const patch={}; Object.keys(fields).forEach(function(k){ if(k!=='athlete_id'&&k!=='src_key') patch[k]=fields[k]; });
+      patch.created_at=new Date().toISOString();
+      await db(`feed_posts?id=eq.${ex[0].id}`,'PATCH',patch);
+    }else{
+      await db('feed_posts','POST',fields);
+    }
+  }catch(e){ console.warn('feed post failed',e); }
+}
+
+// auto-post d'une perf loggée (appelé depuis submitActualToLb)
+function autoPostPerf(key,rmKey,weight,isPR){
+  if(!athlete) return;
+  const perfsOn = athlete.share_perfs!==false;
+  const recordsOn = athlete.share_records!==false;
+  if(!(perfsOn || (isPR && recordsOn))) return;
+  upsertFeedPost({kind:isPR?'record':'perf',movement:rmKey||null,weight:weight,cycle:currentBlock,week_num:currentWeek+1}, 'ex:'+key);
+}
+
+let shareCtx=null;
+function openShareModal(encName,rm,key){
+  const name=decodeURIComponent(encName||'');
+  const w=actualWeights[key];
+  if(!w){toast('Entre d\'abord ton poids réalisé');return;}
+  shareCtx={name:name,rm:rm||null,key:key,weight:parseFloat(w)};
+  document.getElementById('shareModalTitle').textContent=name;
+  document.getElementById('shareModalSub').textContent=`${w} kg · visible par le groupe`;
+  const ta=document.getElementById('shareNote'); if(ta) ta.value='';
+  document.getElementById('shareModal').classList.add('show');
+}
+function closeShareModal(){const m=document.getElementById('shareModal');if(m)m.classList.remove('show');shareCtx=null;}
+async function submitShare(){
+  if(!shareCtx||!athlete){closeShareModal();return;}
+  const note=(document.getElementById('shareNote').value||'').trim().slice(0,160);
+  const c=shareCtx; closeShareModal();
+  await upsertFeedPost({kind:'perf',movement:c.rm||null,exercise_name:c.name,weight:c.weight,note:note||null,cycle:currentBlock,week_num:currentWeek+1}, 'ex:'+c.key);
+  toast('📣 Partagé au groupe !');
 }
 
 // PANEL SWITCH
@@ -4830,6 +4903,13 @@ function updateTonnage(){
     perExEl.innerHTML = '<span style="font-size:11px;color:var(--text3)">Entre tes charges réalisées pour voir le tonnage par exo</span>';
     perExEl.style.display='flex';
   }
+}
+
+async function setSharePref(field,checked){
+  if(!athlete)return;
+  athlete[field]=checked; try{saveAthlete();}catch(e){}
+  try{ await db(`athletes?id=eq.${athlete.id}`,'PATCH',{[field]:checked}); toast(checked?'Partage activé':'Partage coupé'); }
+  catch(e){ toast('Erreur sauvegarde'); }
 }
 
 // ─── EDIT PSEUDO ─────────────────────────────────────────

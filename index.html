@@ -456,6 +456,11 @@ body{min-height:100vh;padding-bottom:calc(70px + env(safe-area-inset-bottom,0px)
 .cmu-nudge-go{background:var(--gold);color:#fff;border:none;border-radius:8px;padding:8px 12px;font-family:var(--font-ui);font-size:12px;font-weight:700;cursor:pointer;white-space:nowrap}
 .cmu-nudge-x{background:none;border:none;color:var(--text3);font-size:14px;cursor:pointer;padding:4px;line-height:1}
 .bico{width:15px;height:15px;vertical-align:-3px;margin-right:5px;flex-shrink:0}
+.cmu-out{margin-left:auto;display:inline-flex;align-items:center;justify-content:center;width:34px;height:34px;border-radius:50%;background:var(--surface2);border:1px solid var(--border2);color:var(--text2);cursor:pointer;flex-shrink:0}
+.cmu-out svg{width:15px;height:15px}
+.cmu-out:active{transform:scale(.94)}
+.cmu-defy+.cmu-out{margin-left:6px}
+.ev-invite{display:block;width:100%;margin-top:9px;padding:10px;border-radius:10px;border:1px solid var(--border2);background:var(--surface);color:var(--text2);font-family:var(--font-ui);font-size:12.5px;font-weight:700;cursor:pointer}
 </style>
 </head>
 <body>
@@ -4861,7 +4866,7 @@ function cmuCard(it){
   const cls=rec?'cmu-card pr':'cmu-card';
   const uuid=(it.id||'').replace('post:','');
   const defyBtn=(athlete&&it.aid&&it.aid!==athlete.id&&it.movement)?`<button class="cmu-defy" onclick="openDuelModal('${it.aid}','${encodeURIComponent(it.a.pseudo||'')}','${it.movement}','${encodeURIComponent(it.label||'')}')"><svg class="bico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><polyline points="14.5 17.5 3 6 3 3 6 3 17.5 14.5"/><line x1="13" y1="19" x2="19" y2="13"/><line x1="16" y1="16" x2="20" y2="20"/><polyline points="14.5 6.5 18 3 21 3 21 6 17.5 9.5"/><line x1="5" y1="14" x2="9" y2="18"/><line x1="7" y1="17" x2="4" y2="20"/></svg>Défier</button>`:'';
-  return `<div class="${cls}">${head}${recLine}${noteLine}${perfRow}${cmuReactBar('post',it.id,defyBtn,it.aid)}${cmuCommentsHtml(it,uuid)}</div>`;
+  return `<div class="${cls}">${head}${recLine}${noteLine}${perfRow}${cmuReactBar('post',it.id,defyBtn+cmuOutBtn(it),it.aid)}${cmuCommentsHtml(it,uuid)}</div>`;
 }
 
 function cmuCommentsHtml(it,uuid){
@@ -5175,6 +5180,7 @@ function renderEvent31(parts,wall){
     wallHtml=`<div class="ev-wall-empty">Les maxs s'afficheront ici au fur et à mesure. Partage les tiens depuis ta séance 📣</div>`;
   }
   const note=(now<EVENT_31.dayStart.getTime())?`<div class="ev-note">Rendez-vous à ${EVENT_31.place}. Préviens-nous sur Instagram si tu viens.</div>`:'';
+  const invite=(now<EVENT_31.dayEnd.getTime())?`<button class="ev-invite" onclick="shareOut('Le 31 décembre, grand max à Powercamp avec School of Champions. Viens tenter ton record !')">Inviter des potes</button>`:'';
   wrap.innerHTML=`<div class="cmu-event">
     <div class="ev-badge">🏆 Évènement</div>
     <div class="ev-title">MAX DU 31 DÉCEMBRE</div>
@@ -5182,6 +5188,7 @@ function renderEvent31(parts,wall){
     ${countHtml}
     ${partsHtml}
     ${rsvpHtml}
+    ${invite}
     ${note}
     ${wallHtml}
   </div>`;
@@ -5266,6 +5273,27 @@ function cmuRenderNudge(){
 }
 function cmuDismissNudge(){try{sessionStorage.setItem('soc_nudge_dismiss','1');}catch(e){}cmuRenderNudge();}
 function cmuGoProfile(){const g=[...document.querySelectorAll('.nav-item')].find(function(b){return /Profil/i.test(b.textContent);});if(g)g.click();}
+
+
+// ─── PARTAGE EXTERNE (WhatsApp / Insta ...) ──────────────
+const SOC_SHARE_URL='https://powercamp.fr/pages/school-of-champions';
+async function shareOut(text){
+  const t=(text||'').trim();
+  const data={title:'School of Champions',text:t?(t+'\n'):'',url:SOC_SHARE_URL};
+  try{ if(navigator.share){ await navigator.share(data); return; } }catch(e){ if(e&&e.name==='AbortError') return; }
+  try{ await navigator.clipboard.writeText((t?t+'\n':'')+SOC_SHARE_URL); toast('Copié, colle-le dans WhatsApp ou Insta'); return; }catch(e){}
+  try{ window.open('https://wa.me/?text='+encodeURIComponent((t?t+'\n':'')+SOC_SHARE_URL),'_blank'); }catch(e){}
+}
+function shareOutEnc(enc){ shareOut(decodeURIComponent(enc||'')); }
+function cmuOutBtn(it){
+  const mine=athlete&&it.aid===athlete.id;
+  const rec=it.isRecord&&it.delta!=null&&it.delta>0;
+  let t;
+  if(rec) t=mine?`J'ai battu mon record : ${it.label} ${it.weight} kg 💪`:`${it.a.pseudo} a battu son record : ${it.label} ${it.weight} kg 💪`;
+  else if(it.weight>0) t=mine?`J'ai passé ${it.label} à ${it.weight} kg 💪`:`${it.a.pseudo} a passé ${it.label} à ${it.weight} kg 💪`;
+  else t=mine?`Grosse séance 💪`:`${it.a.pseudo} à l'entraînement 💪`;
+  return `<button class="cmu-out" onclick="shareOutEnc('${encodeURIComponent(t)}')" aria-label="Partager dehors"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 15.5V4"/><path d="M8.3 7.3 12 3.6l3.7 3.7"/><path d="M5 12.5v5.5a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-5.5"/></svg></button>`;
+}
 
 // PANEL SWITCH
 function switchPanel(name,btn){

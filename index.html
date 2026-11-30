@@ -8,7 +8,7 @@
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
   <meta name="apple-mobile-web-app-title" content="SOC">
   <link rel="manifest" href="/manifest.json">
-  <link rel="apple-touch-icon" href="https://cdn.shopify.com/s/files/1/0655/3413/2449/files/powercontest2.jpg?v=1788204335">
+  <link rel="apple-touch-icon" href="/icon-180.png">
 <meta name="theme-color" content="#003366">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
@@ -23,10 +23,10 @@
   --paper:#f0ede7;--gold:#003366;--gold-soft:#0a4a8a;--gold-deep:#00284d;
   --black:#1a1a1a;--white:#ffffff;
   /* Tokens (mode nuit : ardoise neutre, accent bleu) */
-  --bg:#0d1117;
-  --surface:#161b22;
-  --surface2:#1c232c;
-  --surface3:#273039;
+  --bg:#04182f;
+  --surface:#0c2b4d;
+  --surface2:#12355a;
+  --surface3:#1b4270;
   --border:rgba(255,255,255,0.08);
   --border2:rgba(255,255,255,0.16);
   --text:#ffffff;
@@ -96,7 +96,8 @@ body{min-height:100vh;padding-bottom:calc(70px + env(safe-area-inset-bottom,0px)
 .bottom-nav-inner{display:flex;height:56px}
 .nav-item{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;cursor:pointer;border:none;background:none;color:var(--text3);transition:color 0.15s}
 .nav-item.active{color:var(--gold)}
-.nav-icon{font-size:18px;line-height:1}
+.nav-icon{line-height:1;display:flex;align-items:center;justify-content:center}
+.nav-icon svg{width:23px;height:23px;display:block}
 .nav-label{font-family:var(--font-ui);font-size:9px;font-weight:600;letter-spacing:1.5px;text-transform:uppercase;color:inherit}
 
 /* PANELS */
@@ -106,7 +107,7 @@ body{min-height:100vh;padding-bottom:calc(70px + env(safe-area-inset-bottom,0px)
 /* HERO */
 .hero{position:relative;height:234px;overflow:hidden;background:var(--navy)}
 .hero img{width:100%;height:100%;object-fit:cover;object-position:center 30%}
-.hero-veil{position:absolute;inset:0;background:linear-gradient(to bottom,rgba(5,8,12,.12) 0%,rgba(5,8,12,.22) 45%,#0d1117 100%)}
+.hero-veil{position:absolute;inset:0;background:linear-gradient(to bottom,rgba(4,24,47,.15) 0%,rgba(4,24,47,.38) 45%,#04182f 100%)}
 .hero-txt{position:absolute;left:18px;right:18px;bottom:15px}
 .hero-eyebrow{font-size:10px;font-weight:700;letter-spacing:3px;text-transform:uppercase;color:rgba(255,255,255,.6);margin-bottom:7px}
 .hero-title{font-family:'Barlow Condensed',sans-serif;font-weight:900;font-size:44px;line-height:.9;letter-spacing:.3px;text-transform:uppercase;color:#fff}
@@ -448,6 +449,12 @@ body{min-height:100vh;padding-bottom:calc(70px + env(safe-area-inset-bottom,0px)
 .ev-wmv{font-size:11px;color:var(--text3);flex-shrink:0}
 .ev-wkg{font-family:var(--font-ui);font-weight:800;font-size:15px;color:var(--kg);flex-shrink:0;font-variant-numeric:tabular-nums}
 .ev-wall-empty{margin-top:13px;border-top:1px solid var(--border);padding-top:11px;font-size:12px;color:var(--text3);line-height:1.4}
+.cmu-nudge{margin:12px 1rem;background:var(--gold-dim);border:1px solid rgba(79,155,255,.35);border-radius:12px;padding:12px 14px;display:flex;align-items:center;gap:12px}
+.cmu-nudge-txt{flex:1;font-size:12.5px;color:var(--text2);line-height:1.4}
+.cmu-nudge-txt b{color:var(--text);font-size:13.5px}
+.cmu-nudge-act{display:flex;align-items:center;gap:6px;flex-shrink:0}
+.cmu-nudge-go{background:var(--gold);color:#fff;border:none;border-radius:8px;padding:8px 12px;font-family:var(--font-ui);font-size:12px;font-weight:700;cursor:pointer;white-space:nowrap}
+.cmu-nudge-x{background:none;border:none;color:var(--text3);font-size:14px;cursor:pointer;padding:4px;line-height:1}
 </style>
 </head>
 <body>
@@ -644,6 +651,11 @@ body{min-height:100vh;padding-bottom:calc(70px + env(safe-area-inset-bottom,0px)
       </label>
       <div style="font-size:11px;color:var(--text3);margin-top:8px;line-height:1.4">Tu peux toujours partager une perf précise avec le bouton 📣 dans ta séance.</div>
     </div>
+    <div style="margin:0 1rem 1.25rem">
+      <div style="font-size:11px;font-weight:700;letter-spacing:2px;text-transform:uppercase;color:var(--text2);margin-bottom:10px">Notifications</div>
+      <div id="pushToggleWrap"></div>
+      <div style="font-size:11px;color:var(--text3);margin-top:8px;line-height:1.4">Reçois une notif quand on réagit à ta perf, qu'on te commente ou qu'on te défie en duel.</div>
+    </div>
     <div style="margin:0 1rem">
       <div style="font-size:11px;font-weight:700;letter-spacing:2px;text-transform:uppercase;color:var(--text2);margin-bottom:10px">Mes records all-time</div>
       <div id="myRecords" style="display:flex;flex-direction:column;gap:8px"></div>
@@ -693,10 +705,11 @@ body{min-height:100vh;padding-bottom:calc(70px + env(safe-area-inset-bottom,0px)
       <div class="cmu-eyebrow">School of Champions</div>
       <div class="cmu-h1">Communauté</div>
     </div>
+    <div id="cmuProfileNudge"></div>
     <div id="cmuEvent"></div>
     <div id="cmuPresence" class="cmu-presence" style="display:none"></div>
     <div id="cmuDuels"></div>
-    <div class="cmu-slab"><div class="t">Ta régularité</div></div>
+    <div class="cmu-slab" id="cmuStreakSlab"><div class="t">Ta régularité</div></div>
     <div id="cmuStreak"></div>
     <div class="cmu-slab"><div class="t">Fil du groupe</div></div>
     <div id="cmuFeed" class="cmu-feed"></div>
@@ -761,19 +774,19 @@ body{min-height:100vh;padding-bottom:calc(70px + env(safe-area-inset-bottom,0px)
 <nav class="bottom-nav" id="bottomNav" style="display:none">
   <div class="bottom-nav-inner">
     <button class="nav-item active" onclick="switchPanel('Prog',this)">
-      <span class="nav-icon">📋</span><span class="nav-label">Prog</span>
+      <span class="nav-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="4" width="14" height="17" rx="2.5"/><rect x="9" y="2.6" width="6" height="3.4" rx="1.2"/><path d="M9 11h6M9 14.5h6M9 18h3.5"/></svg></span><span class="nav-label">Prog</span>
     </button>
     <button class="nav-item" onclick="switchPanel('Communaute',this)" style="position:relative">
-      <span class="nav-icon">👥</span><span class="nav-label">Groupe</span><span id="cmuNavDot" class="cmu-nav-dot" style="display:none"></span>
+      <span class="nav-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><circle cx="9" cy="8" r="3.2"/><path d="M3.5 19.5c0-3 2.4-5 5.5-5s5.5 2 5.5 5"/><path d="M16 5.2a3.2 3.2 0 0 1 0 6.1"/><path d="M17 14.6c2.2.5 3.5 2.3 3.5 4.9"/></svg></span><span class="nav-label">Groupe</span><span id="cmuNavDot" class="cmu-nav-dot" style="display:none"></span>
     </button>
     <button class="nav-item" onclick="switchPanel('Lb',this)">
-      <span class="nav-icon">🏆</span><span class="nav-label">Classement</span>
+      <span class="nav-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="12.5" width="4.2" height="7.5" rx="1.2"/><rect x="9.9" y="7" width="4.2" height="13" rx="1.2"/><rect x="15.8" y="15" width="4.2" height="5" rx="1.2"/></svg></span><span class="nav-label">Classement</span>
     </button>
     <button class="nav-item" onclick="switchPanel('RM',this)">
-      <span class="nav-icon">⚖️</span><span class="nav-label">Mes RM</span>
+      <span class="nav-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M3.5 9v6M6.5 7v10M17.5 7v10M20.5 9v6M6.5 12h11"/></svg></span><span class="nav-label">Mes RM</span>
     </button>
     <button class="nav-item" onclick="switchPanel('Profile',this)">
-      <span class="nav-icon">👤</span><span class="nav-label">Profil</span>
+      <span class="nav-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="8" r="4"/><path d="M4.5 20c0-4.2 3.4-6.2 7.5-6.2s7.5 2 7.5 6.2"/></svg></span><span class="nav-label">Profil</span>
     </button>
   </div>
 </nav>
@@ -4558,6 +4571,7 @@ function renderProfile(){
   const el=document.getElementById('editLevel'); if(el) el.value=athlete.level||'';
   const tp=document.getElementById('togPerfs'); if(tp) tp.checked=athlete.share_perfs!==false;
   const tr=document.getElementById('togRecords'); if(tr) tr.checked=athlete.share_records!==false;
+  if(typeof renderPushToggle==='function') renderPushToggle();
   const rec=document.getElementById('myRecords');
   rec.innerHTML=LB_ALLTIME.map(m=>{
     const val=rmsAllTime[m.key];
@@ -4812,13 +4826,17 @@ async function renderCommunaute(){
       const allStreaks=Object.keys(latest).map(function(id){return cmuStreak(latest[id].blob,CB,CW);}).filter(function(s){return s>0;});
       const reguliers=allStreaks.length;
       let rank=1;allStreaks.forEach(function(s){if(s>myStreak)rank++;});
+      const _slab=document.getElementById('cmuStreakSlab');
       if(myStreak>0){
+        if(_slab)_slab.style.display='flex';
         streakEl.innerHTML=`<div class="cmu-streak"><div class="flame">🔥</div><div><div class="n">${myStreak} <small>semaine${myStreak>1?'s':''}</small></div><div class="sub">d'affilée avec toutes les séances principales validées</div></div><div class="right"><div class="rank">${rank}<sup>${rank===1?'er':'e'}</sup></div><div class="rsub">sur ${reguliers} régulier${reguliers>1?'s':''}</div></div></div>`;
       }else{
-        streakEl.innerHTML=`<div class="cmu-streak"><div class="flame">💪</div><div><div class="n" style="font-size:17px;color:var(--text2)">Lance ta série</div><div class="sub" style="max-width:none">Valide toutes les séances principales d'une semaine pour démarrer ton compteur de régularité.</div></div></div>`;
+        if(_slab)_slab.style.display='none';
+        streakEl.innerHTML='';
       }
     }
 
+    cmuRenderNudge();
     cmuLoadEvent31();
     cmuLoadDuels(CB);
     if(feedEl){
@@ -4842,7 +4860,7 @@ function cmuCard(it){
   const cls=rec?'cmu-card pr':'cmu-card';
   const uuid=(it.id||'').replace('post:','');
   const defyBtn=(athlete&&it.aid&&it.aid!==athlete.id&&it.movement)?`<button class="cmu-defy" onclick="openDuelModal('${it.aid}','${encodeURIComponent(it.a.pseudo||'')}','${it.movement}','${encodeURIComponent(it.label||'')}')">⚔️ Défier</button>`:'';
-  return `<div class="${cls}">${head}${recLine}${noteLine}${perfRow}${cmuReactBar('post',it.id,defyBtn)}${cmuCommentsHtml(it,uuid)}</div>`;
+  return `<div class="${cls}">${head}${recLine}${noteLine}${perfRow}${cmuReactBar('post',it.id,defyBtn,it.aid)}${cmuCommentsHtml(it,uuid)}</div>`;
 }
 
 function cmuCommentsHtml(it,uuid){
@@ -4850,28 +4868,28 @@ function cmuCommentsHtml(it,uuid){
     const who=(c.athletes&&c.athletes.pseudo)?c.athletes.pseudo:'Athlète';
     return `<div class="cmu-cmt"><span class="cmu-cmt-who">${cmuEsc(who)}</span> ${cmuEsc(c.text)}</div>`;
   }).join('');
-  return `<div class="cmu-comments" id="cmlist_${uuid}">${list}</div><div class="cmu-addc"><input id="cin_${uuid}" placeholder="Commenter…" maxlength="200" onkeydown="if(event.key==='Enter'){cmuComment('${uuid}');}"><button onclick="cmuComment('${uuid}')" aria-label="Envoyer">➤</button></div>`;
+  return `<div class="cmu-comments" id="cmlist_${uuid}">${list}</div><div class="cmu-addc"><input id="cin_${uuid}" placeholder="Commenter…" maxlength="200" onkeydown="if(event.key==='Enter'){cmuComment('${uuid}','${it.aid||''}');}"><button onclick="cmuComment('${uuid}','${it.aid||''}')" aria-label="Envoyer">➤</button></div>`;
 }
 
-async function cmuComment(uuid){
+async function cmuComment(uuid,aid){
   if(!athlete){toast('Crée ton profil pour commenter');return;}
   const inp=document.getElementById('cin_'+uuid); if(!inp)return;
   const text=(inp.value||'').trim().slice(0,200); if(!text)return;
   inp.value='';
   const list=document.getElementById('cmlist_'+uuid);
   if(list){const d=document.createElement('div');d.className='cmu-cmt';d.innerHTML='<span class="cmu-cmt-who">'+cmuEsc(athlete.pseudo||'Moi')+'</span> '+cmuEsc(text);list.appendChild(d);}
-  try{ await db('feed_comments','POST',{post_id:uuid,athlete_id:athlete.id,text:text}); }
+  try{ await db('feed_comments','POST',{post_id:uuid,athlete_id:athlete.id,text:text}); socNotify('comment',aid,text); }
   catch(e){ toast('Erreur commentaire'); }
 }
 
-function cmuReactBar(type,targetId,extra){
+function cmuReactBar(type,targetId,extra,aid){
   const r=cmuReactIndex[targetId]||{};
   const btns=['🔥','💪','👏'].map(function(e){
     const node=r[e]||{c:0,mine:false};
     const on=node.mine?' on':'';
     const cnt=node.c>0?`<span class="c">${node.c}</span>`:'';
     const tid=cmuEsc(targetId).replace(/'/g,"&#39;");
-    return `<button class="cmu-rbtn${on}" onclick="cmuReact('${type}','${tid}','${e}',this)">${e} ${cnt}</button>`;
+    return `<button class="cmu-rbtn${on}" onclick="cmuReact('${type}','${tid}','${e}',this,'${aid||''}')">${e} ${cnt}</button>`;
   }).join('');
   return `<div class="cmu-react">${btns}${extra||''}</div>`;
 }
@@ -4883,7 +4901,7 @@ function cmuPaintReact(btn,node){
   btn.classList.toggle('on',!!node.mine);
 }
 
-async function cmuReact(type,targetId,emoji,btn){
+async function cmuReact(type,targetId,emoji,btn,aid){
   if(!athlete){toast('Crée ton profil pour réagir');return;}
   if(!cmuReactIndex[targetId])cmuReactIndex[targetId]={};
   if(!cmuReactIndex[targetId][emoji])cmuReactIndex[targetId][emoji]={c:0,mine:false};
@@ -4893,6 +4911,7 @@ async function cmuReact(type,targetId,emoji,btn){
       await db(`reactions?athlete_id=eq.${athlete.id}&target_type=eq.${type}&target_id=eq.${encodeURIComponent(targetId)}&emoji=eq.${encodeURIComponent(emoji)}`,'DELETE');
     }else{node.c++;node.mine=true;cmuPaintReact(btn,node);
       await db('reactions','POST',{athlete_id:athlete.id,target_type:type,target_id:targetId,emoji:emoji});
+      socNotify('reaction',aid,emoji);
     }
   }catch(e){
     if(wasMine){node.c++;node.mine=true;}else{node.c=Math.max(0,node.c-1);node.mine=false;}
@@ -4988,7 +5007,7 @@ function cmuRenderDuels(duels,best){
   const done=duels.filter(function(d){return d.status==='done';}).slice(0,3);
   let html='';
   received.forEach(function(d){
-    html+=`<div class="cmu-duel recv"><div class="cmu-duel-h">⚔️ <b>${cmuEsc(nm(d,'c1'))}</b> te défie · ${cmuEsc(mvl(d))}</div><div class="cmu-duel-sub">Jusqu'au ${dt(d.period_end)} · le plus gros max gagne</div><div class="cmu-duel-btns"><button class="cmu-duel-ok" onclick="duelRespond('${d.id}','active')">Accepter</button><button class="cmu-duel-no" onclick="duelRespond('${d.id}','declined')">Refuser</button></div></div>`;
+    html+=`<div class="cmu-duel recv"><div class="cmu-duel-h">⚔️ <b>${cmuEsc(nm(d,'c1'))}</b> te défie · ${cmuEsc(mvl(d))}</div><div class="cmu-duel-sub">Jusqu'au ${dt(d.period_end)} · le plus gros max gagne</div><div class="cmu-duel-btns"><button class="cmu-duel-ok" onclick="duelRespond('${d.id}','active','${d.challenger_id}','${cmuEsc(mvl(d)).replace(/'/g,'&#39;')}')">Accepter</button><button class="cmu-duel-no" onclick="duelRespond('${d.id}','declined')">Refuser</button></div></div>`;
   });
   active.forEach(function(d){
     const iAmCh=d.challenger_id===me;
@@ -5010,8 +5029,8 @@ function cmuRenderDuels(duels,best){
   wrap.innerHTML = html ? `<div class="cmu-slab"><div class="t">Duels</div></div>${html}` : '';
 }
 
-async function duelRespond(id,status){
-  try{ await db(`duels?id=eq.${id}`,'PATCH',{status:status,updated_at:new Date().toISOString()}); toast(status==='active'?'Duel accepté ⚔️':'Duel refusé'); renderCommunaute(); }
+async function duelRespond(id,status,challengerId,movLabel){
+  try{ await db(`duels?id=eq.${id}`,'PATCH',{status:status,updated_at:new Date().toISOString()}); if(status==='active')socNotify('duel_accepted',challengerId,movLabel); toast(status==='active'?'Duel accepté ⚔️':'Duel refusé'); renderCommunaute(); }
   catch(e){ toast('Erreur'); }
 }
 
@@ -5032,6 +5051,7 @@ async function submitDuel(){
     const dup=await db(`duels?challenger_id=eq.${athlete.id}&challenged_id=eq.${c.aid}&movement=eq.${encodeURIComponent(c.movement)}&status=in.(pending,active)&select=id`);
     if(dup&&dup.length){toast('Défi déjà en cours sur cet exo');return;}
     await db('duels','POST',{challenger_id:athlete.id,challenged_id:c.aid,movement:c.movement,exercise_name:c.label,cycle:CB,period_end:cmuCycleEnd(CB).toISOString(),status:'pending'});
+    socNotify('duel_new',c.aid,c.label);
     toast('⚔️ Défi envoyé à '+c.name+' !');
   }catch(e){toast('Erreur duel');}
 }
@@ -5179,6 +5199,72 @@ async function rsvpSet(status){
     cmuLoadEvent31();
   }catch(e){toast('Erreur');}
 }
+
+
+// ─── NOTIFICATIONS PUSH ───────────────────────────────────
+const SOC_VAPID_PUBLIC='BHVEMUMWC0HiuxfxKl0duAzCpx4BzR29absh6CoPhnG2wUDzSCgTqwEyFgP-0hFk_RPSYWLqMe0fKQot6CqIww4';
+const SOC_PUSH_URL=SUPA_URL+'/functions/v1/soc-push';
+function urlB64ToUint8(b64){const pad='='.repeat((4-b64.length%4)%4);const base=(b64+pad).replace(/-/g,'+').replace(/_/g,'/');const raw=atob(base);const arr=new Uint8Array(raw.length);for(let i=0;i<raw.length;i++)arr[i]=raw.charCodeAt(i);return arr;}
+async function socPushFetch(action,body){
+  try{ return await fetch(SOC_PUSH_URL+'?action='+action,{method:'POST',headers:{'Content-Type':'application/json','apikey':SUPA_KEY,'Authorization':'Bearer '+SUPA_KEY},body:JSON.stringify(body)}); }
+  catch(e){ return null; }
+}
+function socNotify(type,target,body){
+  if(!athlete||!target||target===athlete.id)return;
+  socPushFetch('notify',{type:type,target:target,from:athlete.pseudo||'Un athlète',body:body||''});
+}
+async function socPushStatus(){
+  try{
+    if(!('Notification'in window)||!('serviceWorker'in navigator)||!('PushManager'in window))return 'unsupported';
+    if(Notification.permission==='denied')return 'denied';
+    const reg=await navigator.serviceWorker.getRegistration(); if(!reg)return 'off';
+    const sub=await reg.pushManager.getSubscription(); return sub?'on':'off';
+  }catch(e){return 'off';}
+}
+async function enablePush(){
+  if(!athlete){toast('Crée ton profil d\'abord');return;}
+  if(!('Notification'in window)||!('serviceWorker'in navigator)||!('PushManager'in window)){toast('Notifications non supportées sur cet appareil');return;}
+  try{
+    const perm=await Notification.requestPermission();
+    if(perm!=='granted'){toast('Notifications refusées');renderPushToggle();return;}
+    const reg=await navigator.serviceWorker.ready;
+    let sub=await reg.pushManager.getSubscription();
+    if(!sub) sub=await reg.pushManager.subscribe({userVisibleOnly:true,applicationServerKey:urlB64ToUint8(SOC_VAPID_PUBLIC)});
+    const r=await socPushFetch('sub',{athlete_id:athlete.id,sub:sub.toJSON()});
+    if(r&&r.ok){toast('🔔 Notifications activées');}else{toast('Erreur activation');}
+  }catch(e){toast('Erreur notifications');}
+  renderPushToggle();
+}
+async function disablePush(){
+  try{
+    const reg=await navigator.serviceWorker.getRegistration();
+    const sub=reg&&await reg.pushManager.getSubscription();
+    if(sub){ await socPushFetch('unsub',{athlete_id:athlete?athlete.id:'',endpoint:sub.endpoint}); await sub.unsubscribe(); }
+    toast('Notifications coupées');
+  }catch(e){}
+  renderPushToggle();
+}
+async function renderPushToggle(){
+  const el=document.getElementById('pushToggleWrap'); if(!el)return;
+  const st=await socPushStatus();
+  if(st==='unsupported'){el.innerHTML='<div style="font-size:11px;color:var(--text3);line-height:1.4">Notifications non supportées sur cet appareil. Sur iPhone, ajoute l\'app à l\'écran d\'accueil pour les activer.</div>';return;}
+  if(st==='denied'){el.innerHTML='<div style="font-size:11px;color:var(--text3);line-height:1.4">Notifications bloquées. Réactive-les dans les réglages de ton navigateur.</div>';return;}
+  const on=st==='on';
+  el.innerHTML=`<button onclick="${on?'disablePush()':'enablePush()'}" style="width:100%;padding:12px;border-radius:10px;border:1px solid ${on?'rgba(79,155,255,.5)':'var(--border2)'};background:${on?'var(--gold-dim)':'var(--surface)'};color:${on?'var(--gold-soft)':'var(--text2)'};font-family:var(--font-ui);font-size:13px;font-weight:700;cursor:pointer">${on?'🔔 Notifications activées — couper':'🔔 Activer les notifications'}</button>`;
+}
+
+
+// ─── NUDGE PROFIL ─────────────────────────────────────────
+function cmuRenderNudge(){
+  const el=document.getElementById('cmuProfileNudge'); if(!el)return;
+  if(!athlete){el.innerHTML='';return;}
+  let dismissed=false; try{dismissed=sessionStorage.getItem('soc_nudge_dismiss')==='1';}catch(e){}
+  const missing=[]; if(!athlete.club)missing.push('ton club'); if(!athlete.level)missing.push('ton niveau');
+  if(!missing.length||dismissed){el.innerHTML='';return;}
+  el.innerHTML=`<div class="cmu-nudge"><div class="cmu-nudge-txt"><b>Complète ton profil</b><br>Ajoute ${missing.join(' et ')} pour mieux apparaître dans le groupe et les classements.</div><div class="cmu-nudge-act"><button class="cmu-nudge-go" onclick="cmuGoProfile()">Compléter</button><button class="cmu-nudge-x" onclick="cmuDismissNudge()" aria-label="Fermer">✕</button></div></div>`;
+}
+function cmuDismissNudge(){try{sessionStorage.setItem('soc_nudge_dismiss','1');}catch(e){}cmuRenderNudge();}
+function cmuGoProfile(){const g=[...document.querySelectorAll('.nav-item')].find(function(b){return /Profil/i.test(b.textContent);});if(g)g.click();}
 
 // PANEL SWITCH
 function switchPanel(name,btn){

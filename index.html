@@ -605,7 +605,7 @@ body{min-height:100vh;padding-bottom:calc(70px + env(safe-area-inset-bottom,0px)
     <div id="cmuStreak"></div>
     <div class="cmu-slab"><div class="t">Fil du groupe</div></div>
     <div id="cmuFeed" class="cmu-feed"></div>
-    <div id="cmuEmpty" style="display:none;padding:2rem 1rem;text-align:center;color:var(--text3);font-size:13px;line-height:1.5">Pas encore d'activité cette semaine.<br>Sois le premier à valider une séance.</div>
+    <div id="cmuEmpty" style="display:none;padding:2rem 1rem;text-align:center;color:var(--text3);font-size:13px;line-height:1.5">Pas encore de perf publiée.<br>Logge un score dans ta séance pour ouvrir le fil.</div>
   </div>
 
 </div><!-- /app -->
@@ -4590,19 +4590,18 @@ function cmuAv(a,sz){sz=sz||40;const ini=getInitials(a&&a.pseudo?a.pseudo:'?');r
 function cmuMeta(a){return(a&&a.club)?cmuEsc(a.club):'';}
 function cmuNormLevel(lv){return(lv||'').toLowerCase().replace(/[^a-z]/g,'');}
 function cmuLvl(a){const n=a?cmuNormLevel(a.level):'';return(n&&CMU_LEVEL[n])?`<span class="cmu-lvl">${CMU_LEVEL[n]}</span>`:'';}
-function cmuFlag(a){return(a&&a.country)?`<span class="cmu-flag">${a.country}</span>`:'';}
+function cmuFlag(a){const c=a&&a.country;if(!c||/[a-z]/i.test(c))return'';return`<span class="cmu-flag">${c}</span>`;}
 
 // Cycle actif = bloc non archivé le plus récent (avance tout seul quand un nouveau bloc est ajouté)
 function cmuCycle(){let best=null,bd=-1;Object.keys(BLOCKS).forEach(function(id){const b=BLOCKS[id];if(b.readonly)return;const t=(b.starts&&b.starts[0])?b.starts[0].getTime():-1;if(t>bd){bd=t;best=id;}});return best||currentBlock;}
 function cmuCycleWeek(cb){const b=BLOCKS[cb];if(!b||!b.starts)return 0;const now=Date.now();let wi=0;b.starts.forEach(function(d,i){if(now>=d.getTime())wi=i;});return Math.min(wi,b.starts.length-1);}
 
-// Jours validés du cycle à partir d'un blob checked
 function cmuValDays(blob,cb){
   const out=[];const weeks=(BLOCKS[cb]&&BLOCKS[cb].weeks)||[];
   weeks.forEach(function(wk,wi){(wk.days||[]).forEach(function(day,di){
     if(day.type==='rest')return;const m=day.main||[];if(!m.length)return;
     const done=m.every(function(_,ei){return blob[`${cb}_${wi}_${di}_0_${ei}`]===true;});
-    if(done)out.push({wi:wi,di:di,label:day.label,isMain:day.type==='main'});
+    if(done)out.push({wi:wi,di:di});
   });});
   return out;
 }
@@ -4627,55 +4626,41 @@ async function renderCommunaute(){
   const emptyEl=document.getElementById('cmuEmpty');
   if(feedEl&&!feedEl.innerHTML)feedEl.innerHTML='<div style="padding:2rem;text-align:center;color:var(--text3);font-size:13px">Chargement…</div>';
   try{
-    const sel='athlete_id,value,updated_at,athletes(pseudo,gender,country,club,level)';
+    const athSel='athletes(pseudo,gender,country,club,level)';
     const results=await Promise.all([
-      db(`session_logs?cycle=eq.${CB}&key=like.chk_*&select=${sel}&order=updated_at.desc`),
-      db(`rm_records?cycle=eq.${CB}&select=id,athlete_id,movement,weight,cycle,recorded_at,created_at,is_competition,athletes(pseudo,gender,country,club,level)&order=created_at.desc`),
+      db(`session_logs?cycle=eq.${CB}&key=like.chk_*&select=athlete_id,value,updated_at,${athSel}&order=updated_at.desc`),
+      db(`cycle_scores?select=id,athlete_id,movement,exercise_name,weight,week_num,created_at,${athSel}&order=created_at.desc&limit=60`),
+      db('rm_records?select=athlete_id,movement,weight'),
       db('reactions?select=target_type,target_id,emoji,athlete_id')
     ]);
-    const chkRows=results[0]||[], prRows=results[1]||[], reacts=results[2]||[];
+    const chkRows=results[0]||[], scoreRows=results[1]||[], allRm=results[2]||[], reacts=results[3]||[];
 
-    const latest={};
-    chkRows.forEach(function(r){if(!r.athlete_id||latest[r.athlete_id])return;let blob={};try{blob=JSON.parse(r.value)||{};}catch(e){}latest[r.athlete_id]={a:r.athletes||{pseudo:'Athlète'},blob:blob,ts:r.updated_at,id:r.athlete_id};});
-
+    // Réactions
     const rx={};reacts.forEach(function(x){const k=x.target_id;if(!rx[k])rx[k]={};if(!rx[k][x.emoji])rx[k][x.emoji]={c:0,mine:false};rx[k][x.emoji].c++;if(athlete&&x.athlete_id===athlete.id)rx[k][x.emoji].mine=true;});
     cmuReactIndex=rx;
 
-    const RECENT=new Date(Date.now()-11*86400000);
+    // Meilleur record déclaré par (athlète,mouvement) pour détecter un record battu
+    const rmBest={};allRm.forEach(function(r){const k=r.athlete_id+'|'+r.movement;const w=parseFloat(r.weight)||0;if(rmBest[k]==null||w>rmBest[k])rmBest[k]=w;});
 
-    // Séances (1 highlight récent par athlète actif)
-    const sessItems=[];
-    Object.keys(latest).forEach(function(id){
-      const o=latest[id];if(new Date(o.ts)<RECENT)return;
-      const vd=cmuValDays(o.blob,CB);if(!vd.length)return;
-      let fullWeek=-1;for(let w=CW;w>=0;w--){if(cmuWeekComplete(o.blob,w,CB)){fullWeek=w;break;}}
-      if(fullWeek>=0){
-        const cnt=((BLOCKS[CB].weeks[fullWeek].days)||[]).filter(function(d){return d.type==='main';}).length;
-        sessItems.push({kind:'week',id:'s:'+id+':'+CB+':w'+fullWeek+':full',a:o.a,ts:o.ts,week:fullWeek+1,count:cnt});
-      }else{
-        const last=vd[vd.length-1];
-        sessItems.push({kind:'day',id:'s:'+id+':'+CB+':w'+last.wi+':d'+last.di,a:o.a,ts:o.ts,dayLabel:last.label});
-      }
-    });
+    const RECENT=new Date(Date.now()-14*86400000);
 
-    // PR (progressions du cycle) : besoin de tout l'historique pour situer le record
-    const allRm=await db(`rm_records?select=athlete_id,movement,weight,created_at&order=created_at.asc`)||[];
-    const histMax={};
-    allRm.forEach(function(r){const k=r.athlete_id+'|'+r.movement;const w=parseFloat(r.weight)||0;if(histMax[k]==null||w>histMax[k])histMax[k]=w;});
-    const prItems=[];
-    prRows.forEach(function(r){
+    // Fil de perfs
+    const feedItems=[];
+    scoreRows.forEach(function(r){
       if(!r.athletes)return;const w=parseFloat(r.weight)||0;if(w<=0)return;if(new Date(r.created_at)<RECENT)return;
-      const k=r.athlete_id+'|'+r.movement;
-      // meilleur AVANT ce cycle = max all-time des records plus légers (approx : on prend le 2e meilleur si ce record est le max)
-      // delta positif si ce record dépasse tout le reste de l'historique de l'athlète sur ce mouvement
-      const others=allRm.filter(function(x){return x.athlete_id===r.athlete_id&&x.movement===r.movement&&x.weight<w;});
-      const prevBest=others.length?Math.max.apply(null,others.map(function(x){return parseFloat(x.weight)||0;})):null;
-      const isRecord=(w>=histMax[k]); // c'est (l'un de) ses meilleurs
-      if(!isRecord)return;
-      prItems.push({kind:'pr',id:'p:'+r.id,a:r.athletes,ts:r.created_at,movement:r.movement,weight:w,delta:(prevBest!=null?Math.round((w-prevBest)*10)/10:null),comp:!!r.is_competition});
+      const label=r.exercise_name||CMU_MOVLBL[r.movement]||r.movement;
+      const best=rmBest[r.athlete_id+'|'+r.movement];
+      const isRecord=(best!=null && w>best);
+      feedItems.push({id:'score:'+r.id,a:r.athletes,ts:r.created_at,label:label,weight:w,isRecord:isRecord,delta:isRecord?Math.round((w-best)*10)/10:null});
     });
+    feedItems.sort(function(a,b){return new Date(b.ts)-new Date(a.ts);});
+    const feed=feedItems.slice(0,30);
 
-    // Présence (semaine en cours du cycle)
+    // Dernier blob par athlète (présence + régularité)
+    const latest={};
+    chkRows.forEach(function(r){if(!r.athlete_id||latest[r.athlete_id])return;let blob={};try{blob=JSON.parse(r.value)||{};}catch(e){}latest[r.athlete_id]={a:r.athletes||{pseudo:'Athlète'},blob:blob,ts:r.updated_at,id:r.athlete_id};});
+
+    // Présence (semaine en cours)
     const pres=Object.keys(latest).map(function(id){return latest[id];}).filter(function(o){return cmuValDays(o.blob,CB).some(function(d){return d.wi===CW;});});
     if(presEl){
       if(pres.length){
@@ -4701,7 +4686,6 @@ async function renderCommunaute(){
       }
     }
 
-    const feed=sessItems.concat(prItems).sort(function(a,b){return new Date(b.ts)-new Date(a.ts);}).slice(0,25);
     if(feedEl){
       if(!feed.length){feedEl.innerHTML='';if(emptyEl)emptyEl.style.display='block';}
       else{if(emptyEl)emptyEl.style.display='none';feedEl.innerHTML=feed.map(cmuCard).join('');}
@@ -4714,19 +4698,12 @@ async function renderCommunaute(){
 
 function cmuCard(it){
   const head=`<div class="cmu-chead">${cmuAv(it.a,40)}<div class="cmu-who"><div class="cmu-name">${cmuEsc(it.a.pseudo||'Athlète')} ${cmuFlag(it.a)}</div><div class="cmu-meta">${cmuMeta(it.a)}${cmuMeta(it.a)?' · ':''}${cmuAgo(it.ts)}</div></div>${cmuLvl(it.a)}</div>`;
-  let body='',extra='',cls='cmu-card',tt='session';
-  if(it.kind==='pr'){
-    cls='cmu-card pr';tt='pr';
-    const lbl=CMU_MOVLBL[it.movement]||it.movement;
-    body=`<div class="cmu-body">${it.delta!=null&&it.delta>0?'a battu son record 🏆':'nouveau max 🎯'}${it.comp?' <b>en compétition</b>':''}</div>`;
-    const tag=(it.delta!=null&&it.delta>0)?`<span class="tag">+${it.delta} kg</span>`:'';
-    extra=`<div class="cmu-prrow"><div><div class="mv">${cmuEsc(lbl)}</div><div class="kg">${it.weight} kg</div></div>${tag}</div>`;
-  }else if(it.kind==='week'){
-    body=`<div class="cmu-body">a terminé sa <b>semaine ${it.week} complète</b> (${it.count} séance${it.count>1?'s':''}) 👏</div>`;
-  }else{
-    body=`<div class="cmu-body">a validé <b>${cmuEsc(it.dayLabel||'une séance')}</b></div>`;
-  }
-  return `<div class="${cls}">${head}${body}${extra}${cmuReactBar(tt,it.id)}</div>`;
+  const rec=it.isRecord&&it.delta!=null&&it.delta>0;
+  const body=rec?`<div class="cmu-body">a battu son record 🏆</div>`:'';
+  const tag=rec?`<span class="tag">+${it.delta} kg</span>`:'';
+  const extra=`<div class="cmu-prrow"><div><div class="mv">${cmuEsc(it.label)}</div><div class="kg">${it.weight} kg</div></div>${tag}</div>`;
+  const cls=rec?'cmu-card pr':'cmu-card';
+  return `<div class="${cls}">${head}${body}${extra}${cmuReactBar('score',it.id)}</div>`;
 }
 
 function cmuReactBar(type,targetId){

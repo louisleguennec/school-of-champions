@@ -109,7 +109,7 @@ body{min-height:100vh;padding-bottom:calc(70px + env(safe-area-inset-bottom,0px)
 .hero img{width:100%;height:100%;object-fit:cover;object-position:center 30%}
 .hero-veil{position:absolute;inset:0;background:linear-gradient(to bottom,rgba(4,24,47,.15) 0%,rgba(4,24,47,.38) 45%,#04182f 100%)}
 .hero-txt{position:absolute;left:18px;right:18px;bottom:15px}
-.hero-eyebrow{font-size:10px;font-weight:700;letter-spacing:3px;text-transform:uppercase;color:rgba(255,255,255,.6);margin-bottom:7px}
+.hero-eyebrow{font-size:10px;font-weight:700;letter-spacing:2px;text-transform:uppercase;color:rgba(255,255,255,.6);margin-bottom:7px}
 .hero-title{font-family:'Barlow Condensed',sans-serif;font-weight:900;font-size:44px;line-height:.9;letter-spacing:.3px;text-transform:uppercase;color:#fff}
 .hero-title em{color:var(--gold);font-style:normal}
 
@@ -159,7 +159,7 @@ body{min-height:100vh;padding-bottom:calc(70px + env(safe-area-inset-bottom,0px)
 .sec-sep::after{content:'';flex:1;height:1px;background:var(--border)}
 
 /* EX ROW */
-.ex-row{display:flex;gap:10px;padding:9px 0;border-bottom:1px solid var(--border)}
+.ex-row{display:flex;gap:10px;padding:13px 0;border-bottom:1px solid var(--border)}
 .ex-row:last-child{border-bottom:none}
 .ex-check{width:22px;height:22px;border-radius:6px;border:1.5px solid var(--border2);flex-shrink:0;cursor:pointer;display:flex;align-items:center;justify-content:center;transition:all 0.15s;margin-top:1px}
 .ex-check.done{background:var(--gold);border-color:var(--gold)}
@@ -171,7 +171,7 @@ body{min-height:100vh;padding-bottom:calc(70px + env(safe-area-inset-bottom,0px)
 .ex-kg{font-family:var(--font-ui);color:var(--kg);font-weight:800;font-size:18px;letter-spacing:-0.2px;font-variant-numeric:tabular-nums}
 .ex-pct{color:var(--text3);font-size:11px;font-weight:600;font-family:var(--font-ui)}
 /* NOTER (réalisé + ressenti, auto à la coche) */
-.noter{margin-top:11px;background:var(--surface2);border:1px solid var(--border);border-radius:11px;padding:11px 12px}
+.noter{margin-top:13px;background:var(--surface2);border:1px solid var(--border);border-radius:11px;padding:12px 13px}
 .noter-row{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
 .noter-row+.noter-row{margin-top:10px}
 .noter-lbl{font-size:10px;font-weight:700;letter-spacing:1px;text-transform:uppercase;color:var(--text3);width:62px;flex-shrink:0;font-family:var(--font-ui)}
@@ -455,6 +455,7 @@ body{min-height:100vh;padding-bottom:calc(70px + env(safe-area-inset-bottom,0px)
 .cmu-nudge-act{display:flex;align-items:center;gap:6px;flex-shrink:0}
 .cmu-nudge-go{background:var(--gold);color:#fff;border:none;border-radius:8px;padding:8px 12px;font-family:var(--font-ui);font-size:12px;font-weight:700;cursor:pointer;white-space:nowrap}
 .cmu-nudge-x{background:none;border:none;color:var(--text3);font-size:14px;cursor:pointer;padding:4px;line-height:1}
+.bico{width:15px;height:15px;vertical-align:-3px;margin-right:5px;flex-shrink:0}
 </style>
 </head>
 <body>
@@ -816,7 +817,7 @@ body{min-height:100vh;padding-bottom:calc(70px + env(safe-area-inset-bottom,0px)
     <textarea id="shareNote" maxlength="160" placeholder="Ajoute un mot (optionnel) : grosse séance, enfin le 100 kg !" style="width:100%;min-height:62px;background:var(--surface2);border:1px solid var(--border2);border-radius:12px;padding:12px;color:var(--text);font-family:var(--font-ui);font-size:14px;resize:none;outline:none;margin-bottom:1rem;box-sizing:border-box"></textarea>
     <div class="score-btns">
       <button class="score-cancel" onclick="closeShareModal()">Annuler</button>
-      <button class="score-submit" onclick="submitShare()">📣 Partager</button>
+      <button class="score-submit" onclick="submitShare()"><svg class="bico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 9.5v3a1 1 0 0 0 1 1h2.3l5.7 3.8V4.7L7.3 8.5H5a1 1 0 0 0-1 1z"/><path d="M17 9.2a3.4 3.4 0 0 1 0 5.6"/></svg>Partager</button>
     </div>
   </div>
 </div>
@@ -829,7 +830,7 @@ body{min-height:100vh;padding-bottom:calc(70px + env(safe-area-inset-bottom,0px)
     <div style="font-size:13px;color:var(--text2);line-height:1.5;margin-bottom:1rem">Vous vous affrontez sur ce mouvement. Le plus gros max loggé d'ici la fin du mois l'emporte. Ton adversaire doit accepter le défi.</div>
     <div class="score-btns">
       <button class="score-cancel" onclick="closeDuelModal()">Annuler</button>
-      <button class="score-submit" onclick="submitDuel()">⚔️ Lancer le défi</button>
+      <button class="score-submit" onclick="submitDuel()"><svg class="bico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><polyline points="14.5 17.5 3 6 3 3 6 3 17.5 14.5"/><line x1="13" y1="19" x2="19" y2="13"/><line x1="16" y1="16" x2="20" y2="20"/><polyline points="14.5 6.5 18 3 21 3 21 6 17.5 9.5"/><line x1="5" y1="14" x2="9" y2="18"/><line x1="7" y1="17" x2="4" y2="20"/></svg>Lancer le défi</button>
     </div>
   </div>
 </div>
@@ -4236,7 +4237,7 @@ function renderDays(){
         const videoBtn=ex.noVideo?'':(_videoUrl
           ?`<span class="ex-lb-badge" onclick="openVideo('${_videoUrl}','${ex.n}')" style="cursor:pointer;color:var(--gold);background:rgba(0,51,102,0.08);border-color:rgba(0,51,102,0.25)">▶ Vidéo</span>`
           :(sIdx===0?`<span class="ex-video-ph" style="color:var(--red);border-color:rgba(232,90,90,0.3);background:var(--red-dim)">⚠ Vidéo manquante</span>`:`<span class="ex-video-ph">▶ Bientôt</span>`));
-        const shareBtn=(sIdx===0||ex.rm)?`<span class="ex-share-btn" onclick="event.stopPropagation();openShareModal('${encodeURIComponent(ex.n)}','${sIdx===0?effectiveRm:ex.rm||''}','${k}')">📣 Partager</span>`:'';
+        const shareBtn=(sIdx===0||ex.rm)?`<span class="ex-share-btn" onclick="event.stopPropagation();openShareModal('${encodeURIComponent(ex.n)}','${sIdx===0?effectiveRm:ex.rm||''}','${k}')"><svg class="bico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 9.5v3a1 1 0 0 0 1 1h2.3l5.7 3.8V4.7L7.3 8.5H5a1 1 0 0 0-1 1z"/><path d="M17 9.2a3.4 3.4 0 0 1 0 5.6"/></svg>Partager</span>`:'';
         const actionsHtml = (videoBtn||lbBtn||shareBtn)?`<div class="ex-actions">${videoBtn}${lbBtn}${shareBtn}</div>`:'';
         // Réalisé + ressenti : ouverture automatique uniquement quand l'exo est coché
         const realiseRow = ex.rm?`<div class="noter-row">
@@ -4859,7 +4860,7 @@ function cmuCard(it){
   const perfRow=(it.weight>0||it.label)?`<div class="cmu-prrow"><div><div class="mv">${cmuEsc(it.label||'Perf')}</div>${it.weight>0?`<div class="kg">${it.weight} kg</div>`:''}</div>${tag}</div>`:'';
   const cls=rec?'cmu-card pr':'cmu-card';
   const uuid=(it.id||'').replace('post:','');
-  const defyBtn=(athlete&&it.aid&&it.aid!==athlete.id&&it.movement)?`<button class="cmu-defy" onclick="openDuelModal('${it.aid}','${encodeURIComponent(it.a.pseudo||'')}','${it.movement}','${encodeURIComponent(it.label||'')}')">⚔️ Défier</button>`:'';
+  const defyBtn=(athlete&&it.aid&&it.aid!==athlete.id&&it.movement)?`<button class="cmu-defy" onclick="openDuelModal('${it.aid}','${encodeURIComponent(it.a.pseudo||'')}','${it.movement}','${encodeURIComponent(it.label||'')}')"><svg class="bico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><polyline points="14.5 17.5 3 6 3 3 6 3 17.5 14.5"/><line x1="13" y1="19" x2="19" y2="13"/><line x1="16" y1="16" x2="20" y2="20"/><polyline points="14.5 6.5 18 3 21 3 21 6 17.5 9.5"/><line x1="5" y1="14" x2="9" y2="18"/><line x1="7" y1="17" x2="4" y2="20"/></svg>Défier</button>`:'';
   return `<div class="${cls}">${head}${recLine}${noteLine}${perfRow}${cmuReactBar('post',it.id,defyBtn,it.aid)}${cmuCommentsHtml(it,uuid)}</div>`;
 }
 
@@ -5095,7 +5096,7 @@ function renderAthProfile(aid,a,rmap,posts){
   }).join(''):'<div style="color:var(--text3);font-size:12px;padding:4px 0">Pas encore de perf partagée.</div>';
   const defMov=rmap['squat']?'squat':(rmap['arr']?'arr':(rmap['ej']?'ej':'squat'));
   const defLab=CMU_MOVLBL[defMov]||defMov;
-  const defyBig=(athlete&&aid!==athlete.id)?`<button class="ath-defy-big" onclick="closeAthProfile();openDuelModal('${aid}','${encodeURIComponent(a.pseudo||'')}','${defMov}','${encodeURIComponent(defLab)}')">⚔️ Défier en duel</button>`:'';
+  const defyBig=(athlete&&aid!==athlete.id)?`<button class="ath-defy-big" onclick="closeAthProfile();openDuelModal('${aid}','${encodeURIComponent(a.pseudo||'')}','${defMov}','${encodeURIComponent(defLab)}')"><svg class="bico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><polyline points="14.5 17.5 3 6 3 3 6 3 17.5 14.5"/><line x1="13" y1="19" x2="19" y2="13"/><line x1="16" y1="16" x2="20" y2="20"/><polyline points="14.5 6.5 18 3 21 3 21 6 17.5 9.5"/><line x1="5" y1="14" x2="9" y2="18"/><line x1="7" y1="17" x2="4" y2="20"/></svg>Défier en duel</button>`:'';
   body.innerHTML=`
     <div class="ath-head">
       ${cmuAv(a,64)}

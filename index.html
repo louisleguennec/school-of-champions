@@ -3186,7 +3186,10 @@ const BLOCK_DEC26_WEEKS = [
       "n": "Chute d'arraché",
       "d": "5×3 / 75-85% (du RM arraché)",
       "video": "https://youtu.be/GTj9pliPP8E",
-      "rm": "arr"
+      "rm": "arr",
+      "isLb": true,
+      "lbKey": "chute_arr_3rm",
+      "lbLabel": "Chute d'arraché · 3RM"
      }
     ],
     "prepa": [
@@ -3304,7 +3307,10 @@ const BLOCK_DEC26_WEEKS = [
       "n": "Squat nuque",
       "d": "1x3 / 60%, 1x3 / 70%, 1×3 / 80%, 1×3 / 85%, 1x3 / 88-90%, 1x5 / 70% (du RM squat) - Pas d'équipement sur les drop-sets",
       "video": "https://youtu.be/DU2Dl83uVaQ",
-      "rm": "squat"
+      "rm": "squat",
+      "isLb": true,
+      "lbKey": "squat_3rm",
+      "lbLabel": "Squat nuque · 3RM"
      },
      {
       "n": "Arraché des plots au-dessus des genoux",
@@ -4241,7 +4247,9 @@ function renderDays(){
             onclick="setRPE('${k}',${v},this)" 
             title="${RPE_LABELS[v-1]}">${RPE_EMOJIS[v-1]}</span>`;
         }).join('');
-        const lbBtn=effectiveLb?`<span class="ex-lb-badge" onclick="openScoreModal('${ex.n}','${effectiveRm||ex.rm||'total'}')">🏆 Soumettre</span><span class="ex-lb-badge" onclick="openFullLb('${effectiveRm||ex.rm||'total'}','${ex.n}')" style="color:var(--gold);background:rgba(0,51,102,0.08);border-color:rgba(0,51,102,0.25)">📊 Classement</span>`:'';
+        const lbKey=ex.lbKey||effectiveRm||ex.rm||'total';
+        const lbName=(ex.lbLabel||ex.n).replace(/'/g,"\\'");
+        const lbBtn=effectiveLb?`<span class="ex-lb-badge" onclick="openScoreModal('${lbName}','${lbKey}')">🏆 Soumettre</span><span class="ex-lb-badge" onclick="openFullLb('${lbKey}','${lbName}')" style="color:var(--gold);background:rgba(0,51,102,0.08);border-color:rgba(0,51,102,0.25)">📊 Classement</span>`:'';
         // Vidéo : priorité à l'override admin
         const exForVideo = _ov.videoOverride ? {...ex, _videoOverride: _ov.videoOverride} : ex;
         const _videoUrl=getVideoUrl(exForVideo);
@@ -4254,7 +4262,7 @@ function renderDays(){
         const realiseRow = ex.rm?`<div class="noter-row">
                   <span class="noter-lbl">Réalisé</span>
                   <div style="display:flex;align-items:center;gap:4px;background:var(--surface3);border:1px solid var(--border2);border-radius:8px;padding:6px 10px;max-width:130px">
-                    <input type="number" inputmode="decimal" placeholder="—" value="${actualWeights[k]||''}" style="background:none;border:none;outline:none;color:var(--gold);font-family:var(--font-body);font-size:19px;font-weight:700;width:100%;min-width:0" onchange="saveActual('${k}',${dIdx},this.value,'${sIdx===0?effectiveRm:ex.rm||''}','${effectiveLb?'1':'0'}')" onclick="event.stopPropagation()">
+                    <input type="number" inputmode="decimal" placeholder="—" value="${actualWeights[k]||''}" style="background:none;border:none;outline:none;color:var(--gold);font-family:var(--font-body);font-size:19px;font-weight:700;width:100%;min-width:0" onchange="saveActual('${k}',${dIdx},this.value,'${sIdx===0?effectiveRm:ex.rm||''}','${effectiveLb&&!ex.lbKey?'1':'0'}')" onclick="event.stopPropagation()">
                     <span style="font-size:11px;color:var(--text3)">kg</span>
                   </div>
                   ${actualWeights[k]?'<span style="font-size:11px;color:var(--green);font-weight:700">✓</span>':''}
@@ -5684,7 +5692,7 @@ function rmLabel(key){
   const all=[].concat(typeof RM_FIXED!=='undefined'?RM_FIXED:[], typeof RM_OPTIONAL!=='undefined'?RM_OPTIONAL:[]);
   const f=all.find(r=>r.key===key); if(f) return f.label;
   const l=(typeof LB_ALLTIME!=='undefined'?LB_ALLTIME:[]).find(m=>m.key===key); if(l) return l.label;
-  const extra={arr_plots:'Arraché des plots',dev_militaire:'Développé militaire',dev_nuque:'Développé nuque',thruster_nuque:'Thruster nuque'};
+  const extra={squat_3rm:'3RM squat',chute_arr_3rm:'3RM chute d\'arraché',arr_plots:'Arraché des plots',dev_militaire:'Développé militaire',dev_nuque:'Développé nuque',thruster_nuque:'Thruster nuque'};
   return extra[key]||key;
 }
 function celebratePR(movement,w){

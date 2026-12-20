@@ -4111,7 +4111,919 @@ const BLOCK_DEC26_WEEKS = [
  }
 ];
 
+const BLOCK_JAN27_WEEKS = [
+ {
+  "id": "w1",
+  "label": "S1 · 28/12",
+  "title": "Semaine 1",
+  "days": [
+   {
+    "type": "main",
+    "label": "Jour 1",
+    "sub": "Squat nuque · Arraché force sans contact + overhead squat pause 3'' (warm up) · Arraché sans contact",
+    "warmup": [
+     {
+      "n": "Hollow hold",
+      "d": "2x20'' · bas du dos collé au sol"
+     },
+     {
+      "n": "CMJ (saut vertical avec contre-mouvement)",
+      "d": "3x3 · bras libres, sauter le plus haut possible, réception souple, 20'' entre chaque saut",
+      "video": "https://youtu.be/RgdJdh19emU"
+     }
+    ],
+    "main": [
+     {
+      "n": "Squat nuque",
+      "d": "1x3 / 50%, 1x3 / 60%, 1x3 / 70%, 1x3 / 75%, 1x2 / 80%, 1x1 / 85%  (du RM squat nuque)",
+      "video": "https://youtu.be/DU2Dl83uVaQ",
+      "rm": "squat"
+     },
+     {
+      "n": "Arraché force sans contact + overhead squat pause 3'' (warm up)",
+      "d": "5x(3+3) light (maximum RPE 6) - insister sur la profondeur à l'Overhead squat",
+      "video": "https://youtu.be/PQUyWDd0HbY"
+     },
+     {
+      "n": "Arraché sans contact",
+      "d": "1x3 / 40%, 1x3 / 50%, 5x2 / 60-70%  (du RM arraché) - Si besoin de travailler la réception, pause 2'' en bas à chaque rep",
+      "video": "https://youtu.be/2NjA5-EPe6Q",
+      "rm": "arr"
+     }
+    ],
+    "prepa": [
+     {
+      "n": "TBA (ou TBA aux haltères)",
+      "d": "3-4 tours de circuit · x6 reps (RPE 6-7)"
+     },
+     {
+      "n": "Good morning",
+      "d": "3-4 tours de circuit · x6-8 reps (RPE 6) · dos plat, descente contrôlée",
+      "video": "https://youtu.be/1LYVupsjZT0"
+     },
+     {
+      "n": "Rowing planche",
+      "d": "3-4 tours de circuit · x6-8 reps (RPE 6-7)",
+      "video": "https://youtu.be/ZsG8J2qV78k"
+     }
+    ]
+   },
+   {
+    "type": "opt",
+    "label": "Jour 2",
+    "sub": "Arraché debout · Epaulé debout + jeté debout · Tirage prise épaulé",
+    "warmup": [
+     {
+      "n": "Gainage Copenhagen ou machine adducteurs",
+      "d": "2x20'' par côté ou 2x20 reps· échauffement",
+      "video": "https://youtu.be/kXTHTV6--Bo"
+     },
+     {
+      "n": "Box jump départ assis",
+      "d": "3x3 reps (2 min de récup entre chaque série)",
+      "video": "https://youtu.be/64OAo8kINPQ"
+     }
+    ],
+    "main": [
+     {
+      "n": "Arraché debout",
+      "d": "1x3 / 60%, 1x3 / 65%, 3x3 / 70% (du RM debout)",
+      "video": "https://youtu.be/szLFnjevo4k",
+      "rm": "arr_debout"
+     },
+     {
+      "n": "Epaulé debout + jeté debout",
+      "d": "1x(3+2) / 60%, 1x(3+2) / 65%, 3x(3+2) / 70% (du RM debout)",
+      "rm": "ep_debout"
+     },
+     {
+      "n": "Tirage prise épaulé",
+      "d": "1x4 / 80%, 4x4 / 85% (du RM épaulé) puis 1x2 RPE 7 (ne pas monter trop lourd pour ne pas vous fatiguer pour le RM squat !)",
+      "video": "https://youtu.be/eRRbAvwybrE",
+      "rm": "ep"
+     }
+    ],
+    "prepa": [
+     {
+      "n": "Tractions lestées (ou tirage vertical)",
+      "d": "4x5 reps (RPE 7-8)",
+      "video": "https://youtu.be/xcT6MpgyUX0"
+     }
+    ]
+   },
+   {
+    "type": "rest",
+    "label": "Mercredi · Repos",
+    "sub": "Repos · récupération avant le max",
+    "warmup": [],
+    "main": [],
+    "prepa": [
+     {
+      "n": "Nourriture",
+      "d": "Journée riche en glucides : riz, pâtes, pommes de terre, pain, fruits à chaque repas, avec vos protéines habituelles. Dîner copieux mais digeste. Les études sur la force montrent surtout qu'il ne faut pas manquer de glucides : arriver le réservoir plein, sans tester d'aliments nouveaux."
+     },
+     {
+      "n": "Automassage + étirements",
+      "d": "10 min de rouleau : quadriceps, fessiers, adducteurs, mollets, dorsaux. Lent, sans chercher la douleur. Puis 10 min d'étirements doux, sans forcer. Massage si vous en avez l'occasion."
+     },
+     {
+      "n": "Sommeil + hydratation",
+      "d": "Coucher tôt, 8 h de sommeil minimum. Bien boire toute la journée. Pas d'autre sport, on garde les jambes fraîches pour le max."
+     }
+    ]
+   },
+   {
+    "type": "main",
+    "label": "Jour 3",
+    "sub": "Max squat du 31 décembre · Développé fente",
+    "warmup": [
+     {
+      "n": "Good morning",
+      "d": "2x8 / 20-30%  (du RM squat nuque) · dos plat, descente lente, poids milieu du pied, sans chercher lourd",
+      "video": "https://youtu.be/1LYVupsjZT0"
+     },
+     {
+      "n": "Dead bug",
+      "d": "2x6 par côté · activation, lent, bas du dos collé au sol"
+     },
+     {
+      "n": "Marche latérale à l'élastique ou machine abducteurs",
+      "d": "2x10 pas par côté · élastique aux genoux ou aux chevilles (ou 2x20 reps machine abducteurs light)"
+     }
+    ],
+    "main": [
+     {
+      "n": "Squat nuque - MAX",
+      "d": "Triplé, doublé, puis simples jusqu'au max du jour. Golden rule. Résultat à poster sur le mur des maxs de l'app et taguez-nous sur insta !",
+      "video": "https://youtu.be/DU2Dl83uVaQ",
+      "isLb": true
+     },
+     {
+      "n": "Développé fente (+ léger dip à chaque verrouillage)",
+      "d": "4x5 light (maximum 50% du strict press)",
+      "video": "https://youtu.be/q0tbSFAdFrg",
+      "rm": "dev_militaire"
+     }
+    ],
+    "prepa": [
+     {
+      "n": "Dips lestés (pause en bas de chaque rep)",
+      "d": "4x5 reps (RPE 7-8)",
+      "video": "https://youtu.be/SxI0kjVu-3w"
+     }
+    ]
+   },
+   {
+    "type": "main",
+    "label": "Jour 4",
+    "sub": "Arraché no hook / no feet (warm up) · Arraché · Epaulé + jeté",
+    "warmup": [
+     {
+      "n": "Extensions lombaires barre sur la nuque",
+      "d": "2x8 · pause 2'' en haut · à vide mains derrière la tête ou avec barre nuque",
+      "video": "https://youtu.be/dEDjkzFKJ-0"
+     },
+     {
+      "n": "Broad jump départ assis",
+      "d": "3x3 · assis sur un banc, sauter le plus loin possible sans élan, réception stable pieds largeur de hanches · 15-20\" entre les reps",
+      "video": "https://youtu.be/c6Etg7bpFfI"
+     }
+    ],
+    "main": [
+     {
+      "n": "Arraché no hook / no feet (warm up)",
+      "d": "4x3 / 40% (du RM arraché) - insister sur la profondeur à l'Overhead squat",
+      "video": "https://youtu.be/x7tN_An5i1s",
+      "rm": "arr"
+     },
+     {
+      "n": "Arraché",
+      "d": "1x3 / 60%, 1x3 / 70%, 2x2 / 80% (du RM arraché)",
+      "video": "https://youtu.be/9UtWOLkdGFY",
+      "rm": "arr"
+     },
+     {
+      "n": "Epaulé + jeté",
+      "d": "1x(3+1) / 60%, 1x(3+1) / 70%, 2x(2+1) / 80% (du RM EJ)",
+      "video": "https://youtu.be/MA1HYzA5qlQ",
+      "rm": "ej"
+     }
+    ],
+    "prepa": [
+     {
+      "n": "Adducteurs (machine ou gainage copenhague)",
+      "d": "2x8-12 reps (ou 2x 30'' par côté) - pause 1'' en contraction (RPE 7-8)",
+      "video": "https://youtu.be/kXTHTV6--Bo"
+     },
+     {
+      "n": "Face pull (élastique ou poulie)",
+      "d": "3x15 · tenir 1'' en fin de mouvement",
+      "video": "https://youtu.be/cH6GOMoADgo"
+     },
+     {
+      "n": "Abdos au choix : sit-ups lestés ou roulette",
+      "d": "Sit-ups : 3x8-10, disque overhead / Roulette : 3x6-8 à genoux, descente lente, s'arrêter avant que le bas du dos se creuse",
+      "video": "https://youtu.be/6pTAoXD2X6c"
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "id": "w2",
+  "label": "S2 · 04/01",
+  "title": "Semaine 2",
+  "days": [
+   {
+    "type": "main",
+    "label": "Jour 1",
+    "sub": "Squat nuque · Arraché force + overhead squat (warm up) · Arraché · Jeté nuque debout",
+    "warmup": [
+     {
+      "n": "Extensions lombaires barre sur la nuque",
+      "d": "2x8 · pause 2'' en haut · à vide mains derrière la tête ou avec barre nuque",
+      "video": "https://youtu.be/dEDjkzFKJ-0"
+     },
+     {
+      "n": "CMJ (saut vertical avec contre-mouvement)",
+      "d": "4x3 · bras libres, sauter le plus haut possible, réception souple, 20'' entre chaque saut",
+      "video": "https://youtu.be/RgdJdh19emU"
+     }
+    ],
+    "main": [
+     {
+      "n": "Squat nuque",
+      "d": "1x4 / 60%, 1x4 / 70%, 4x4 / 80% (du RM squat nuque)",
+      "video": "https://youtu.be/DU2Dl83uVaQ",
+      "rm": "squat"
+     },
+     {
+      "n": "Arraché force + overhead squat (warm up)",
+      "d": "5x(3+3) light (maximum RPE 6) - insister sur la profondeur à l'Overhead squat",
+      "video": "https://youtu.be/PQUyWDd0HbY"
+     },
+     {
+      "n": "Arraché",
+      "d": "1x4 / 60%, 1x4 / 70%, 3x3 / 75-80% (du RM arraché)",
+      "video": "https://youtu.be/9UtWOLkdGFY",
+      "rm": "arr"
+     },
+     {
+      "n": "Jeté nuque debout",
+      "d": "1x4 / 60%, 1x4 / 65%, 3x4 / 70% (du RM jeté)",
+      "rm": "jet"
+     }
+    ],
+    "prepa": [
+     {
+      "n": "Good morning",
+      "d": "4x6-8 (RPE 6) · dos plat, descente contrôlée",
+      "video": "https://youtu.be/1LYVupsjZT0"
+     },
+     {
+      "n": "Tractions lestées (ou tirage vertical poulie)",
+      "d": "4x8-10 (RPE 7-8)",
+      "video": "https://youtu.be/xcT6MpgyUX0"
+     }
+    ]
+   },
+   {
+    "type": "opt",
+    "label": "Jour 2",
+    "sub": "Arraché debout + OHS · Epaulé debout + jeté debout · Développé clavicules",
+    "warmup": [
+     {
+      "n": "Russian twists au GHD",
+      "d": "2x8 par côté, amplitude progressive",
+      "video": "https://youtu.be/IB5jHPLjj3M"
+     },
+     {
+      "n": "Extensions lombaires au GHD",
+      "d": "2x10 · pause 2'' en haut · à vide, mains derrière la tête",
+      "video": "https://youtu.be/dEDjkzFKJ-0"
+     }
+    ],
+    "main": [
+     {
+      "n": "Arraché debout + OHS",
+      "d": "1x(3+3) / 60%, 1x(3+3) / 65%, 3x(3+3) / 70-75% (du RM debout) · Si vous avez du mal à chuter : remplacez l'arraché debout par de l'arraché no hook / no feet (mêmes séries et reps, à 55-65 % du RM arraché)",
+      "video": "https://youtu.be/zbNV-UnV7gg",
+      "rm": "arr_debout"
+     },
+     {
+      "n": "Epaulé debout + jeté debout",
+      "d": "1x(3+3) / 60%, 1x(3+3) / 65%, 3x(3+3) / 70-75% (du RM debout)",
+      "rm": "ep_debout"
+     },
+     {
+      "n": "Développé clavicules",
+      "d": "4x3 (RPE 8)",
+      "video": "https://youtu.be/yelXxVJYrww"
+     }
+    ],
+    "prepa": [
+     {
+      "n": "Adducteurs (machine ou gainage Copenhague) + abducteurs (machine ou élastique)",
+      "d": "2x12-15 de chaque · pause 1'' en contraction (Copenhague : 2x20'' par côté)"
+     },
+     {
+      "n": "TBA (tirage de bras d'arraché) (ou TBA aux haltères)",
+      "d": "3x8-10 (RPE 7)"
+     }
+    ]
+   },
+   {
+    "type": "main",
+    "label": "Jour 3",
+    "sub": "Front squat · Epaulé · Jeté des racks",
+    "warmup": [
+     {
+      "n": "Dead bug",
+      "d": "2x6 par côté · lent, bas du dos collé au sol"
+     },
+     {
+      "n": "Box jump départ assis",
+      "d": "3x3 · assis sur un banc à 90°, sauter sur le plot sans élan, redescendre en marchant",
+      "video": "https://youtu.be/64OAo8kINPQ"
+     }
+    ],
+    "main": [
+     {
+      "n": "Front squat",
+      "d": "3x4 / 80% (du RM FS)",
+      "video": "https://youtu.be/eogx9F57JJ0",
+      "rm": "fs"
+     },
+     {
+      "n": "Epaulé",
+      "d": "1x3 / 60%, 1x3 / 70%, 3x3 / 80% (du RM épaulé)",
+      "video": "https://youtu.be/Ty14ogq_Vok",
+      "rm": "ep"
+     },
+     {
+      "n": "Jeté des racks",
+      "d": "1x4 / 60%, 1x4 / 70%, 3x4 / 80% (du RM jeté)",
+      "video": "https://youtu.be/Xo8lVPHq510",
+      "rm": "jet"
+     }
+    ],
+    "prepa": [
+     {
+      "n": "Nordic assisté à l'élastique (ou leg curl)",
+      "d": "4x4-6 · descente lente de 3 à 5'' (leg curl : 4x8-10, RPE 7-8)",
+      "video": "https://youtu.be/i1DXhy9myRI"
+     },
+     {
+      "n": "Dips lestés (ou assistés)",
+      "d": "4x8-10 (RPE 7-8)",
+      "video": "https://youtu.be/SxI0kjVu-3w"
+     }
+    ]
+   },
+   {
+    "type": "main",
+    "label": "Jour 4",
+    "sub": "Squat nuque · Arraché · Epaulé",
+    "warmup": [
+     {
+      "n": "Gainage latéral starplank",
+      "d": "2x20'' par côté",
+      "video": "https://youtu.be/_aG33nGLe9Q"
+     },
+     {
+      "n": "Broad jump départ assis",
+      "d": "3x3 · assis sur un banc, sauter le plus loin possible sans élan, réception stable · 15-20'' entre les reps",
+      "video": "https://youtu.be/c6Etg7bpFfI"
+     }
+    ],
+    "main": [
+     {
+      "n": "Squat nuque",
+      "d": "1x3 / 60%, 1x3 / 70%, 1x3 / 80%, 1x2 / 85%, 2x3 / 80% (du RM squat nuque)",
+      "video": "https://youtu.be/DU2Dl83uVaQ",
+      "rm": "squat"
+     },
+     {
+      "n": "Arraché",
+      "d": "1x2 / 60%, 1x2 / 70%, 1x2 / 80%, 2x2 / 85% (du RM arraché)",
+      "video": "https://youtu.be/9UtWOLkdGFY",
+      "rm": "arr"
+     },
+     {
+      "n": "Epaulé",
+      "d": "1x2 / 60%, 1x2 / 70%, 1x2 / 80%, 2x2 / 85% (du RM épaulé)",
+      "video": "https://youtu.be/Ty14ogq_Vok",
+      "rm": "ep"
+     }
+    ],
+    "prepa": [
+     {
+      "n": "Rowing Pendlay (ou rowing machine)",
+      "d": "4x6-8 (RPE 7-8) · barre reposée au sol à chaque rep",
+      "video": "https://youtu.be/_5-j5bBKHZM"
+     }
+    ]
+   },
+   {
+    "type": "opt",
+    "label": "Jour 5",
+    "sub": "Arraché debout · Epaulé debout + jeté · RDL",
+    "warmup": [
+     {
+      "n": "Glute bridge 1 jambe",
+      "d": "2x15 / jambe",
+      "video": "https://youtu.be/71n1vZzbOL4"
+     },
+     {
+      "n": "OH walk 1 bras (kettlebell)",
+      "d": "2x15 m par bras - gainage",
+      "video": "https://youtu.be/QhK8yk7E8Mk"
+     }
+    ],
+    "main": [
+     {
+      "n": "Arraché debout",
+      "d": "1x2 / 60%, 1x2 / 65%, 3x2 / 70-75% (du RM debout) · Si vous avez du mal à chuter : remplacez l'arraché debout par un arraché no hook / no feet (mêmes séries et reps, à 55-65 % du RM arraché)",
+      "video": "https://youtu.be/szLFnjevo4k",
+      "rm": "arr_debout"
+     },
+     {
+      "n": "Epaulé debout + jeté",
+      "d": "1x(2+2) / 60%, 1x(2+2) / 65%, 3x(2+2) / 70-75% (du RM debout)",
+      "video": "https://youtu.be/Sk1vhXhHO_A",
+      "rm": "ep_debout"
+     },
+     {
+      "n": "RDL",
+      "d": "5x5 / 90% (du RM épaulé)",
+      "video": "https://youtu.be/baTRNgGaSVo",
+      "rm": "ep"
+     }
+    ],
+    "prepa": [
+     {
+      "n": "Oiseau buste penché",
+      "d": "3x8-12 (RPE 7-8)",
+      "video": "https://youtu.be/S8NK1FJc9Qg"
+     },
+     {
+      "n": "Curl biceps",
+      "d": "3x8-12 (RPE 7-8)",
+      "video": "https://youtu.be/HnHuhf4hEWY"
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "id": "w3",
+  "label": "S3 · 11/01",
+  "title": "Semaine 3",
+  "days": [
+   {
+    "type": "main",
+    "label": "Jour 1",
+    "sub": "Squat nuque · Arraché force + overhead squat · Arraché · Jeté force",
+    "warmup": [
+     {
+      "n": "Extensions lombaires barre sur la nuque",
+      "d": "2x8 · pause 2'' en haut · à vide mains derrière la tête ou avec barre nuque",
+      "video": "https://youtu.be/dEDjkzFKJ-0"
+     },
+     {
+      "n": "CMJ (saut vertical avec contre-mouvement)",
+      "d": "4x3 · bras libres, sauter le plus haut possible, réception souple, 20'' entre chaque saut",
+      "video": "https://youtu.be/RgdJdh19emU"
+     }
+    ],
+    "main": [
+     {
+      "n": "Squat nuque",
+      "d": "1x4 / 60%, 1x4 / 70%, 4x4 / 80% (du RM squat nuque)",
+      "video": "https://youtu.be/DU2Dl83uVaQ",
+      "rm": "squat"
+     },
+     {
+      "n": "Arraché force + overhead squat",
+      "d": "5x(3+3) light (maximum RPE 6) - insister sur la profondeur à l'Overhead squat",
+      "video": "https://youtu.be/PQUyWDd0HbY"
+     },
+     {
+      "n": "Arraché",
+      "d": "1x4 / 60%, 1x4 / 70%, 4x3 / 75-80% (du RM arraché)",
+      "video": "https://youtu.be/9UtWOLkdGFY",
+      "rm": "arr"
+     },
+     {
+      "n": "Jeté force",
+      "d": "1x4 / 60%, 1x4 / 65%, 3x4 / 70-75% (du RM jeté force)",
+      "video": "https://youtu.be/ngjhO8CJvQg",
+      "rm": "jet_force"
+     }
+    ],
+    "prepa": [
+     {
+      "n": "Good morning",
+      "d": "5x5 (RPE 7) · dos plat, descente contrôlée",
+      "video": "https://youtu.be/1LYVupsjZT0"
+     },
+     {
+      "n": "Tractions lestées (ou tirage vertical poulie)",
+      "d": "4x8-10 (RPE 7-8)",
+      "video": "https://youtu.be/xcT6MpgyUX0"
+     }
+    ]
+   },
+   {
+    "type": "opt",
+    "label": "Jour 2",
+    "sub": "Arraché debout + jeté force nuque + OHS · Epaulé debout + front squat + jeté debout",
+    "warmup": [
+     {
+      "n": "Russian twists au GHD",
+      "d": "2x8 par côté, amplitude progressive",
+      "video": "https://youtu.be/IB5jHPLjj3M"
+     },
+     {
+      "n": "Extensions lombaires au GHD",
+      "d": "2x10 · pause 2'' en haut · à vide, mains derrière la tête",
+      "video": "https://youtu.be/dEDjkzFKJ-0"
+     }
+    ],
+    "main": [
+     {
+      "n": "Arraché debout + jeté force nuque + OHS",
+      "d": "1x(2+2+2) / 60%, 1x(2+2+2) / 65%, 2x(2+2+2) / 70-75% (du RM debout) · Si vous avez du mal à chuter : remplacez l'arraché debout par de l'arraché no hook / no feet (mêmes séries et reps, à 55-65 % du RM arraché)",
+      "rm": "arr_debout"
+     },
+     {
+      "n": "Epaulé debout + front squat + jeté debout",
+      "d": "1x(2+2+2) / 60%, 1x(2+2+2) / 65%, 2x(2+2+2) / 70-75% (du RM debout)",
+      "rm": "ep_debout"
+     }
+    ],
+    "prepa": [
+     {
+      "n": "Adducteurs (machine ou gainage Copenhague) + abducteurs (machine ou élastique)",
+      "d": "2x12-15 de chaque · pause 1'' en contraction (Copenhague : 2x20'' par côté)"
+     },
+     {
+      "n": "TBA (tirage de bras d'arraché) (ou TBA aux haltères)",
+      "d": "3x8-10 (RPE 7)"
+     }
+    ]
+   },
+   {
+    "type": "main",
+    "label": "Jour 3",
+    "sub": "Front squat · Epaulé + jeté",
+    "warmup": [
+     {
+      "n": "Dead bug",
+      "d": "2x6 par côté · lent, bas du dos collé au sol"
+     },
+     {
+      "n": "Box jump départ assis",
+      "d": "3x3 · assis sur un banc à 90°, sauter sur le plot sans élan, redescendre en marchant",
+      "video": "https://youtu.be/64OAo8kINPQ"
+     }
+    ],
+    "main": [
+     {
+      "n": "Front squat",
+      "d": "1x4 / 60%, 1x4 / 70%, 4x4 / 80% (du RM FS)",
+      "video": "https://youtu.be/eogx9F57JJ0",
+      "rm": "fs"
+     },
+     {
+      "n": "Epaulé + jeté",
+      "d": "1x(3+2) / 60%, 1x(3+2) / 70%, 3x(3+1) / 80% (du RM EJ)",
+      "video": "https://youtu.be/MA1HYzA5qlQ",
+      "rm": "ej"
+     }
+    ],
+    "prepa": [
+     {
+      "n": "Nordic assisté à l'élastique (ou leg curl)",
+      "d": "4x4-6 · descente lente de 3 à 5'' (leg curl : 4x8-10, RPE 7-8)",
+      "video": "https://youtu.be/i1DXhy9myRI"
+     },
+     {
+      "n": "Dips lestés (ou assistés)",
+      "d": "4x8-10 (RPE 7-8)",
+      "video": "https://youtu.be/SxI0kjVu-3w"
+     }
+    ]
+   },
+   {
+    "type": "main",
+    "label": "Jour 4",
+    "sub": "Squat nuque · Arraché · Epaulé + jeté · Tirage haut d'arraché",
+    "warmup": [
+     {
+      "n": "Glute bridge 1 jambe",
+      "d": "2x15 / jambe",
+      "video": "https://youtu.be/71n1vZzbOL4"
+     },
+     {
+      "n": "Broad jump départ assis",
+      "d": "3x3 · assis sur un banc, sauter le plus loin possible sans élan, réception stable · 15-20'' entre les reps",
+      "video": "https://youtu.be/c6Etg7bpFfI"
+     }
+    ],
+    "main": [
+     {
+      "n": "Squat nuque",
+      "d": "1x3 / 60%, 1x3 / 70%, 4x3 / 80% (du RM squat nuque)",
+      "video": "https://youtu.be/DU2Dl83uVaQ",
+      "rm": "squat"
+     },
+     {
+      "n": "Arraché",
+      "d": "1x2 / 60%, 1x2 / 70%, 1x2 / 80%, 1x2 / 85% (du RM arraché)",
+      "video": "https://youtu.be/9UtWOLkdGFY",
+      "rm": "arr"
+     },
+     {
+      "n": "Epaulé + jeté",
+      "d": "1x(2+1) / 60%, 1x(2+1) / 70%, 1x(2+1) / 80%, 1x(2+1) / 85% (du RM EJ)",
+      "video": "https://youtu.be/MA1HYzA5qlQ",
+      "rm": "ej"
+     },
+     {
+      "n": "Tirage haut d'arraché",
+      "d": "5x4 / 95% (du RM arraché)",
+      "video": "https://youtu.be/iYBcBMu8zrA",
+      "rm": "arr"
+     }
+    ],
+    "prepa": [
+     {
+      "n": "Rowing Pendlay (ou rowing machine)",
+      "d": "4x6-8 (RPE 7-8) · barre reposée au sol à chaque rep",
+      "video": "https://youtu.be/_5-j5bBKHZM"
+     }
+    ]
+   },
+   {
+    "type": "rest",
+    "label": "Jour 5",
+    "sub": "Repos",
+    "warmup": [],
+    "main": [],
+    "prepa": []
+   }
+  ]
+ },
+ {
+  "id": "w4",
+  "label": "S4 · 18/01",
+  "title": "Semaine 4",
+  "days": [
+   {
+    "type": "main",
+    "label": "Jour 1",
+    "sub": "Squat nuque · Arraché force + overhead squat · Arraché",
+    "warmup": [
+     {
+      "n": "Extensions lombaires barre sur la nuque",
+      "d": "2x8 · pause 2'' en haut · à vide mains derrière la tête ou avec barre nuque",
+      "video": "https://youtu.be/dEDjkzFKJ-0"
+     },
+     {
+      "n": "CMJ (saut vertical avec contre-mouvement)",
+      "d": "4x3 · bras libres, sauter le plus haut possible, réception souple, 20'' entre chaque saut",
+      "video": "https://youtu.be/RgdJdh19emU"
+     }
+    ],
+    "main": [
+     {
+      "n": "Squat nuque",
+      "d": "1x4 / 60%, 1x4 / 70%, 1x4 / 80%, 1x3 / 85%, 2x4 / 80% (du RM squat nuque)",
+      "video": "https://youtu.be/DU2Dl83uVaQ",
+      "rm": "squat"
+     },
+     {
+      "n": "Arraché force + overhead squat",
+      "d": "5x(3+3) light (maximum RPE 6) - insister sur la profondeur à l'Overhead squat",
+      "video": "https://youtu.be/PQUyWDd0HbY"
+     },
+     {
+      "n": "Arraché",
+      "d": "1x4 / 60%, 1x3 / 70%, 3x3 / 80% (du RM arraché)",
+      "video": "https://youtu.be/9UtWOLkdGFY",
+      "rm": "arr"
+     }
+    ],
+    "prepa": [
+     {
+      "n": "Good morning",
+      "d": "5x5 (RPE 7) · dos plat, descente contrôlée",
+      "video": "https://youtu.be/1LYVupsjZT0"
+     },
+     {
+      "n": "Tractions lestées (ou tirage vertical poulie)",
+      "d": "4x8-10 (RPE 7-8)",
+      "video": "https://youtu.be/xcT6MpgyUX0"
+     }
+    ]
+   },
+   {
+    "type": "opt",
+    "label": "Jour 2",
+    "sub": "Arraché debout · Epaulé debout + jeté debout",
+    "warmup": [
+     {
+      "n": "Russian twists au GHD",
+      "d": "2x8 par côté, amplitude progressive",
+      "video": "https://youtu.be/IB5jHPLjj3M"
+     },
+     {
+      "n": "Glute bridge 1 jambe",
+      "d": "2x10 / jambe (pause 2'' en haut)",
+      "video": "https://youtu.be/71n1vZzbOL4"
+     }
+    ],
+    "main": [
+     {
+      "n": "Arraché debout",
+      "d": "1x4 / 60%, 1x4 / 65%, 3x4 / 70-75% (du RM debout) · Si vous avez du mal à chuter : remplacez l'arraché debout par un arraché no hook / no feet (mêmes séries et reps, à 55-65 % du RM arraché)",
+      "video": "https://youtu.be/szLFnjevo4k",
+      "rm": "arr_debout"
+     },
+     {
+      "n": "Epaulé debout + jeté debout",
+      "d": "1x(4+2) / 60%, 1x(4+2) / 65%, 3x(3+2) / 70-75% (du RM debout)",
+      "rm": "ep_debout"
+     }
+    ],
+    "prepa": [
+     {
+      "n": "Adducteurs (machine ou gainage Copenhague) + abducteurs (machine ou élastique)",
+      "d": "2x12-15 de chaque · pause 1'' en contraction (Copenhague : 2x20'' par côté)"
+     },
+     {
+      "n": "TBA (tirage de bras d'arraché) (ou TBA aux haltères)",
+      "d": "3x8-10 (RPE 7)"
+     }
+    ]
+   },
+   {
+    "type": "main",
+    "label": "Jour 3",
+    "sub": "Front squat · Tirage d'épaulé + épaulé · Jeté des racks",
+    "warmup": [
+     {
+      "n": "Dead bug",
+      "d": "2x6 par côté · lent, bas du dos collé au sol"
+     },
+     {
+      "n": "Box jump départ assis",
+      "d": "3x3 · assis sur un banc à 90°, sauter sur le plot sans élan, redescendre en marchant",
+      "video": "https://youtu.be/64OAo8kINPQ"
+     }
+    ],
+    "main": [
+     {
+      "n": "Front squat",
+      "d": "1x4 / 60%, 1x4 / 70%, 2x4 / 80% (du RM FS)",
+      "video": "https://youtu.be/eogx9F57JJ0",
+      "rm": "fs"
+     },
+     {
+      "n": "Tirage d'épaulé + épaulé",
+      "d": "1x(3+1) / 60%, 1x(3+1) / 70%, 3x(3+1) / 80% (du RM épaulé)",
+      "video": "https://youtu.be/vvW8YCalptw",
+      "rm": "ep"
+     },
+     {
+      "n": "Jeté des racks",
+      "d": "1x4 / 60%, 1x4 / 70%, 3x4 / 80% (du RM jeté)",
+      "video": "https://youtu.be/Xo8lVPHq510",
+      "rm": "jet"
+     }
+    ],
+    "prepa": [
+     {
+      "n": "Nordic assisté à l'élastique (ou leg curl)",
+      "d": "4x4-6 · descente lente de 3 à 5'' (leg curl : 4x8-10, RPE 7-8)",
+      "video": "https://youtu.be/i1DXhy9myRI"
+     },
+     {
+      "n": "Dips lestés (ou assistés)",
+      "d": "4x8-10 (RPE 7-8)",
+      "video": "https://youtu.be/SxI0kjVu-3w"
+     }
+    ]
+   },
+   {
+    "type": "main",
+    "label": "Jour 4",
+    "sub": "Squat nuque · Arraché debout · Epaulé debout + jeté debout",
+    "warmup": [
+     {
+      "n": "Gainage latéral starplank",
+      "d": "2x20'' par côté",
+      "video": "https://youtu.be/_aG33nGLe9Q"
+     },
+     {
+      "n": "Broad jump départ assis",
+      "d": "3x3 · assis sur un banc, sauter le plus loin possible sans élan, réception stable · 15-20'' entre les reps",
+      "video": "https://youtu.be/c6Etg7bpFfI"
+     }
+    ],
+    "main": [
+     {
+      "n": "Squat nuque",
+      "d": "1x3 / 60%, 1x3 / 70%, 1x3 / 80%, 1x3 / 85%, 1x1 / 90% (du RM squat nuque)",
+      "video": "https://youtu.be/DU2Dl83uVaQ",
+      "rm": "squat"
+     },
+     {
+      "n": "Arraché debout",
+      "d": "1x3 / 60%, 1x3 / 65%, 1x3 / 75%, 1x1 / 80%, 1x3 / 75%, 1x1 / 80%, 1x2 / 75% (du RM debout)",
+      "video": "https://youtu.be/szLFnjevo4k",
+      "rm": "arr_debout"
+     },
+     {
+      "n": "Epaulé debout + jeté debout",
+      "d": "1x(3+1) / 60%, 1x(3+1) / 65%, 1x(3+1) / 75%, 1x(1+1) / 80%, 1x(3+1) / 75%, 1x(1+1) / 80%, 1x(2+1) / 75% (du RM debout)",
+      "rm": "ep_debout"
+     }
+    ],
+    "prepa": [
+     {
+      "n": "Rowing Pendlay (ou rowing machine)",
+      "d": "4x6-8 (RPE 7-8) · barre reposée au sol à chaque rep",
+      "video": "https://youtu.be/_5-j5bBKHZM"
+     },
+     {
+      "n": "Hip thrust",
+      "d": "3x6-8 (RPE 7-8) · pause 2'' en haut",
+      "video": "https://youtu.be/UrkkB10bzr8"
+     }
+    ]
+   },
+   {
+    "type": "opt",
+    "label": "Jour 5",
+    "sub": "Arraché debout + jeté force nuque + OHS · Epaulé debout + front squat + jeté debout",
+    "warmup": [
+     {
+      "n": "Good morning",
+      "d": "2x8 / 20-30%  (du RM squat nuque) · dos plat, descente lente, poids milieu du pied, sans chercher lourd",
+      "video": "https://youtu.be/1LYVupsjZT0"
+     },
+     {
+      "n": "OH walk 1 bras (kettlebell)",
+      "d": "2x15 m par bras - gainage",
+      "video": "https://youtu.be/QhK8yk7E8Mk"
+     }
+    ],
+    "main": [
+     {
+      "n": "Arraché debout + jeté force nuque + OHS",
+      "d": "1x(3+3+3) / 60%, 1x(3+3+3) / 65%, 3x(3+3+3) / 70% (du RM debout) · Si vous avez du mal à chuter : remplacez l'arraché debout par un arraché no hook / no feet (mêmes séries et reps, à 55-65 % du RM arraché)",
+      "rm": "arr_debout"
+     },
+     {
+      "n": "Epaulé debout + front squat + jeté debout",
+      "d": "1x(3+3+3) / 60%, 1x(3+3+3) / 65%, 3x(3+3+3) / 70% (du RM debout)",
+      "rm": "ep_debout"
+     }
+    ],
+    "prepa": [
+     {
+      "n": "Oiseau buste penché",
+      "d": "3x12-15 (RPE 7-8)",
+      "video": "https://youtu.be/S8NK1FJc9Qg"
+     },
+     {
+      "n": "Curl biceps",
+      "d": "3x12-15 (RPE 7-8)",
+      "video": "https://youtu.be/HnHuhf4hEWY"
+     }
+    ]
+   }
+  ]
+ }
+];
+
 const BLOCKS = {
+  jan27: {
+    id: 'jan27',
+    label: 'Janvier 2027',
+    short: 'Janv',
+    weeks: BLOCK_JAN27_WEEKS,
+    starts: [
+      new Date(2026, 11, 28), // S1 — 28 déc
+      new Date(2027, 0, 4),   // S2 — 4 janv
+      new Date(2027, 0, 11),  // S3 — 11 janv
+      new Date(2027, 0, 18),  // S4 — 18 janv
+    ],
+    readonly: false,
+    code: 'JANVIER2027', // provisoire : à confirmer par Louis
+  },
   dec26: {
     id: 'dec26',
     label: 'Décembre 2026',
@@ -6020,6 +6932,7 @@ function isBlockUnlocked(blockId){
 
 function chooseDefaultBlock(){
   // Priorité décroissante : on prend le bloc actif le plus récent débloqué.
+  if(isBlockUnlocked('jan27')) return 'jan27';
   if(isBlockUnlocked('dec26')) return 'dec26';
   if(isBlockUnlocked('nov26')) return 'nov26';
   if(isBlockUnlocked('oct26')) return 'oct26';
@@ -6065,7 +6978,7 @@ function applyMastersFilter(){
 function buildBlockSelector(){
   const el = document.getElementById('blockSel');
   if(!el) return;
-  const blockIds = ['dec26','nov26'];
+  const blockIds = ['jan27','dec26','nov26'];
   el.innerHTML = blockIds.map(bid => {
     const b = BLOCKS[bid];
     const unlocked = isBlockUnlocked(bid);
@@ -6076,7 +6989,7 @@ function buildBlockSelector(){
     const border = isActive ? 'var(--gold)' : 'var(--border)';
     const icon = isArchived ? '📦 ' : (unlocked?'':'🔒 ');
     const tagArch = '';
-    return `<button onclick="switchBlock('${bid}')" style="padding:6px 13px;border-radius:999px;border:1px solid ${border};background:${bg};color:${col};font-family:var(--font-ui);font-size:11.5px;font-weight:700;letter-spacing:.3px;cursor:pointer;transition:all .15s;white-space:nowrap">${icon}${b.label.replace(' 2026','')}${tagArch}</button>`;
+    return `<button onclick="switchBlock('${bid}')" style="padding:6px 13px;border-radius:999px;border:1px solid ${border};background:${bg};color:${col};font-family:var(--font-ui);font-size:11.5px;font-weight:700;letter-spacing:.3px;cursor:pointer;transition:all .15s;white-space:nowrap">${icon}${b.label.replace(/ 202\d/,'')}${tagArch}</button>`;
   }).join('');
 }
 
@@ -6163,6 +7076,7 @@ function updateMastersToggle(){
 
 // ACCESS CODES — chaque code débloque l'app + le bloc correspondant
 const VALID_CODES = {
+  'JANVIER2027': 'jan27',
   'DECEMBRE2026': 'dec26',
   'SCHOOLNOV26': 'nov26',
   'SCHOOLOCT': 'oct26',

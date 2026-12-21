@@ -831,8 +831,7 @@ body{min-height:100vh;padding-bottom:calc(70px + env(safe-area-inset-bottom,0px)
     <div class="m31-title">Classement squat du 31</div>
     <div class="m31-sub">Max au squat nuque du 31 décembre · un classement hommes, un classement femmes</div>
     <div id="m31FormWrap"></div>
-    <div class="m31-tabs"><button id="m31H" onclick="m31Tab('H')">Hommes</button><button id="m31F" onclick="m31Tab('F')">Femmes</button></div>
-    <div class="m31-tabs" style="margin-top:0"><button id="m31SortKg" onclick="m31Sort('kg')">Kilos</button><button id="m31SortRt" onclick="m31Sort('rt')">Au poids de corps</button></div>
+    <div class="m31-tabs"><button id="m31SortKg" onclick="m31Sort('kg')">Kilos</button><button id="m31SortRt" onclick="m31Sort('rt')">Au poids de corps</button></div>
     <div id="m31List"></div>
     <button class="score-cancel" style="width:100%;margin-top:12px" onclick="closeMax31()">Fermer</button>
   </div>
@@ -6878,11 +6877,10 @@ function m31SetSex(g){ m31Sex=g; document.getElementById('m31SexH').classList.to
 function m31Tab(g){ m31Gender=g; m31Render(); }
 function m31Sort(by){ m31SortBy=by; m31Render(); }
 function m31Render(){
-  ['H','F'].forEach(function(g){document.getElementById('m31'+g).classList.toggle('on',m31Gender===g);});
   document.getElementById('m31SortKg').classList.toggle('on',m31SortBy==='kg');
   document.getElementById('m31SortRt').classList.toggle('on',m31SortBy==='rt');
-  const l=m31Sorted(m31Gender,m31SortBy);
-  document.getElementById('m31List').innerHTML=l.length?l.map(m31Row).join(''):'<div style="text-align:center;padding:1.5rem;color:var(--text3);font-size:13px">Pas encore de résultat ici.</div>';
+  const sec=function(g,t){const l=m31Sorted(g,m31SortBy);return `<div class="ev-wall-t" style="margin:14px 0 4px">${t}</div>`+(l.length?l.map(m31Row).join(''):'<div style="padding:.6rem 6px;color:var(--text3);font-size:13px">Pas encore de résultat.</div>');};
+  document.getElementById('m31List').innerHTML=sec('H','Hommes')+sec('F','Femmes');
 }
 async function m31Submit(){
   if(!athlete){ toast('Créez votre profil d\'abord'); return; }

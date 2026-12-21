@@ -200,6 +200,28 @@ body{min-height:100vh;padding-bottom:calc(70px + env(safe-area-inset-bottom,0px)
 .rpe-label[data-v="5"]{color:var(--green)}
 
 /* SCORE SUBMIT MODAL */
+#m31Modal{position:fixed;inset:0;background:rgba(0,0,0,0.85);z-index:510;display:none;align-items:flex-end;justify-content:center}
+#m31Modal.show{display:flex}
+.m31-sheet{background:var(--surface);border-radius:20px 20px 0 0;width:100%;max-width:480px;max-height:92vh;overflow-y:auto;padding:1.3rem 1.1rem calc(1.4rem + env(safe-area-inset-bottom,0px))}
+.m31-title{font-family:var(--font-title);font-weight:900;font-size:30px;line-height:1;text-transform:uppercase;color:var(--text)}
+.m31-sub{font-size:12px;color:var(--text3);margin:5px 0 12px}
+.m31-form{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-bottom:8px}
+.m31-f label{display:block;font-size:10px;font-weight:700;letter-spacing:1px;text-transform:uppercase;color:var(--text3);margin-bottom:4px}
+.m31-f input{width:100%;box-sizing:border-box;padding:11px;border-radius:10px;border:1px solid var(--border2);background:var(--bg);color:var(--text);font-size:18px;font-weight:700;font-family:var(--font-ui)}
+.m31-sex{display:flex;gap:8px;margin-bottom:10px}
+.m31-sex button,.m31-tabs button{flex:1;padding:10px;border-radius:10px;border:1px solid var(--border2);background:var(--surface);color:var(--text2);font-family:var(--font-ui);font-size:13px;font-weight:700;cursor:pointer}
+.m31-sex button.on,.m31-tabs button.on{background:var(--gold-dim);border-color:rgba(79,155,255,.5);color:var(--gold-soft)}
+.m31-go{width:100%;padding:14px;border-radius:12px;border:none;background:var(--red);color:#fff;font-family:var(--font-ui);font-size:15px;font-weight:800;cursor:pointer;margin-bottom:6px}
+.m31-tabs{display:flex;gap:8px;margin:14px 0 8px}
+.m31-row{display:flex;align-items:center;gap:8px;padding:8px 6px;border-bottom:1px solid var(--border)}
+.m31-row.me{background:var(--gold-dim);border-radius:8px}
+.m31-rk{width:24px;text-align:center;font-weight:800;font-size:13px;color:var(--text3);flex-shrink:0}
+.m31-nm{flex:1;min-width:0;font-size:14px;font-weight:600;color:var(--text);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.m31-bw{font-size:11px;color:var(--text3);flex-shrink:0;width:52px;text-align:right}
+.m31-kg{font-family:var(--font-ui);font-weight:900;font-size:18px;color:var(--kg);flex-shrink:0;width:70px;text-align:right;font-variant-numeric:tabular-nums}
+.m31-rt{font-size:11px;color:var(--text2);flex-shrink:0;width:40px;text-align:right}
+.ev-lb{margin-top:13px;border-top:1px solid var(--border);padding-top:11px}
+.ev-lb-big{width:100%;padding:15px;border-radius:12px;border:none;background:var(--red);color:#fff;font-family:var(--font-title);font-size:20px;font-weight:900;letter-spacing:.5px;text-transform:uppercase;cursor:pointer;margin-top:10px}
 #scoreModal{position:fixed;inset:0;background:rgba(0,0,0,0.85);z-index:500;display:none;align-items:flex-end;justify-content:center}
 #scoreModal.show{display:flex}
 .score-sheet{background:var(--surface);border-radius:20px 20px 0 0;width:100%;max-width:480px;padding:1.5rem 1.25rem calc(1.5rem + env(safe-area-inset-bottom,0px))}
@@ -804,6 +826,17 @@ body{min-height:100vh;padding-bottom:calc(70px + env(safe-area-inset-bottom,0px)
 </nav>
 
 <!-- SCORE MODAL -->
+<div id="m31Modal" onclick="if(event.target===this)closeMax31()">
+  <div class="m31-sheet">
+    <div class="m31-title">Classement squat du 31</div>
+    <div class="m31-sub">Max au squat nuque du 31 décembre · un classement hommes, un classement femmes</div>
+    <div id="m31FormWrap"></div>
+    <div class="m31-tabs"><button id="m31H" onclick="m31Tab('H')">Hommes</button><button id="m31F" onclick="m31Tab('F')">Femmes</button></div>
+    <div class="m31-tabs" style="margin-top:0"><button id="m31SortKg" onclick="m31Sort('kg')">Kilos</button><button id="m31SortRt" onclick="m31Sort('rt')">Au poids de corps</button></div>
+    <div id="m31List"></div>
+    <button class="score-cancel" style="width:100%;margin-top:12px" onclick="closeMax31()">Fermer</button>
+  </div>
+</div>
 <div id="scoreModal" onclick="if(event.target===this)closeScoreModal()">
   <div class="score-sheet">
     <div class="score-sheet-title" id="scoreModalTitle">Soumettre un score</div>
@@ -4251,6 +4284,7 @@ const BLOCK_JAN27_WEEKS = [
     "main": [
      {
       "n": "Squat nuque - MAX",
+      "max31": true,
       "d": "Triplé, doublé, puis simples jusqu'au max du jour. Golden rule. Résultat à poster sur le mur des maxs de l'app et taguez-nous sur insta !",
       "video": "https://youtu.be/DU2Dl83uVaQ",
       "isLb": true
@@ -5791,7 +5825,7 @@ function renderDays(){
         }).join('');
         const lbKey=ex.lbKey||effectiveRm||ex.rm||'total';
         const lbName=(ex.lbLabel||ex.n).replace(/'/g,"\\'");
-        const lbBtn=effectiveLb?`<span class="ex-lb-badge" onclick="openScoreModal('${lbName}','${lbKey}')">🏆 Soumettre</span><span class="ex-lb-badge" onclick="openFullLb('${lbKey}','${lbName}')" style="color:var(--gold);background:rgba(0,51,102,0.08);border-color:rgba(0,51,102,0.25)">📊 Classement</span>`:'';
+        const lbBtn=ex.max31?`<span class="ex-lb-badge" onclick="openMax31()" style="background:var(--red);color:#fff;border-color:var(--red)">🏆 Classement squat du 31</span>`:effectiveLb?`<span class="ex-lb-badge" onclick="openScoreModal('${lbName}','${lbKey}')">🏆 Soumettre</span><span class="ex-lb-badge" onclick="openFullLb('${lbKey}','${lbName}')" style="color:var(--gold);background:rgba(0,51,102,0.08);border-color:rgba(0,51,102,0.25)">📊 Classement</span>`:'';
         // Vidéo : priorité à l'override admin
         const exForVideo = _ov.videoOverride ? {...ex, _videoOverride: _ov.videoOverride} : ex;
         const _videoUrl=getVideoUrl(exForVideo);
@@ -6720,7 +6754,8 @@ const EVENT_31={
   place:'Powercamp',
   dayStart:new Date(2026,11,31,0,0,0),
   dayEnd:new Date(2027,0,1,0,0,0),
-  until:new Date(2027,0,2,0,0,0)
+  until:new Date(2027,1,1,0,0,0),
+  formUntil:new Date(2027,0,4,0,0,0)
 };
 let cmuMyRsvp=null;
 
@@ -6734,11 +6769,13 @@ async function cmuLoadEvent31(){
     if(now>=EVENT_31.dayStart.getTime()){
       wall=await db(`feed_posts?created_at=gte.${EVENT_31.dayStart.toISOString()}&created_at=lt.${EVENT_31.dayEnd.toISOString()}&select=id,movement,exercise_name,weight,${'athletes(pseudo,gender,country,level)'}&order=weight.desc&limit=30`)||[];
     }
-    renderEvent31(parts,wall);
+    let lb=[];
+    if(now>=EVENT_31.dayStart.getTime()) lb=await m31Load();
+    renderEvent31(parts,wall,lb);
   }catch(e){console.warn('event load failed',e);wrap.innerHTML='';}
 }
 
-function renderEvent31(parts,wall){
+function renderEvent31(parts,wall,lb){
   const wrap=document.getElementById('cmuEvent'); if(!wrap)return;
   const now=Date.now();
   cmuMyRsvp=null;
@@ -6783,8 +6820,98 @@ function renderEvent31(parts,wall){
     ${rsvpHtml}
     ${invite}
     ${note}
+    ${m31Block(lb||[])}
     ${wallHtml}
   </div>`;
+}
+
+// ─── CLASSEMENT SQUAT DU 31 ─────────────────────────────
+// Scores dans cycle_scores (movement max31_squat), poids de corps et sexe = profil de l'athlète.
+const M31_KEY='max31_squat';
+let m31Data=[], m31Gender='H', m31SortBy='kg', m31Sex=null;
+async function m31Load(){
+  const rows=await db(`cycle_scores?movement=eq.${M31_KEY}&cycle=eq.${EVENT_31.key}&select=athlete_id,weight,athletes(pseudo,gender,bodyweight)&order=weight.desc`)||[];
+  const best={};
+  rows.forEach(function(r){ if(!r.athletes) return; if(!best[r.athlete_id]||r.weight>best[r.athlete_id].weight) best[r.athlete_id]={id:r.athlete_id,name:r.athletes.pseudo,gender:r.athletes.gender,bw:Number(r.athletes.bodyweight)||0,weight:Number(r.weight)}; });
+  m31Data=Object.values(best); return m31Data;
+}
+function m31Sorted(g,by){
+  return m31Data.filter(function(a){return a.gender===g;}).map(function(a){return Object.assign({},a,{rt:a.bw?a.weight/a.bw:0});})
+    .sort(function(a,b){return by==='rt'?(b.rt-a.rt):(b.weight-a.weight);});
+}
+function m31Row(a,i){
+  const medal=i===0?'🥇':(i===1?'🥈':(i===2?'🥉':(i+1)));
+  const me=athlete&&a.id===athlete.id;
+  return `<div class="m31-row${me?' me':''}"><span class="m31-rk">${medal}</span><span class="m31-nm">${cmuEsc(a.name||'Athlète')}</span><span class="m31-bw">${a.bw?a.bw+' kg PC':''}</span><span class="m31-kg">${a.weight} kg</span><span class="m31-rt">${a.rt?a.rt.toFixed(2)+'x':''}</span></div>`;
+}
+function m31Block(lb){
+  const now=Date.now();
+  if(now<EVENT_31.dayStart.getTime()) return '';
+  const top=function(g,t){const l=m31Sorted(g,'kg').slice(0,3);return l.length?`<div class="ev-wall-t" style="margin-top:8px">${t}</div>`+l.map(m31Row).join(''):'';};
+  const body=(lb.length)?top('H','Hommes')+top('F','Femmes'):`<div class="ev-wall-empty" style="border:none;padding:0;margin:0">Personne pour l'instant. Entrez votre max dès que c'est fait.</div>`;
+  const btn=now<EVENT_31.formUntil.getTime()?'Entrer mon max · voir le classement':'Voir le classement complet';
+  return `<div class="ev-lb"><div class="ev-wall-t">Classement squat du 31</div>${body}<button class="ev-lb-big" onclick="openMax31()">${btn}</button></div>`;
+}
+async function openMax31(){
+  const g0=athlete&&(athlete.gender==='F'||athlete.gender==='H')?athlete.gender:null; m31Gender=g0||'H'; m31Sex=g0;
+  m31Form();
+  document.getElementById('m31Modal').classList.add('show');
+  document.getElementById('m31List').innerHTML='<div style="text-align:center;padding:1.5rem;color:var(--text3)">Chargement...</div>';
+  try{ await m31Load(); }catch(e){ console.warn(e); }
+  m31Render();
+}
+function closeMax31(){ document.getElementById('m31Modal').classList.remove('show'); }
+function m31Form(){
+  const wrap=document.getElementById('m31FormWrap'); const now=Date.now();
+  if(now<EVENT_31.dayStart.getTime()){ wrap.innerHTML='<div class="m31-sub">Les résultats s\'entrent à partir du 31 décembre.</div>'; return; }
+  if(now>=EVENT_31.formUntil.getTime()){ wrap.innerHTML=''; return; }
+  if(!athlete){ wrap.innerHTML='<div class="m31-sub">Créez votre profil pour entrer votre max.</div>'; return; }
+  const mine=m31Data.find(function(a){return a.id===athlete.id;});
+  wrap.innerHTML=`<div class="m31-form">
+      <div class="m31-f"><label>Max réalisé (kg)</label><input id="m31Kg" type="number" inputmode="decimal" placeholder="—" value="${mine?mine.weight:''}"></div>
+      <div class="m31-f"><label>Poids de corps (kg)</label><input id="m31Bw" type="number" inputmode="decimal" placeholder="—" value="${athlete.bodyweight||''}"></div>
+    </div>
+    <div class="m31-sex"><button id="m31SexH" class="${m31Sex==='H'?'on':''}" onclick="m31SetSex('H')">Homme</button><button id="m31SexF" class="${m31Sex==='F'?'on':''}" onclick="m31SetSex('F')">Femme</button></div>
+    <button class="m31-go" onclick="m31Submit()">🏆 Valider mon max</button>`;
+}
+function m31SetSex(g){ m31Sex=g; document.getElementById('m31SexH').classList.toggle('on',g==='H'); document.getElementById('m31SexF').classList.toggle('on',g==='F'); }
+function m31Tab(g){ m31Gender=g; m31Render(); }
+function m31Sort(by){ m31SortBy=by; m31Render(); }
+function m31Render(){
+  ['H','F'].forEach(function(g){document.getElementById('m31'+g).classList.toggle('on',m31Gender===g);});
+  document.getElementById('m31SortKg').classList.toggle('on',m31SortBy==='kg');
+  document.getElementById('m31SortRt').classList.toggle('on',m31SortBy==='rt');
+  const l=m31Sorted(m31Gender,m31SortBy);
+  document.getElementById('m31List').innerHTML=l.length?l.map(m31Row).join(''):'<div style="text-align:center;padding:1.5rem;color:var(--text3);font-size:13px">Pas encore de résultat ici.</div>';
+}
+async function m31Submit(){
+  if(!athlete){ toast('Créez votre profil d\'abord'); return; }
+  if(Date.now()<EVENT_31.dayStart.getTime()||Date.now()>=EVENT_31.formUntil.getTime()){ toast('Les inscriptions de résultats sont fermées'); return; }
+  const kg=parseFloat(document.getElementById('m31Kg').value), bw=parseFloat(document.getElementById('m31Bw').value);
+  if(!kg||kg<20||kg>500){ toast('Entrez votre max en kg'); return; }
+  if(!bw||bw<30||bw>250){ toast('Entrez votre poids de corps'); return; }
+  if(m31Sex!=='H'&&m31Sex!=='F'){ toast('Choisissez homme ou femme'); return; }
+  try{
+    // profil : poids de corps et sexe
+    if(Number(athlete.bodyweight)!==bw||athlete.gender!==m31Sex){
+      await db(`athletes?id=eq.${athlete.id}`,'PATCH',{bodyweight:bw,gender:m31Sex});
+      athlete.bodyweight=bw; athlete.gender=m31Sex;
+    }
+    // score du 31 (une ligne par athlète)
+    const ex=await db(`cycle_scores?athlete_id=eq.${athlete.id}&movement=eq.${M31_KEY}&cycle=eq.${EVENT_31.key}&select=id`);
+    if(ex&&ex.length){ await db(`cycle_scores?id=eq.${ex[0].id}`,'PATCH',{weight:kg}); }
+    else { await db('cycle_scores','POST',{athlete_id:athlete.id,movement:M31_KEY,weight:kg,cycle:EVENT_31.key,week_num:1,exercise_name:'Max squat du 31'}); }
+    // RM squat : mis à jour seulement si le max du 31 est plus lourd
+    if(!(rms.squat>=kg)){
+      const r=await db(`rm_records?athlete_id=eq.${athlete.id}&movement=eq.squat&select=id`);
+      if(r&&r.length) await db(`rm_records?id=eq.${r[0].id}`,'PATCH',{weight:kg});
+      else await db('rm_records','POST',{athlete_id:athlete.id,movement:'squat',weight:kg,cycle:currentBlock});
+      rms.squat=kg; try{ celebratePR('squat',kg); }catch(e){}
+    }
+    toast('🏆 Max enregistré !');
+    m31Gender=m31Sex; await m31Load(); m31Form(); m31Render();
+    if(typeof cmuLoadEvent31==='function') cmuLoadEvent31();
+  }catch(e){ console.warn('m31 save failed',e); toast('Erreur, réessayez'); }
 }
 
 async function rsvpSet(status){

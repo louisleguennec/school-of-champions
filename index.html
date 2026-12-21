@@ -219,7 +219,7 @@ body{min-height:100vh;padding-bottom:calc(70px + env(safe-area-inset-bottom,0px)
 .m31-nm{flex:1;min-width:0;font-size:14px;font-weight:600;color:var(--text);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .m31-bw{font-size:11px;color:var(--text3);flex-shrink:0;width:52px;text-align:right}
 .m31-kg{font-family:var(--font-ui);font-weight:900;font-size:18px;color:var(--kg);flex-shrink:0;width:70px;text-align:right;font-variant-numeric:tabular-nums}
-.m31-rt{font-size:11px;color:var(--text2);flex-shrink:0;width:40px;text-align:right}
+.m31-rt{font-size:11px;color:var(--text2);flex-shrink:0;width:58px;text-align:right}
 .ev-lb{margin-top:13px;border-top:1px solid var(--border);padding-top:11px}
 .ev-lb-big{width:100%;padding:15px;border-radius:12px;border:none;background:var(--red);color:#fff;font-family:var(--font-title);font-size:20px;font-weight:900;letter-spacing:.5px;text-transform:uppercase;cursor:pointer;margin-top:10px}
 #scoreModal{position:fixed;inset:0;background:rgba(0,0,0,0.85);z-index:500;display:none;align-items:flex-end;justify-content:center}
@@ -829,9 +829,9 @@ body{min-height:100vh;padding-bottom:calc(70px + env(safe-area-inset-bottom,0px)
 <div id="m31Modal" onclick="if(event.target===this)closeMax31()">
   <div class="m31-sheet">
     <div class="m31-title">Classement squat du 31</div>
-    <div class="m31-sub">Max au squat nuque du 31 décembre · un classement hommes, un classement femmes</div>
+    <div class="m31-sub">Max au squat nuque du 31 décembre · hommes et femmes · au kilo ou à l'indice Sinclair</div>
     <div id="m31FormWrap"></div>
-    <div class="m31-tabs"><button id="m31SortKg" onclick="m31Sort('kg')">Kilos</button><button id="m31SortRt" onclick="m31Sort('rt')">Au poids de corps</button></div>
+    <div class="m31-tabs"><button id="m31SortKg" onclick="m31Sort('kg')">Kilos</button><button id="m31SortRt" onclick="m31Sort('rt')">Indice Sinclair</button></div>
     <div id="m31List"></div>
     <button class="score-cancel" style="width:100%;margin-top:12px" onclick="closeMax31()">Fermer</button>
   </div>
@@ -6835,13 +6835,13 @@ async function m31Load(){
   m31Data=Object.values(best); return m31Data;
 }
 function m31Sorted(g,by){
-  return m31Data.filter(function(a){return a.gender===g;}).map(function(a){return Object.assign({},a,{rt:a.bw?a.weight/a.bw:0});})
+  return m31Data.filter(function(a){return a.gender===g;}).map(function(a){return Object.assign({},a,{rt:calcSinclair(a.weight,a.bw,a.gender)});})
     .sort(function(a,b){return by==='rt'?(b.rt-a.rt):(b.weight-a.weight);});
 }
 function m31Row(a,i){
   const medal=i===0?'🥇':(i===1?'🥈':(i===2?'🥉':(i+1)));
   const me=athlete&&a.id===athlete.id;
-  return `<div class="m31-row${me?' me':''}"><span class="m31-rk">${medal}</span><span class="m31-nm">${cmuEsc(a.name||'Athlète')}</span><span class="m31-bw">${a.bw?a.bw+' kg PC':''}</span><span class="m31-kg">${a.weight} kg</span><span class="m31-rt">${a.rt?a.rt.toFixed(2)+'x':''}</span></div>`;
+  return `<div class="m31-row${me?' me':''}"><span class="m31-rk">${medal}</span><span class="m31-nm">${cmuEsc(a.name||'Athlète')}</span><span class="m31-bw">${a.bw?a.bw+' kg PC':''}</span><span class="m31-kg">${a.weight} kg</span><span class="m31-rt">${a.rt?a.rt.toFixed(1)+' pts':''}</span></div>`;
 }
 function m31Block(lb){
   const now=Date.now();

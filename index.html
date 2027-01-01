@@ -927,7 +927,7 @@ body{min-height:100vh;padding-bottom:calc(70px + env(safe-area-inset-bottom,0px)
 const SUPA_URL = 'https://sexokzggfinzvgroqnes.supabase.co';
 const SUPA_KEY = 'sb_publishable_Lq6BcamJ5LTSKnR5t7Y2wQ_RhPv_YKX';
 // ⚠️⚠️ LIBELLÉ DU CYCLE AFFICHÉ EN HAUT — À CHANGER CHAQUE MOIS (une seule ligne) ⚠️⚠️
-const CYCLE_LABEL = 'Cycle de Décembre';
+const CYCLE_LABEL = 'Cycle de Janvier';
 // CYCLE legacy : remplacé par la variable globale `currentBlock` définie plus bas dans BLOCKS
 
 // ─── SINCLAIR ─────────────────────────────────────────────
@@ -1351,6 +1351,7 @@ const RM_FIXED=[
   {key:'ej',label:'Épaulé-Jeté'},
   {key:'squat',label:'Back squat'},
   {key:'fs',label:'Front Squat'},
+  {key:'dc',label:'Développé couché'},
   {key:'total',label:'Total officiel',note:'Max arraché + max épaulé-jeté de compétition'},
 ];
 // Optional RMs — shown if active in Supabase
@@ -4448,7 +4449,7 @@ const BLOCK_JAN27_WEEKS = [
    {
     "type": "main",
     "label": "Jour 1",
-    "sub": "Squat nuque · Arraché force + overhead squat (warm up) · Arraché",
+    "sub": "Squat nuque · Arraché force + overhead squat (warm up) · Arraché (pause 1'' aux genoux)",
     "warmup": [
      {
       "n": "Gainage planche (lestée si possible)",
@@ -4456,15 +4457,15 @@ const BLOCK_JAN27_WEEKS = [
       "video": "https://youtu.be/P3FR4GUl2QM"
      },
      {
-      "n": "CMJ (saut vertical avec contre-mouvement)",
-      "d": "4x3 · bras libres, sauter le plus haut possible, réception souple, 20'' entre chaque saut",
-      "video": "https://youtu.be/RgdJdh19emU"
+      "n": "Box jump départ assis",
+      "d": "4x5 reps (hauteur progressive - à faire une fois bien échauffé)",
+      "video": "https://youtu.be/64OAo8kINPQ"
      }
     ],
     "main": [
      {
       "n": "Squat nuque",
-      "d": "1x4 / 60%, 5x4 / 70% (du RM squat nuque)",
+      "d": "1x5 / 80%, puis 3x5 / 65% (du RM squat nuque)",
       "video": "https://youtu.be/DU2Dl83uVaQ",
       "rm": "squat"
      },
@@ -4474,21 +4475,17 @@ const BLOCK_JAN27_WEEKS = [
       "video": "https://youtu.be/PQUyWDd0HbY"
      },
      {
-      "n": "Arraché",
+      "n": "Arraché (pause 1'' aux genoux)",
       "d": "1x3 / 60%, 1x3 / 70%, 5x2 / 75% (du RM arraché) - en E2MOM - Pause 2'' en réception si besoin de travailler la mobilité / stabilité",
-      "video": "https://youtu.be/9UtWOLkdGFY",
+      "video": "https://youtu.be/SJ_yFKNo838",
       "rm": "arr"
      }
     ],
     "prepa": [
      {
-      "n": "Good morning",
-      "d": "4x6-8 (RPE 6) · dos plat, descente contrôlée",
-      "video": "https://youtu.be/1LYVupsjZT0"
-     },
-     {
-      "n": "Tirage horizontal poulie basse ou Rowing",
-      "d": "4x10 (RPE 7)"
+      "n": "RDL 1 jambe",
+      "d": "3x 6-8 (RPE 7) · dos droit, descente contrôlée",
+      "video": "https://youtu.be/3jBOfVoCBsY"
      }
     ]
    },
@@ -4519,51 +4516,51 @@ const BLOCK_JAN27_WEEKS = [
      {
       "n": "Jeté nuque",
       "d": "1x1 RPE 8 puis 3x2 / 80% en drop sets (du RM jeté)",
-      "rm": "jet",
       "isLb": true,
       "lbKey": "jete_nuque_rm_jan27",
-      "lbLabel": "Jeté nuque · RM (janvier)"
+      "lbLabel": "Jeté nuque · RM (janvier)",
+      "rm": "jet"
      }
     ],
     "prepa": [
      {
-      "n": "Dips lestés (ou assistés)",
-      "d": "4x10 (RPE 7)",
-      "video": "https://youtu.be/SxI0kjVu-3w"
+      "n": "Développé couché",
+      "d": "1x5 / 80%, puis 3x5 / 65% (du RM développé couché)",
+      "video": "https://youtu.be/sLuDivCj3Sg",
+      "rm": "dc"
      },
      {
-      "n": "Oiseau au GHD",
-      "d": "4x10-12 reps (RPE 7)",
-      "video": "https://youtu.be/0C6HlzNa_2o"
+      "n": "Tractions (ou tirage poulie haute)",
+      "d": "3x8 (RPE 7 - lester si besoin)",
+      "video": "https://youtu.be/pHtPSleYquw"
      }
     ]
    },
    {
     "type": "opt",
     "label": "Jour 3",
-    "sub": "Front squat · Epaulé · Tirage prise épaulé",
+    "sub": "Front squat · Epaulé plots bas · Tirage prise épaulé",
     "warmup": [
      {
       "n": "Dead bug",
       "d": "2x6 par côté · lent, bas du dos collé au sol"
      },
      {
-      "n": "Box jump départ assis",
-      "d": "3x3 · assis sur un banc à 90°, sauter sur le plot sans élan, redescendre en marchant",
-      "video": "https://youtu.be/64OAo8kINPQ"
+      "n": "Depth drops",
+      "d": "4x8 (réceptionner dans la position basse d'un appel de jeté - hauteur de départ = max hauteur CMJ)"
      }
     ],
     "main": [
      {
       "n": "Front squat",
-      "d": "1x3 / 60%, 1x3 / 70%, 3x3 / 80% (du RM FS)",
+      "d": "1x3 / 60%, 1x3 / 70%, puis 4x3 / 80% (du RM FS)",
       "video": "https://youtu.be/eogx9F57JJ0",
       "rm": "fs"
      },
      {
-      "n": "Epaulé",
+      "n": "Epaulé plots bas",
       "d": "1x3 / 60%, 1x3 / 70%, 5x2 / 75% (du RM épaulé) - en E2MOM",
-      "video": "https://youtu.be/Ty14ogq_Vok",
+      "video": "https://youtu.be/lL-Ae_D2IXk",
       "rm": "ep"
      },
      {
@@ -4575,19 +4572,14 @@ const BLOCK_JAN27_WEEKS = [
     ],
     "prepa": [
      {
-      "n": "Tirage poulie haute ou tractions",
-      "d": "4x10 (RPE 7)",
-      "video": "https://youtu.be/xcT6MpgyUX0"
+      "n": "Nordic curl assisté (ou leg curl)",
+      "d": "3x5 · descente lente de 4'' (leg curl : 3x8-10, RPE 7)",
+      "video": "https://youtu.be/i1DXhy9myRI"
      },
      {
-      "n": "Abducteurs (machine ou clamshell avec élastique)",
-      "d": "4x15 (RPE 7)",
-      "video": "https://youtu.be/XoxHNiqtVPM"
-     },
-     {
-      "n": "Adducteurs (machine ou gainage Copenhague)",
-      "d": "4x15 (RPE 7) - ou 3x 20-30'' hold / côté en copenhague",
-      "video": "https://youtu.be/kXTHTV6--Bo"
+      "n": "Leg extensions pause en contraction (ou sissy squats)",
+      "d": "3x8-10 reps (RPE 7)",
+      "video": "https://youtu.be/rCJNVrpvWeI"
      }
     ]
    },
@@ -4600,11 +4592,6 @@ const BLOCK_JAN27_WEEKS = [
       "n": "Gainage latéral starplank",
       "d": "2x20'' par côté",
       "video": "https://youtu.be/_aG33nGLe9Q"
-     },
-     {
-      "n": "Broad jump départ assis",
-      "d": "3x3 · assis sur un banc, sauter le plus loin possible sans élan, réception stable · 15-20'' entre les reps",
-      "video": "https://youtu.be/c6Etg7bpFfI"
      }
     ],
     "main": [
@@ -4630,9 +4617,14 @@ const BLOCK_JAN27_WEEKS = [
     ],
     "prepa": [
      {
-      "n": "Nordic assisté à l'élastique (ou leg curl)",
-      "d": "4x4-6 · descente lente de 3 à 5'' (leg curl : 4x8-10, RPE 7)",
-      "video": "https://youtu.be/i1DXhy9myRI"
+      "n": "Rowing (ou rowing planche ou tirage horizontal machine)",
+      "d": "3x 6-8 (RPE 7)",
+      "video": "https://youtu.be/9OKXDJsv37g"
+     },
+     {
+      "n": "Oiseau au GHD",
+      "d": "3x10-12 reps (RPE 7)",
+      "video": "https://youtu.be/0C6HlzNa_2o"
      }
     ]
    },
@@ -4641,11 +4633,6 @@ const BLOCK_JAN27_WEEKS = [
     "label": "Jour 5",
     "sub": "Arraché debout · Epaulé debout + jeté",
     "warmup": [
-     {
-      "n": "Glute bridge 1 jambe",
-      "d": "2x15 / jambe",
-      "video": "https://youtu.be/71n1vZzbOL4"
-     },
      {
       "n": "OH walk 1 bras (kettlebell)",
       "d": "2x15 m par bras - gainage",
@@ -4669,18 +4656,60 @@ const BLOCK_JAN27_WEEKS = [
     "prepa": [
      {
       "n": "TBA",
-      "d": "4x6 reps (RPE 7)"
+      "d": "3x6 reps (RPE 7)"
      },
      {
-      "n": "Curl biceps",
-      "d": "3x10 (RPE 8)",
-      "video": "https://youtu.be/HnHuhf4hEWY"
+      "n": "Glute bridge 1 jambe",
+      "d": "2x10 / jambe (pause en haut contraction max)",
+      "video": "https://youtu.be/71n1vZzbOL4"
      },
      {
-      "n": "Extensions triceps",
-      "d": "3x10 (RPE 8)"
+      "n": "Adducteurs (machine ou gainage Copenhague)",
+      "d": "3x12 (RPE 7) - ou 3x 20-30'' hold / côté en copenhague",
+      "video": "https://youtu.be/kXTHTV6--Bo"
      }
     ]
+   },
+   {
+    "type": "opt",
+    "label": "Séance athlétique",
+    "sub": "Sprints · Hurdle jump",
+    "info": "Si vous faites cette séance : pas de box jumps au J1 et pas de J5",
+    "warmup": [
+     {
+      "n": "Échauffement général",
+      "d": "10 min progressives, puis 2 ou 3 accélérations à allure modérée",
+      "video": "https://youtu.be/00KPCyof4T8"
+     }
+    ],
+    "main": [
+     {
+      "n": "Foulées bondissantes",
+      "d": "2x10 m - garder le buste penché vers l'avant",
+      "noVideo": true
+     },
+     {
+      "n": "Sprint",
+      "d": "2x10 m - départ debout, 90'' de récup",
+      "noVideo": true
+     },
+     {
+      "n": "Sprint avec traîneau (ou sprint en côte)",
+      "d": "4x10 m / 45% du poids de corps - départ debout, 90'' de récup",
+      "noVideo": true
+     },
+     {
+      "n": "Sprint",
+      "d": "3x10 m - départ debout, 90'' de récup",
+      "noVideo": true
+     },
+     {
+      "n": "Hurdle jump",
+      "d": "5x5 - pause 2'' à la réception de chaque saut",
+      "video": "https://youtu.be/8yj7viZjBwU"
+     }
+    ],
+    "prepa": []
    }
   ]
  },
@@ -4692,7 +4721,7 @@ const BLOCK_JAN27_WEEKS = [
    {
     "type": "main",
     "label": "Jour 1",
-    "sub": "Squat nuque · Arraché force + overhead squat · Arraché",
+    "sub": "Squat nuque · Arraché force + overhead squat · Arraché (pause 1'' aux genoux)",
     "warmup": [
      {
       "n": "Gainage planche (lestée si possible)",
@@ -4700,15 +4729,15 @@ const BLOCK_JAN27_WEEKS = [
       "video": "https://youtu.be/P3FR4GUl2QM"
      },
      {
-      "n": "CMJ (saut vertical avec contre-mouvement)",
-      "d": "4x3 · bras libres, sauter le plus haut possible, réception souple, 20'' entre chaque saut",
-      "video": "https://youtu.be/RgdJdh19emU"
+      "n": "Box jump départ assis",
+      "d": "5x5 reps (hauteur progressive - à faire une fois bien échauffé)",
+      "video": "https://youtu.be/64OAo8kINPQ"
      }
     ],
     "main": [
      {
       "n": "Squat nuque",
-      "d": "1x3 / 60%, 1x3 / 70%, 4x3 / 75% (du RM squat nuque)",
+      "d": "1x5 / 83%, puis 3x5 / 70% (du RM squat nuque)",
       "video": "https://youtu.be/DU2Dl83uVaQ",
       "rm": "squat"
      },
@@ -4718,21 +4747,17 @@ const BLOCK_JAN27_WEEKS = [
       "video": "https://youtu.be/PQUyWDd0HbY"
      },
      {
-      "n": "Arraché",
+      "n": "Arraché (pause 1'' aux genoux)",
       "d": "1x3 / 60%, 1x3 / 70%, 1x2 / 75%, 7x1 / 80% (du RM arraché) - en E2MOM",
-      "video": "https://youtu.be/9UtWOLkdGFY",
+      "video": "https://youtu.be/SJ_yFKNo838",
       "rm": "arr"
      }
     ],
     "prepa": [
      {
-      "n": "Good morning",
-      "d": "5x5 (RPE 7) · dos plat, descente contrôlée",
-      "video": "https://youtu.be/1LYVupsjZT0"
-     },
-     {
-      "n": "Tirage horizontal poulie basse ou Rowing",
-      "d": "4x10 (RPE 7)"
+      "n": "RDL 1 jambe",
+      "d": "3x6-8 (RPE 8) · dos droit, descente contrôlée",
+      "video": "https://youtu.be/3jBOfVoCBsY"
      }
     ]
    },
@@ -4761,51 +4786,51 @@ const BLOCK_JAN27_WEEKS = [
      {
       "n": "Jeté nuque",
       "d": "1x1 RPE 8 puis 3x2 / 80% en drop sets (du RM jeté)",
-      "rm": "jet",
       "isLb": true,
       "lbKey": "jete_nuque_rm_jan27",
-      "lbLabel": "Jeté nuque · RM (janvier)"
+      "lbLabel": "Jeté nuque · RM (janvier)",
+      "rm": "jet"
      }
     ],
     "prepa": [
      {
-      "n": "Dips lestés (ou assistés)",
-      "d": "4x10 (RPE 7)",
-      "video": "https://youtu.be/SxI0kjVu-3w"
+      "n": "Développé couché",
+      "d": "1x5 / 83%, puis 3x5 / 70% (du RM développé couché)",
+      "video": "https://youtu.be/sLuDivCj3Sg",
+      "rm": "dc"
      },
      {
-      "n": "Oiseau au GHD",
-      "d": "4x10-12 reps (RPE 7)",
-      "video": "https://youtu.be/0C6HlzNa_2o"
+      "n": "Tractions (ou tirage poulie haute)",
+      "d": "3x6-8 (RPE 8 - lester si besoin)",
+      "video": "https://youtu.be/pHtPSleYquw"
      }
     ]
    },
    {
     "type": "opt",
     "label": "Jour 3",
-    "sub": "Front squat · Epaulé · Tirage prise épaulé",
+    "sub": "Front squat · Epaulé plots bas · Tirage prise épaulé",
     "warmup": [
      {
       "n": "Dead bug",
       "d": "2x6 par côté · lent, bas du dos collé au sol"
      },
      {
-      "n": "Box jump départ assis",
-      "d": "3x3 · assis sur un banc à 90°, sauter sur le plot sans élan, redescendre en marchant",
-      "video": "https://youtu.be/64OAo8kINPQ"
+      "n": "Depth drops",
+      "d": "4x6 (réceptionner dans la position basse d'un appel de jeté - hauteur de départ = max hauteur CMJ + 10 cm)"
      }
     ],
     "main": [
      {
       "n": "Front squat",
-      "d": "1x3 / 60%, 1x3 / 70%, 3x2 / 85% (du RM FS)",
+      "d": "1x3 / 60%, 1x3 / 70%, puis 1x3 / 85%, puis 3x3 / 70% (du RM FS)",
       "video": "https://youtu.be/eogx9F57JJ0",
       "rm": "fs"
      },
      {
-      "n": "Epaulé",
+      "n": "Epaulé plots bas",
       "d": "1x3 / 60%, 1x3 / 70%, 1x2 / 75%, 7x1 / 80% (du RM épaulé) - en E2MOM",
-      "video": "https://youtu.be/Ty14ogq_Vok",
+      "video": "https://youtu.be/lL-Ae_D2IXk",
       "rm": "ep"
      },
      {
@@ -4817,19 +4842,14 @@ const BLOCK_JAN27_WEEKS = [
     ],
     "prepa": [
      {
-      "n": "Tirage poulie haute ou tractions",
-      "d": "4x10 (RPE 7)",
-      "video": "https://youtu.be/xcT6MpgyUX0"
+      "n": "Nordic curl assisté (ou leg curl)",
+      "d": "3x5 · descente lente de 4'' (leg curl : 3x8-10, RPE 8)",
+      "video": "https://youtu.be/i1DXhy9myRI"
      },
      {
-      "n": "Abducteurs (machine ou clamshell avec élastique)",
-      "d": "4x15 (RPE 7)",
-      "video": "https://youtu.be/XoxHNiqtVPM"
-     },
-     {
-      "n": "Adducteurs (machine ou gainage Copenhague)",
-      "d": "4x15 (RPE 7) - ou 3x 20-30'' hold / côté en copenhague",
-      "video": "https://youtu.be/kXTHTV6--Bo"
+      "n": "Leg extensions pause en contraction (ou sissy squats)",
+      "d": "3x8-10 reps (RPE 8)",
+      "video": "https://youtu.be/rCJNVrpvWeI"
      }
     ]
    },
@@ -4842,11 +4862,6 @@ const BLOCK_JAN27_WEEKS = [
       "n": "Gainage latéral starplank",
       "d": "2x20'' par côté",
       "video": "https://youtu.be/_aG33nGLe9Q"
-     },
-     {
-      "n": "Broad jump départ assis",
-      "d": "3x3 · assis sur un banc, sauter le plus loin possible sans élan, réception stable · 15-20'' entre les reps",
-      "video": "https://youtu.be/c6Etg7bpFfI"
      }
     ],
     "main": [
@@ -4872,9 +4887,14 @@ const BLOCK_JAN27_WEEKS = [
     ],
     "prepa": [
      {
-      "n": "Nordic assisté à l'élastique (ou leg curl)",
-      "d": "4x4-6 · descente lente de 3 à 5'' (leg curl : 4x8-10, RPE 7)",
-      "video": "https://youtu.be/i1DXhy9myRI"
+      "n": "Rowing (ou rowing planche ou tirage horizontal machine)",
+      "d": "3x6-8 (RPE 8)",
+      "video": "https://youtu.be/9OKXDJsv37g"
+     },
+     {
+      "n": "Oiseau au GHD",
+      "d": "3x10-12 reps (RPE 8)",
+      "video": "https://youtu.be/0C6HlzNa_2o"
      }
     ]
    },
@@ -4883,11 +4903,6 @@ const BLOCK_JAN27_WEEKS = [
     "label": "Jour 5",
     "sub": "Arraché debout · Epaulé debout",
     "warmup": [
-     {
-      "n": "Glute bridge 1 jambe",
-      "d": "2x15 / jambe",
-      "video": "https://youtu.be/71n1vZzbOL4"
-     },
      {
       "n": "OH walk 1 bras (kettlebell)",
       "d": "2x15 m par bras - gainage",
@@ -4914,15 +4929,57 @@ const BLOCK_JAN27_WEEKS = [
       "d": "4x6 reps (RPE 7)"
      },
      {
-      "n": "Curl biceps",
-      "d": "3x10 (RPE 8)",
-      "video": "https://youtu.be/HnHuhf4hEWY"
+      "n": "Glute bridge 1 jambe",
+      "d": "2x10 / jambe (pause en haut contraction max)",
+      "video": "https://youtu.be/71n1vZzbOL4"
      },
      {
-      "n": "Extensions triceps",
-      "d": "3x10 (RPE 8)"
+      "n": "Adducteurs (machine ou gainage Copenhague)",
+      "d": "3x12 (RPE 7) - ou 3x 20-30'' hold / côté en copenhague",
+      "video": "https://youtu.be/kXTHTV6--Bo"
      }
     ]
+   },
+   {
+    "type": "opt",
+    "label": "Séance athlétique",
+    "sub": "Sprints · Hurdle jump",
+    "info": "Si vous faites cette séance : pas de box jumps au J1 et pas de J5. Pas de séance athlétique si vous faites la compétition du 16 janvier",
+    "warmup": [
+     {
+      "n": "Échauffement général",
+      "d": "10 min progressives, puis 2 ou 3 accélérations à allure modérée",
+      "video": "https://youtu.be/00KPCyof4T8"
+     }
+    ],
+    "main": [
+     {
+      "n": "Foulées bondissantes",
+      "d": "2x15 m - garder le buste penché vers l'avant",
+      "noVideo": true
+     },
+     {
+      "n": "Sprint",
+      "d": "2x10 m - départ debout, 90'' de récup",
+      "noVideo": true
+     },
+     {
+      "n": "Sprint avec traîneau (ou sprint en côte)",
+      "d": "4x10 m / 40% du poids de corps - départ debout, 90'' de récup",
+      "noVideo": true
+     },
+     {
+      "n": "Sprint",
+      "d": "3x15 m - départ debout, 90'' de récup",
+      "noVideo": true
+     },
+     {
+      "n": "Hurdle jump",
+      "d": "5x5 - pause 2'' à la réception de chaque saut",
+      "video": "https://youtu.be/8yj7viZjBwU"
+     }
+    ],
+    "prepa": []
    }
   ]
  },
@@ -5099,7 +5156,7 @@ const BLOCK_JAN27_WEEKS = [
    {
     "type": "main",
     "label": "Jour 1",
-    "sub": "Squat nuque · Arraché force + overhead squat · Arraché",
+    "sub": "Squat nuque · Arraché force + overhead squat · Arraché (pause 1'' aux genoux)",
     "warmup": [
      {
       "n": "Gainage planche (lestée si possible)",
@@ -5107,15 +5164,15 @@ const BLOCK_JAN27_WEEKS = [
       "video": "https://youtu.be/P3FR4GUl2QM"
      },
      {
-      "n": "CMJ (saut vertical avec contre-mouvement)",
-      "d": "5x2 · bras libres, sauter le plus haut possible, réception souple, 20'' entre chaque saut",
-      "video": "https://youtu.be/RgdJdh19emU"
+      "n": "Box jump départ assis",
+      "d": "3x5 reps (hauteur progressive - à faire une fois bien échauffé)",
+      "video": "https://youtu.be/64OAo8kINPQ"
      }
     ],
     "main": [
      {
       "n": "Squat nuque",
-      "d": "1x4 / 60%, 1x4 / 70%, 1x4 / 80%, 1x3 / 85%, 2x4 / 80% (du RM squat nuque)",
+      "d": "3x5 / 70% (du RM squat nuque)",
       "video": "https://youtu.be/DU2Dl83uVaQ",
       "rm": "squat"
      },
@@ -5125,21 +5182,17 @@ const BLOCK_JAN27_WEEKS = [
       "video": "https://youtu.be/PQUyWDd0HbY"
      },
      {
-      "n": "Arraché",
+      "n": "Arraché (pause 1'' aux genoux)",
       "d": "1x3 / 60%, 1x3 / 70%, 1x2 / 75%, 4x1 / 80%, 4x1 / 85% (du RM arraché) - en E2MOM",
-      "video": "https://youtu.be/9UtWOLkdGFY",
+      "video": "https://youtu.be/SJ_yFKNo838",
       "rm": "arr"
      }
     ],
     "prepa": [
      {
-      "n": "Good morning",
-      "d": "5x5 (RPE 8) · dos plat, descente contrôlée",
-      "video": "https://youtu.be/1LYVupsjZT0"
-     },
-     {
-      "n": "Tirage horizontal poulie basse ou Rowing",
-      "d": "4x10 (RPE 7)"
+      "n": "RDL 1 jambe",
+      "d": "2x6-8 (RPE 6) · dos droit, descente contrôlée",
+      "video": "https://youtu.be/3jBOfVoCBsY"
      }
     ]
    },
@@ -5177,48 +5230,49 @@ const BLOCK_JAN27_WEEKS = [
       "d": "RM (pas de drop sets)",
       "isLb": true,
       "lbKey": "jete_nuque_rm_jan27",
-      "lbLabel": "Jeté nuque · RM (janvier)"
+      "lbLabel": "Jeté nuque · RM (janvier)",
+      "rm": "jet"
      }
     ],
     "prepa": [
      {
-      "n": "Dips lestés (ou assistés)",
-      "d": "4x10 (RPE 7)",
-      "video": "https://youtu.be/SxI0kjVu-3w"
+      "n": "Développé couché",
+      "d": "3x5 / 70% (du RM développé couché)",
+      "video": "https://youtu.be/sLuDivCj3Sg",
+      "rm": "dc"
      },
      {
-      "n": "Oiseau au GHD",
-      "d": "4x10-12 reps (RPE 7)",
-      "video": "https://youtu.be/0C6HlzNa_2o"
+      "n": "Tractions (ou tirage poulie haute)",
+      "d": "2x6-8 (RPE 6)",
+      "video": "https://youtu.be/pHtPSleYquw"
      }
     ]
    },
    {
     "type": "opt",
     "label": "Jour 3",
-    "sub": "Front squat · Epaulé · Tirage prise épaulé",
+    "sub": "Front squat · Epaulé plots bas · Tirage prise épaulé",
     "warmup": [
      {
       "n": "Dead bug",
       "d": "2x6 par côté · lent, bas du dos collé au sol"
      },
      {
-      "n": "Box jump départ assis",
-      "d": "3x3 · assis sur un banc à 90°, sauter sur le plot sans élan, redescendre en marchant",
-      "video": "https://youtu.be/64OAo8kINPQ"
+      "n": "Depth drops",
+      "d": "2x5 (réceptionner dans la position basse d'un appel de jeté - hauteur de départ = max hauteur CMJ + 20 cm)"
      }
     ],
     "main": [
      {
       "n": "Front squat",
-      "d": "1x3 / 60%, 1x3 / 70%, 1x2 / 80%, 5x1 / 85% (du RM FS)",
+      "d": "1x3 / 60%, 1x3 / 70%, puis 4x3 / 70% (du RM FS)",
       "video": "https://youtu.be/eogx9F57JJ0",
       "rm": "fs"
      },
      {
-      "n": "Epaulé",
+      "n": "Epaulé plots bas",
       "d": "1x3 / 60%, 1x3 / 70%, 1x2 / 75%, 7x1 / 85% (du RM épaulé) - en E2MOM",
-      "video": "https://youtu.be/Ty14ogq_Vok",
+      "video": "https://youtu.be/lL-Ae_D2IXk",
       "rm": "ep"
      },
      {
@@ -5230,19 +5284,14 @@ const BLOCK_JAN27_WEEKS = [
     ],
     "prepa": [
      {
-      "n": "Tirage poulie haute ou tractions",
-      "d": "4x10 (RPE 7)",
-      "video": "https://youtu.be/xcT6MpgyUX0"
+      "n": "Nordic curl assisté (ou leg curl)",
+      "d": "2x5 · descente lente de 4'' (leg curl : 2x8-10, RPE 6)",
+      "video": "https://youtu.be/i1DXhy9myRI"
      },
      {
-      "n": "Abducteurs (machine ou clamshell avec élastique)",
-      "d": "4x15 (RPE 7)",
-      "video": "https://youtu.be/XoxHNiqtVPM"
-     },
-     {
-      "n": "Adducteurs (machine ou gainage Copenhague)",
-      "d": "4x15 (RPE 7) - ou 3x 20-30'' hold / côté en copenhague",
-      "video": "https://youtu.be/kXTHTV6--Bo"
+      "n": "Leg extensions pause en contraction (ou sissy squats)",
+      "d": "2x8-10 reps (RPE 6)",
+      "video": "https://youtu.be/rCJNVrpvWeI"
      }
     ]
    },
@@ -5255,11 +5304,6 @@ const BLOCK_JAN27_WEEKS = [
       "n": "Gainage latéral starplank",
       "d": "2x20'' par côté",
       "video": "https://youtu.be/_aG33nGLe9Q"
-     },
-     {
-      "n": "Broad jump départ assis",
-      "d": "3x3 · assis sur un banc, sauter le plus loin possible sans élan, réception stable · 15-20'' entre les reps",
-      "video": "https://youtu.be/c6Etg7bpFfI"
      }
     ],
     "main": [
@@ -5267,8 +5311,8 @@ const BLOCK_JAN27_WEEKS = [
       "n": "Arraché debout",
       "d": "RM",
       "video": "https://youtu.be/szLFnjevo4k",
-      "rm": "arr_debout",
-      "isLb": true
+      "isLb": true,
+      "rm": "arr_debout"
      },
      {
       "n": "Epaulé debout + jeté debout",
@@ -5287,9 +5331,14 @@ const BLOCK_JAN27_WEEKS = [
     ],
     "prepa": [
      {
-      "n": "Nordic assisté à l'élastique (ou leg curl)",
-      "d": "4x4-6 · descente lente de 3 à 5'' (leg curl : 4x8-10, RPE 7)",
-      "video": "https://youtu.be/i1DXhy9myRI"
+      "n": "Rowing (ou rowing planche ou tirage horizontal machine)",
+      "d": "2x6-8 (RPE 6)",
+      "video": "https://youtu.be/9OKXDJsv37g"
+     },
+     {
+      "n": "Oiseau au GHD",
+      "d": "2x10-12 reps (RPE 6)",
+      "video": "https://youtu.be/0C6HlzNa_2o"
      }
     ]
    },
@@ -5299,6 +5348,42 @@ const BLOCK_JAN27_WEEKS = [
     "sub": "Repos",
     "warmup": [],
     "main": [],
+    "prepa": []
+   },
+   {
+    "type": "opt",
+    "label": "Séance athlétique",
+    "sub": "Sprints · Hurdle jump",
+    "info": "Si vous faites cette séance : pas de box jumps au J1",
+    "warmup": [
+     {
+      "n": "Échauffement général",
+      "d": "10 min progressives, puis 2 ou 3 accélérations à allure modérée",
+      "video": "https://youtu.be/00KPCyof4T8"
+     }
+    ],
+    "main": [
+     {
+      "n": "Foulées bondissantes",
+      "d": "2x15 m - garder le buste penché vers l'avant",
+      "noVideo": true
+     },
+     {
+      "n": "Sprint",
+      "d": "2x10 m - départ debout, 90'' de récup",
+      "noVideo": true
+     },
+     {
+      "n": "Sprint",
+      "d": "3x15 m - départ debout, 90'' de récup",
+      "noVideo": true
+     },
+     {
+      "n": "Hurdle jump",
+      "d": "2x5 - pause 2'' à la réception de chaque saut",
+      "video": "https://youtu.be/8yj7viZjBwU"
+     }
+    ],
     "prepa": []
    }
   ]
@@ -5745,6 +5830,12 @@ function getCurrentWeekIdx(){
 
 function getTodayDayIdx(){
   const jsDay = new Date().getDay(); // 0=dim, 1=lun...6=sam
+  const wk = WEEKS[currentWeek];
+  if(currentBlock==='jan27' && wk){
+    const map = wk.id==='w3c' ? {1:0,2:1,4:2,5:3,6:4} : {1:0,2:1,3:5,4:2,5:4,6:3};
+    const i = map[jsDay];
+    return (i!==undefined && wk.days[i]) ? i : null;
+  }
   return DAY_MAP[jsDay] ?? null;
 }
 

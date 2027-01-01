@@ -507,6 +507,51 @@ body{min-height:100vh;padding-bottom:calc(70px + env(safe-area-inset-bottom,0px)
 .cmu-cmt-del:active{opacity:1}
 .cmu-defy+.cmu-out{margin-left:6px}
 .ev-invite{display:block;width:100%;margin-top:9px;padding:10px;border-radius:10px;border:1px solid var(--border2);background:var(--surface);color:var(--text2);font-family:var(--font-ui);font-size:12.5px;font-weight:700;cursor:pointer}
+/* ═══ ÉCRAN PROGRAMME, version épurée (janvier 2027) ═══ */
+#panelProg .hero{height:190px}
+#panelProg .hero-title{font-size:38px}
+#panelProg .week-sel{padding:4px 1rem 16px}
+#panelProg .week-btn{display:flex;flex-direction:column;align-items:center;gap:3px;flex:1 0 76px;padding:10px 8px;border-radius:12px;letter-spacing:0;text-transform:none}
+.wk-n{font-family:var(--font-title);font-size:20px;font-weight:700;line-height:1;color:var(--text)}
+.wk-d{font-family:var(--font-ui);font-size:11px;font-weight:500;line-height:1.1;color:var(--text2)}
+.week-btn.active .wk-d{color:#fff}
+.wk-now{display:block;width:16px;height:3px;border-radius:2px;background:transparent}
+.wk-now.on{background:var(--gold)}
+.week-btn.active .wk-now.on{background:#fff}
+#panelProg .days-wrap{gap:10px}
+#panelProg .day-card{border-color:transparent}
+#panelProg .day-card.open{border-color:var(--border2)}
+#panelProg .day-prog-bar{height:2px;background:transparent}
+#panelProg .day-hdr,#panelProg .day-hdr.main,#panelProg .day-hdr.opt{background:transparent;gap:14px;padding:15px 16px}
+.day-wd{width:40px;flex-shrink:0;text-align:center;font-family:var(--font-title);font-size:18px;font-weight:700;text-transform:uppercase;line-height:1;color:var(--text2)}
+.day-hdr.main .day-wd{color:var(--kg)}
+#panelProg .day-title{font-size:21px;letter-spacing:.2px;line-height:1.1;color:var(--text);display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.day-tag{font-family:var(--font-ui);font-size:11px;font-weight:600;letter-spacing:0;text-transform:none;color:var(--text2);border:1px solid var(--border2);border-radius:999px;padding:3px 8px;line-height:1}
+.day-tag.main{color:#fff;background:rgba(79,155,255,.24);border-color:transparent}
+#panelProg .day-sub{font-family:var(--font-ui);font-size:12.5px;line-height:1.45;color:var(--text2);margin-top:5px}
+#panelProg .day-body{padding:2px 16px 16px}
+.day-info{font-family:var(--font-ui);font-size:13px;line-height:1.5;color:var(--text);background:var(--surface2);border-radius:10px;padding:11px 13px;margin:4px 0 6px}
+#panelProg .sec-sep{font-family:var(--font-title);font-size:15px;font-weight:700;letter-spacing:.4px;margin:18px 0 2px;color:var(--kg)}
+#panelProg .ex-row{gap:12px;padding:15px 0}
+#panelProg .ex-check{width:26px;height:26px;border-radius:8px;border-color:rgba(255,255,255,.34);margin-top:0}
+#panelProg .ex-name{font-size:18px;letter-spacing:.1px;line-height:1.2;margin-bottom:6px}
+#panelProg .ex-name.done{color:var(--text2)}
+#panelProg .ex-detail{font-family:var(--font-ui);font-size:13.5px;font-weight:400;letter-spacing:0;line-height:1.5;color:#c9d2dd}
+#panelProg .ex-note{font-family:var(--font-ui);font-size:12.5px;font-style:normal;color:var(--text2)}
+.set-line{display:grid;grid-template-columns:minmax(58px,auto) minmax(96px,auto) 1fr;align-items:baseline;column-gap:14px;padding:4px 0;font-variant-numeric:tabular-nums}
+.set-r{font-size:15px;font-weight:600;color:var(--text)}
+.set-k{font-size:17px;font-weight:700;color:var(--kg);white-space:nowrap}
+.set-p{font-size:13px;color:var(--text2);white-space:nowrap}
+.set-txt{padding:3px 0}
+#panelProg .ex-actions{gap:18px;margin-top:9px}
+#panelProg .ex-actions>span{background:none!important;border:none!important;padding:5px 0;font-family:var(--font-ui);font-size:12.5px;font-weight:600;letter-spacing:0;text-transform:none;color:var(--gold-soft)!important;border-radius:0}
+#panelProg .ex-actions .ex-video-ph{display:none}
+#panelProg .noter-lbl{letter-spacing:0;text-transform:none;font-size:12.5px;color:var(--text2)}
+.wu-row{padding:10px 0;border-bottom:1px solid var(--border)}
+.wu-row:last-child{border-bottom:none}
+#panelProg .wu-row .ex-name{font-size:16px;margin-bottom:2px}
+#panelProg .wu-row .ex-actions{margin-top:3px}
+#panelProg .fab,.fab{letter-spacing:.3px}
 </style>
 </head>
 <body>
@@ -920,7 +965,7 @@ body{min-height:100vh;padding-bottom:calc(70px + env(safe-area-inset-bottom,0px)
     <button class="score-cancel" style="width:100%;margin-top:8px" onclick="tmClose()">Fermer</button>
   </div>
 </div>
-<button class="fab" id="fab" onclick="completeDay()">✓ Valider les modifications</button>
+<button class="fab" id="fab" onclick="completeDay()">Valider la séance</button>
 <div class="toast" id="toast"></div>
 
 <script>
@@ -1351,7 +1396,7 @@ const RM_FIXED=[
   {key:'ej',label:'Épaulé-Jeté'},
   {key:'squat',label:'Back squat'},
   {key:'fs',label:'Front Squat'},
-  {key:'dc',label:'Développé couché'},
+  {key:'dc',label:'Développé couché',currentOnly:true},
   {key:'total',label:'Total officiel',note:'Max arraché + max épaulé-jeté de compétition'},
 ];
 // Optional RMs — shown if active in Supabase
@@ -1406,7 +1451,7 @@ function buildRMGrid(){
     } else {
       f.innerHTML=`
         <div class="rm-field-label">${r.label}</div>
-        <div style="margin-top:4px">
+        <div style="margin-top:4px${r.currentOnly?';display:none':''}">
           <div style="font-size:9px;font-weight:700;letter-spacing:1px;text-transform:uppercase;color:var(--text3);margin-bottom:3px">🏆 All-time <span style="font-size:8px;color:var(--text3)">(leaderboard)</span></div>
           <div class="rm-field-row">
             <input type="number" inputmode="decimal" placeholder="—" value="${rmsAllTime[r.key]||''}" data-key="${r.key}" data-type="alltime" style="font-size:20px;color:var(--yellow)">
@@ -5832,7 +5877,7 @@ function getTodayDayIdx(){
   const jsDay = new Date().getDay(); // 0=dim, 1=lun...6=sam
   const wk = WEEKS[currentWeek];
   if(currentBlock==='jan27' && wk){
-    const map = wk.id==='w3c' ? {1:0,2:1,4:2,5:3,6:4} : {1:0,2:1,3:5,4:2,5:4,6:3};
+    const map = wk.id==='w1' ? {1:0,2:1,3:2,4:3,6:4} : wk.id==='w3c' ? {1:0,2:1,4:2,5:3,6:4} : {1:0,2:1,3:5,4:2,5:4,6:3};
     const i = map[jsDay];
     return (i!==undefined && wk.days[i]) ? i : null;
   }
@@ -5848,9 +5893,11 @@ function buildWeekSel(){
     const unlocked = isWeekUnlocked(i);
     btn.className='week-btn'+(i===currentWeek?' active':'')+(unlocked?'':' locked');
     if(!unlocked) btn.style.cssText='opacity:0.35;cursor:not-allowed';
-    btn.innerHTML=w.label
-      + (isCurrentWeek?' <span style="color:var(--green);font-size:9px">● CETTE SEMAINE</span>':'')
-      + (!unlocked?' <span style="font-size:9px">🔒</span>':'');
+    const _lp=w.label.split('·');
+    const _st=WEEK_STARTS[i];
+    const _dt=_st?_st.toLocaleDateString('fr-FR',{day:'numeric',month:'short'}):(_lp[1]||'').trim();
+    btn.innerHTML=`<span class="wk-n">${_lp[0].trim()}</span><span class="wk-d">${unlocked?_dt:'🔒 '+_dt}</span><span class="wk-now${isCurrentWeek?' on':''}"></span>`;
+    btn.setAttribute('aria-label',w.label+(isCurrentWeek?', cette semaine':'')+(unlocked?'':', pas encore ouverte'));
     btn.onclick=()=>{
       if(!unlocked){ toast('🔒 Semaine disponible samedi !'); return; }
       currentWeek=i;buildWeekSel();loadProgOverrides().then(()=>renderDays());loadFatigue();
@@ -5888,6 +5935,34 @@ function renderKg(detail,rmKey){
     const kgs=hiK?`${loK}–${hiK}${pSuffix}`:`${loK}${pSuffix}`;
     return `<span class="ex-kg">${kgs}kg</span><span class="ex-pct"> ${pct}</span>`;
   });
+}
+
+// Met chaque « séries / % » sur sa ligne. Le reste de la consigne est gardé tel quel.
+function renderSets(detail,rmKey){
+  const txt=String(detail||'');
+  const re=/(\d+x(?:\(\d+(?:\+\d+)+\)|\d+(?:\(\d+(?:\+\d+)+\))?))\s*\/\s*(\d+(?:\s*[-–—]\s*\d+)?\+?%)/g;
+  const rm=rmKey&&rms[rmKey]?parseFloat(rms[rmKey]):NaN;
+  let out='',last=0,m,n=0;
+  const plain=t=>{
+    const c=t.replace(/^[\s,]+/,'').replace(/[\s,]+$/,'');
+    if(!c||/^(,|puis|, puis)$/.test(c)) return '';
+    return `<div class="set-txt">${renderKg(c.replace(/^[-·]\s+/,''),rmKey)}</div>`;
+  };
+  while((m=re.exec(txt))){
+    out+=plain(txt.slice(last,m.index));
+    const p=m[2].match(/(\d+)(?:\s*[-–—]\s*(\d+))?(\+)?%/);
+    const kg=isNaN(rm)?'':Math.round(rm*p[1]/100)+(p[2]?'–'+Math.round(rm*p[2]/100):'')+(p[3]||'')+' kg';
+    const pc=p[1]+(p[2]?'–'+p[2]:'')+(p[3]||'')+' %';
+    out+=`<div class="set-line"><span class="set-r">${m[1]}</span>${kg?`<span class="set-k">${kg}</span><span class="set-p">${pc}</span>`:`<span class="set-k">${pc}</span>`}</div>`;
+    last=re.lastIndex; n++;
+  }
+  if(!n) return renderKg(txt,rmKey);
+  return out+plain(txt.slice(last));
+}
+// Jour de la semaine de chaque séance (janvier) : J1 lun, J2 mar, J3 jeu, J4 sam, J5 ven
+function dayWeekday(wk,dIdx){
+  if(currentBlock!=='jan27') return 'J'+(dIdx+1);
+  return (wk.id==='w1'?['Lun','Mar','Mer','Jeu','Sam']:wk.id==='w3c'?['Lun','Mar','Jeu','Ven','Sam']:['Lun','Mar','Jeu','Sam','Ven','Mer'])[dIdx]||'';
 }
 
 // RPE labels clairs : 1=très dur → 5=super
@@ -5970,6 +6045,9 @@ function renderDays(){
     const card=document.createElement('div');
     card.className='day-card'+(isOpen?' open':'');
     card.id=`day${dIdx}`;
+    // Affichage dans l'ordre de la semaine (les numéros de séance et les coches ne changent pas)
+    const _wo={Lun:1,Mar:2,Mer:3,Jeu:4,Ven:5,Sam:6}[dayWeekday(week,dIdx)];
+    card.style.order=_wo||dIdx;
 
     function exRows(exs,sIdx){
       return exs.map((ex,eIdx)=>{
@@ -5984,7 +6062,7 @@ function renderDays(){
           _ov = getExDetail(dIdx, eIdx, ex, sIdx);
         }
         if(_ov.deleted) return ''; // exo supprimé via admin
-        const detHtml=renderKg(_ov.detail, _ov.rm);
+        const detHtml=renderSets(_ov.detail, _ov.rm);
         const effectiveRm = _ov.rm;
         const effectiveLb = _ov.isLb;
         const rpeVal=rpeScores[k]||0;
@@ -6002,7 +6080,7 @@ function renderDays(){
         const exForVideo = _ov.videoOverride ? {...ex, _videoOverride: _ov.videoOverride} : ex;
         const _videoUrl=getVideoUrl(exForVideo);
         const videoBtn=ex.noVideo?'':(_videoUrl
-          ?`<span class="ex-lb-badge" onclick="openVideo('${_videoUrl}','${ex.n}')" style="cursor:pointer;color:var(--gold);background:rgba(0,51,102,0.08);border-color:rgba(0,51,102,0.25)">▶ Vidéo</span>`
+          ?`<span class="ex-lb-badge" onclick="openVideo('${_videoUrl}','${ex.n.replace(/'/g,"\\'")}')" style="cursor:pointer;color:var(--gold);background:rgba(0,51,102,0.08);border-color:rgba(0,51,102,0.25)">▶ Vidéo</span>`
           :(sIdx===0?`<span class="ex-video-ph" style="color:var(--red);border-color:rgba(232,90,90,0.3);background:var(--red-dim)">⚠ Vidéo manquante</span>`:`<span class="ex-video-ph">▶ Bientôt</span>`));
         const shareBtn=(sIdx===0||ex.rm)?`<span class="ex-share-btn" onclick="event.stopPropagation();openShareModal('${encodeURIComponent(ex.n)}','${sIdx===0?effectiveRm:ex.rm||''}','${k}')"><svg class="bico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 9.5v3a1 1 0 0 0 1 1h2.3l5.7 3.8V4.7L7.3 8.5H5a1 1 0 0 0-1 1z"/><path d="M17 9.2a3.4 3.4 0 0 1 0 5.6"/></svg>Partager</span>`:'';
         const tmBtn=sIdx===0?(/E2MOM/i.test(ex.d||'')?`<span class="ex-lb-badge" onclick="event.stopPropagation();tmOpen('emom',${tmGuessRounds(ex.d)})" style="cursor:pointer">⏱ E2MOM</span>`:`<span class="ex-lb-badge" onclick="event.stopPropagation();tmOpen('rest')" style="cursor:pointer">⏱ Repos</span>`):'';
@@ -6036,24 +6114,18 @@ function renderDays(){
       }).join('');
     }
 
-    let bodyHtml='';
+    let bodyHtml=day.info?`<div class="day-info">${day.info}</div>`:'';
     if(day.warmup&&day.warmup.length){
-      bodyHtml+=`<div class="sec-sep" style="color:var(--gold);cursor:pointer" onclick="toggleWarmup(${dIdx})">
-        <span id="wu_icon_${dIdx}">▶</span> Warm-up / Préparation
-      </div>
-      <div id="wu_${dIdx}" style="display:none">`;
+      bodyHtml+=`<div class="sec-sep">Échauffement</div>`;
       day.warmup.forEach(ex=>{
-        const vBtn=ex.video?`<div class="ex-actions"><span class="ex-lb-badge" onclick="openVideo('${ex.video}','${ex.n}')" style="cursor:pointer;color:var(--gold);background:var(--gold-dim);border-color:var(--gold-glow)">▶ Vidéo</span></div>`:'';
-        bodyHtml+=`<div class="ex-row">
-          <div class="ex-content" style="padding-left:0">
-            <div class="ex-name" style="color:var(--gold)">${ex.n}</div>
+        const vBtn=ex.video?`<div class="ex-actions"><span class="ex-lb-badge" onclick="openVideo('${ex.video}','${ex.n.replace(/'/g,"\\'")}')">▶ Vidéo</span></div>`:'';
+        bodyHtml+=`<div class="wu-row">
+            <div class="ex-name">${ex.n}</div>
             <div class="ex-detail">${ex.d}</div>
             ${ex.note?`<div class="ex-note">${ex.note}</div>`:''}
             ${vBtn}
-          </div>
         </div>`;
       });
-      bodyHtml+=`</div>`;
     }
     // Fusionner les exos ajoutés depuis l'admin
     const addedMain = getAddedExos(dIdx, 0);
@@ -6061,22 +6133,23 @@ function renderDays(){
     const mergedMain = [...(day.main||[]), ...addedMain];
     const mergedPrepa = [...(day.prepa||[]), ...addedPrepa];
 
+    if(mergedMain.length) bodyHtml+=`<div class="sec-sep">${day.info?'Sprints et sauts':'Haltérophilie'}</div>`;
     bodyHtml+=exRows(mergedMain,0);
     if(mergedPrepa.length){
-      bodyHtml+=`<div class="sec-sep">Prépa physique</div>`;
+      bodyHtml+=`<div class="sec-sep">Renforcement</div>`;
       bodyHtml+=exRows(mergedPrepa,1);
     }
 
     card.innerHTML=`
       <div class="day-prog-bar"><div class="day-prog-fill" style="width:${pct}%"></div></div>
       <div class="day-hdr ${isMain?'main':'opt'}" onclick="toggleDay(${dIdx})">
-        <div class="day-type ${isMain?'main':'opt'}">${isMain?'PRINCIPAL':isRest?'OFF':'OPTIONNEL'}</div>
+        <div class="day-wd">${dayWeekday(week,dIdx)}</div>
         <div class="day-name">
-          <div class="day-title ${isMain?'main':'opt'}">${day.label} ${hasLb?'<span style="color:var(--gold);font-size:14px">🏆</span>':''}</div>
+          <div class="day-title ${isMain?'main':'opt'}">${day.label}<span class="day-tag${isMain?' main':''}">${isMain?'Principal':isRest?'Repos':'Optionnel'}</span></div>
           <div class="day-sub">${daySub}</div>
         </div>
         <div class="day-right">
-          ${pct===100?'<span class="day-done-badge">✓ Done</span>':''}
+          ${pct===100?'<span class="day-done-badge">✓ Fait</span>':''}
           <span class="day-chevron">▾</span>
         </div>
       </div>
@@ -6087,7 +6160,10 @@ function renderDays(){
 
   const _st=document.getElementById('statTotal'); if(_st)_st.textContent=totalEx;
   const _sd=document.getElementById('statDone'); if(_sd)_sd.textContent=totalDone;
-  document.getElementById('fab').className='fab'+(openDay!==null?' show':'');
+  // Le bouton n'apparaît que quand au moins un exercice de la séance ouverte est coché
+  const _od=openDay!==null?week.days[openDay]:null;
+  const _started=!!_od&&[...(_od.main||[]).map((_,i)=>exId(currentWeek,openDay,0,i)),...(_od.prepa||[]).map((_,i)=>exId(currentWeek,openDay,1,i))].some(k=>checked[k]);
+  document.getElementById('fab').className='fab'+(_started?' show':'');
 }
 
 function toggleDay(dIdx){
